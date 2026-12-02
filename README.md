@@ -10,6 +10,7 @@
 
 | 原型 | 描述 | 文件 |
 |------|------|------|
+| Dora 企业资产 | 资产工作台、业务域目录、多处归属、BI 同步与 AI 分组方案审核 | [在线打开](https://zui-luo.github.io/dorauxdemo/enterprise-assets/) · `enterprise-assets/prototype.html` |
 | UX Demo 工作流说明 | 解释基于代码库、AGENTS 与 Skill 的原型协作工作流 | `workflow-explainer.html` |
 | Dora 新架构设计 · 跳转方案 | 前后台通过页面覆盖切换 | `dora-new-architecture-design/dora-new-architecture-design-overlay.html` |
 | Dora 自定义技能专项 | 只验证自定义技能的前台生成、Agent 内隔离、当前会话挂载与后台“我的”沉淀 | `dora-custom-skills/prototype.html` |
@@ -63,6 +64,10 @@ uxdemo/
 ---
 
 ## 本地查看
+
+企业资产原型：[标准演示](https://zui-luo.github.io/dorauxdemo/enterprise-assets/) · [新增业务域与分组场景](https://zui-luo.github.io/dorauxdemo/enterprise-assets/?demo=additions)。
+
+原型中的 BI、AI 和权限采用本地模拟，编辑结果保存在各自浏览器中。交互说明见 `enterprise-assets/interaction-spec.md`。
 
 直接双击任意 `.html` 文件，或用浏览器打开：
 
