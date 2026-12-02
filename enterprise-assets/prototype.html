@@ -291,9 +291,23 @@
 .demo-control{display:none!important}body.demo-mode #demo-popover{display:flex!important}.rail .demo-control{display:none!important}
 #demo-popover{position:fixed;top:52px;left:50%;transform:translateX(-50%);z-index:9999;flex-direction:column;gap:5px;width:250px;padding:12px;background:white;border:1px solid #dce3ef;box-shadow:0 8px 24px #091e4029;border-radius:8px}
 #demo-popover button{text-align:left;padding:8px;border-radius:5px;color:#324968}#demo-popover button:hover{background:#f0f4ff}#demo-popover small{color:#8292aa;line-height:1.6}
-body.demo-mode .domains,body.demo-mode .workbench-hero,body.demo-mode .review-layout{outline:2px solid #0047fd;outline-offset:-2px}
+body.demo-mode .domains,body.demo-mode .overview-assistant,body.demo-mode .review-layout{outline:2px solid #0047fd;outline-offset:-2px}
 #annotation-tooltip-layer{position:fixed;inset:auto;margin:0;padding:10px 12px;max-width:270px;border:0;border-radius:8px;background:#091640f0;color:white;font:12px/1.6 -apple-system,sans-serif;pointer-events:none}
 .variant.active{display:contents}
+
+.overview-body{padding-bottom:32px}.overview-assistant{padding:26px 28px;margin-bottom:27px}
+.overview-assistant .hero-composer{margin-top:22px}.overview-assistant .hero-composer textarea{min-height:76px}
+.overview-recommendations{display:flex;gap:14px;align-items:flex-start;margin-top:17px}.overview-recommendations>span,.overview-action-label{font-size:11px;color:#91a0b7;white-space:nowrap;padding:7px 0}
+.overview-recommendations>div{display:flex;gap:6px;flex-wrap:wrap}.overview-recommendations button{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:#64799e;padding:7px 8px;border-radius:6px}.overview-recommendations button:hover{background:#fff9}.overview-recommendations svg{width:12px;height:12px}
+.overview-assistant .hero-tasks{align-items:center;gap:9px;margin-top:12px}.overview-assistant .hero-tasks button{background:#ffffffb8}
+.overview-conversation{max-height:220px;overflow:auto;margin-top:20px;padding:0 5px}.overview-conversation .chat-message{max-width:90%;font-size:12px;line-height:1.9}.overview-conversation .chat-message.user{margin-left:auto}
+.overview-health>header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:17px}.overview-health h2{font-size:16px;font-weight:600;color:#3e5577}.overview-health header p{font-size:12px;color:#8b9bb3;margin-top:7px}.overview-health header b{color:#536c92;font-weight:600}
+.overview-check-meta{display:flex;align-items:center;gap:12px;color:#98a5b8;font-size:10px;flex-wrap:wrap}.overview-check-meta .textbtn{display:inline-flex;align-items:center;gap:5px;font-size:11px}.overview-check-meta svg{width:13px;height:13px}
+.overview-issue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.overview-issue{padding:18px 19px;background:#fff;border:1px solid #e4eaf3;border-radius:10px;text-align:left;min-width:0;transition:border-color .15s}.overview-issue.has-issue:hover{background:#fafcff;border-color:#b4c8f2}.overview-issue:disabled{opacity:1;cursor:default}
+.overview-issue-title{display:flex;gap:8px;align-items:center;font-size:12px;color:#7a8ca6}.overview-issue-title svg{width:16px;height:16px;color:#99a9c2}.overview-issue-count{display:flex;align-items:baseline;gap:7px;margin-top:14px}.overview-issue-count strong{font-size:28px;font-weight:600;color:#526a8d}.overview-issue.has-issue .overview-issue-count strong{color:#bf8d44}.overview-issue-count span{font-size:10px;color:#a2aec0}.overview-issue p{font-size:10px;line-height:1.7;color:#99a6b9;margin-top:6px}.overview-issue-link{display:flex;align-items:center;gap:4px;margin-top:15px;color:#a9b4c4;font-size:10px}.has-issue .overview-issue-link{color:#6a8ed7}.overview-issue-link svg{width:12px;height:12px}.overview-count-note{font-size:10px;color:#a1adbf;margin-top:13px}
+@media(max-width:1100px){.overview-issue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-recommendations{display:block}.overview-recommendations>span{display:block}.overview-health>header{align-items:flex-start}.overview-check-meta{justify-content:flex-end}.overview-assistant{padding:22px}}
+@media(max-width:750px){.overview-issue-grid{grid-template-columns:1fr}.overview-health>header{flex-direction:column}.overview-check-meta{justify-content:flex-start}}
+
 </style></head>
 <body>
 <div id="variant-assets" class="variant active"><div class="app" id="app"></div></div>
@@ -363,7 +377,7 @@ function filterChips(){const active=filterDefinitions.filter(definition=>state.f
 function openFilters(button){closeMenu();filterDraft=clone(state.filters);renderFilterOptions();const popover=document.getElementById('filter-popover');popover.hidden=false;button.setAttribute('aria-expanded','true');const rect=button.getBoundingClientRect();popover.style.left=Math.max(12,Math.min(rect.right-390,innerWidth-410))+'px';popover.style.top=Math.min(rect.bottom+7,innerHeight-popover.offsetHeight-12)+'px'}
 function closeFilters(){const popover=document.getElementById('filter-popover');if(popover)popover.hidden=true;document.querySelector('[data-action="open-filters"]')?.setAttribute('aria-expanded','false')}
 function renderFilterOptions(){document.getElementById('filter-popover').innerHTML=`<header><h3 id="filter-title">筛选资产</h3><button class="iconbtn" data-action="close-filters" aria-label="关闭筛选">${svg('close')}</button></header><div class="filter-options">${filterDefinitions.map(definition=>`<fieldset><legend>${definition.label}</legend><div class="filter-choices"><label><input type="checkbox" class="check" data-filter-all="${definition.key}" ${filterDraft[definition.key].length?'':'checked'}>全部</label>${definition.options.map(([value,label])=>`<label><input type="checkbox" class="check" data-filter-key="${definition.key}" value="${value}" ${filterDraft[definition.key].includes(value)?'checked':''}>${label}</label>`).join('')}</div></fieldset>`).join('')}</div><footer><button class="textbtn" data-action="reset-filter-draft">重置</button><span>同类条件满足其一，不同条件同时满足</span><button class="primary" data-action="apply-filters">应用</button></footer>`}
-function breadcrumbMarkup(){if(state.page==='home')return '<span aria-current="page" role="heading" aria-level="1">资产工作台</span>';if(!getDomain(state.domain))return '<span aria-current="page" role="heading" aria-level="1">企业资产</span>';const path=[];let group=db.groups.find(item=>item.id===state.group);while(group){path.unshift(group);group=db.groups.find(item=>item.id===group.parent)}const items=[{name:domainName(state.domain),action:'directory-domain',id:state.domain},...path.map(item=>({name:item.name,action:'directory-group',id:item.id}))];return items.map((item,index)=>index===items.length-1?`<span aria-current="page" role="heading" aria-level="1">${esc(item.name)}</span>`:`<button data-action="${item.action}" data-id="${item.id}">${esc(item.name)}</button>`).join(svg('chevron'))}
+function breadcrumbMarkup(){if(state.page==='home')return '<span aria-current="page" role="heading" aria-level="1">资产总览</span>';if(!getDomain(state.domain))return '<span aria-current="page" role="heading" aria-level="1">企业资产</span>';const path=[];let group=db.groups.find(item=>item.id===state.group);while(group){path.unshift(group);group=db.groups.find(item=>item.id===group.parent)}const items=[{name:domainName(state.domain),action:'directory-domain',id:state.domain},...path.map(item=>({name:item.name,action:'directory-group',id:item.id}))];return items.map((item,index)=>index===items.length-1?`<span aria-current="page" role="heading" aria-level="1">${esc(item.name)}</span>`:`<button data-action="${item.action}" data-id="${item.id}">${esc(item.name)}</button>`).join(svg('chevron'))}
 function assetIcon(asset){return `<span class="type-icon ${asset.type}">${svg(typeIcons[asset.type])}</span>`}
 function domainIcon(domain){return `<span class="domain-icon" style="--domain-bg:${domain?.bg||'#eef3fb'};--domain-color:${domain?.color||'#738ab1'}">${svg(domain?'layers':'grid')}</span>`}
 function toast(text){clearTimeout(toastTimer);const target=document.getElementById('toast');target.innerHTML=svg('check')+`<span>${esc(text)}</span>`;target.classList.add('visible');toastTimer=setTimeout(()=>target.classList.remove('visible'),3400)}
@@ -380,7 +394,7 @@ function render(){
  const directoryScroll=document.querySelector('.domain-list')?.scrollTop||0;
  app.className='app';
  app.innerHTML=`<aside class="rail"><div class="brand"><div class="brand-mark">${svg('spark')}</div><span>Dora</span></div><div class="rail-sub">DATA AGENT</div><button class="navbtn" data-action="nav-info" data-id="Agent">${svg('spark')}<span>Agent</span></button><button class="navbtn active" aria-current="page">${svg('layers')}<span>企业资产</span></button><button class="navbtn" data-action="nav-info" data-id="技能">${svg('link')}<span>技能</span></button><button class="navbtn" data-action="nav-info" data-id="模型">${svg('cube')}<span>模型</span></button><div class="rail-divider"></div><button class="navbtn" data-action="nav-info" data-id="Agent 监管">${svg('shield')}<span>Agent 监管</span></button><button class="navbtn" data-action="nav-info" data-id="连接器">${svg('grid')}<span>连接器</span></button><div class="rail-bottom"><button class="navbtn demo-control" data-action="help">${svg('help')}<span>原型体验指南</span></button><button class="navbtn demo-control" data-action="reset">${svg('reset')}<span>重置演示</span></button><div class="prototype-badge">交互原型 · 本地演示</div><div class="profile"><span class="avatar">LX</span><span>李晓 <span class="muted small">管理员</span></span></div></div></aside>
- <aside class="domains"><button class="workbench-link ${state.page==='home'&&!draft?'active':''}" data-action="workbench-home">${svg('grid')}<span>资产工作台</span>${svg('chevron')}</button><div class="domains-heading"><h2>资产目录</h2><button class="iconbtn" data-action="new-domain" aria-label="新建业务域" title="新建业务域">${svg('plus')}</button></div><div class="searchbox">${svg('search')}<input id="domain-search" value="${esc(directoryQuery)}" placeholder="搜索业务域或分组" aria-label="搜索业务域或分组"></div><div class="domain-list">${directoryMarkup()}</div></aside>
+ <aside class="domains"><button class="workbench-link ${state.page==='home'&&!draft?'active':''}" data-action="workbench-home">${svg('grid')}<span>资产总览</span>${svg('chevron')}</button><div class="domains-heading"><h2>资产目录</h2><button class="iconbtn" data-action="new-domain" aria-label="新建业务域" title="新建业务域">${svg('plus')}</button></div><div class="searchbox">${svg('search')}<input id="domain-search" value="${esc(directoryQuery)}" placeholder="搜索业务域或分组" aria-label="搜索业务域或分组"></div><div class="domain-list">${directoryMarkup()}</div></aside>
  <main class="workspace ${draft?'preview-mode':''} ${state.page==='home'&&!draft?'home-mode':''} ${draft?.global?'global-preview-mode':''} ${state.detail||state.chat?'panel-expanded':''}"><header class="work-header compact-header"><nav class="breadcrumb" aria-label="当前位置">${breadcrumbMarkup()}</nav>${state.page!=='home'?`<button class="soft" data-action="open-chat">${svg('spark')}资产小助手</button>`:''}</header>
  ${domain&&state.page!=='home'?`<div class="toolbar"><button class="primary" data-action="add-menu">${svg('plus')}添加资产${svg('down')}</button><div class="searchbox">${svg('search')}<input id="asset-search" value="${esc(state.query)}" placeholder="搜索当前范围的资产" aria-label="搜索资产或业务含义"></div><button class="secondary filter-trigger ${activeFilterCount()?'has-filters':''}" data-action="open-filters" aria-expanded="false" aria-controls="filter-popover">${svg('settings')}筛选${activeFilterCount()?`<span class="filter-number">${activeFilterCount()}</span>`:''}</button><button class="secondary batch-trigger ${state.batchMode?'is-active':''}" data-action="toggle-batch" ${!list.length&&!state.batchMode?'disabled':''}>${state.batchMode?'退出批量':'批量选择'}</button><div class="segmented" role="group" aria-label="资产展示方式"><button data-action="view" data-id="map" class="${state.view==='map'?'active':''}" aria-pressed="${state.view==='map'}">${svg('map')}思维导图</button><button data-action="view" data-id="tree" class="${state.view==='tree'?'active':''}" aria-pressed="${state.view==='tree'}">${svg('tree')}文件树</button></div></div>`:''}
  ${state.page!=='home'?filterChips():''}
@@ -471,7 +485,7 @@ function executeDelete(kind,id){
  }
  closeDialog();save();render();toast('已删除，资产目录已更新')
 }
-function help(){modal('原型体验指南',`<div class="dialog-body"><p class="dialog-note">用下面四条路径讨论交互。所有数据仅保存在此浏览器；BI、AI 与二进制文件解析均为演示。</p><div class="help-cards"><div class="help-card"><b>01 · 手动管理</b><p>新建业务域 → 新建分组 → 上传示例文件 / 编写规则 → 资产详情维护语义。</p><button class="textbtn" data-action="help-new-domain">从新建业务域开始 →</button></div><div class="help-card"><b>02 · 批量同步与 AI 分组</b><p>小助手“引入 BI 资产” → 选择资产 → 点击生成建议 → 选填整理要求 → 在图中调整 → 确认。域内添加资产沿用当前范围。</p><button class="textbtn" data-action="help-sync">开始选择 BI 资产 →</button></div><div class="help-card"><b>03 · 常驻小助手</b><p>输入“整理当前业务域”或“补充缺失的语义”。结构变更和语义修改都先预览，再应用。</p><button class="textbtn" data-action="help-chat">打开对话 →</button></div><div class="help-card"><b>04 · 同一资产，多处归属</b><p>打开“净销售额” → 调整所在目录。切换文件树 / 思维导图，查看同一套资产。</p><button class="textbtn" data-action="help-detail">查看资产详情 →</button></div></div><p class="validation-note">跨业务域同步方案会自动暂存，可在工作台续办；域内分组建议和语义编辑在确认前是临时草稿。已确认内容会保存在本地。原型不接入真实 BI、AI 或企业权限系统。</p></div>`,`<button class="primary" data-action="close-dialog">开始体验</button>`,true)}
+function help(){modal('原型体验指南',`<div class="dialog-body"><p class="dialog-note">用下面四条路径讨论交互。所有数据仅保存在此浏览器；BI、AI 与二进制文件解析均为演示。</p><div class="help-cards"><div class="help-card"><b>01 · 手动管理</b><p>新建业务域 → 新建分组 → 上传示例文件 / 编写规则 → 资产详情维护语义。</p><button class="textbtn" data-action="help-new-domain">从新建业务域开始 →</button></div><div class="help-card"><b>02 · 批量同步与 AI 分组</b><p>小助手“引入 BI 资产” → 选择资产 → 点击生成建议 → 选填整理要求 → 在图中调整 → 确认。域内添加资产沿用当前范围。</p><button class="textbtn" data-action="help-sync">开始选择 BI 资产 →</button></div><div class="help-card"><b>03 · 常驻小助手</b><p>输入“整理当前业务域”或“补充缺失的语义”。结构变更和语义修改都先预览，再应用。</p><button class="textbtn" data-action="help-chat">打开对话 →</button></div><div class="help-card"><b>04 · 同一资产，多处归属</b><p>打开“净销售额” → 调整所在目录。切换文件树 / 思维导图，查看同一套资产。</p><button class="textbtn" data-action="help-detail">查看资产详情 →</button></div></div><p class="validation-note">跨业务域同步方案会自动暂存，可在资产总览续办；域内分组建议和语义编辑在确认前是临时草稿。已确认内容会保存在本地。原型不接入真实 BI、AI 或企业权限系统。</p></div>`,`<button class="primary" data-action="close-dialog">开始体验</button>`,true)}
 function switchDomain(id){navigateLocation(id)}
 document.addEventListener('click',event=>{const target=event.target.closest('[data-action]');if(!target){if(!event.target.closest('#dropdown'))closeMenu();if(!event.target.closest('#filter-popover'))closeFilters();return}const action=target.dataset.action,id=target.dataset.id;const insideMenu=!!target.closest('#dropdown');if(insideMenu)closeMenu();if(action!=='open-filters'&&!event.target.closest('#filter-popover'))closeFilters();
  if(handleAssetFlowAction(action,target))return;
@@ -573,10 +587,11 @@ function ensureWorkbench(){
  if(!db.workbench.activity)db.workbench.activity=[];
  if(!db.workbench.dismissed)db.workbench.dismissed=[];
  if(!db.workbench.tasks)db.workbench.tasks=[];
+ if(!db.workbench.checkedAt)db.workbench.checkedAt=Date.now();
 }
 
 function goWorkbench(){
- if(state.draft){toast('请先确认建议，或暂存后返回工作台');return}
+ if(state.draft){toast('请先确认建议，或暂存后返回资产总览');return}
  state.page='home';state.detail=null;state.chat=false;state.selected.clear();state.batchMode=false;state.query='';closeMenu();closeFilters();render();
 }
 
@@ -585,7 +600,7 @@ function rememberActivity(title,description){ensureWorkbench();db.workbench.acti
 
 function checkedFindings(){
  const findings=[];
- const add=(key,kind,title,description,ids,action,actionLabel,domain)=>{const fingerprint=key+':'+JSON.stringify(ids.slice().sort().map(id=>{const asset=getAsset(id);return [id,asset?.name,asset?.description,asset?.sourceAvailable,asset?.certification,asset?.memberships]}));if(ids.length&&!db.workbench.dismissed.includes(fingerprint))findings.push({key,fingerprint,kind,title,description,ids,action,actionLabel,domain})};
+ const add=(key,kind,title,description,ids,action,actionLabel,domain)=>{const fingerprint=key+':'+JSON.stringify(ids.slice().sort().map(id=>{const asset=getAsset(id);return [id,asset?.name,asset?.description,asset?.sourceAvailable,asset?.certification,asset?.memberships]}));if(ids.length)findings.push({key,fingerprint,kind,title,description,ids,action,actionLabel,domain})};
  const unavailable=db.assets.filter(asset=>asset.sourceAvailable===false);
  add('source-unavailable','check','来源连接需要处理',`${unavailable.length} 项资产的来源被标记为不可访问，请检查连接与访问状态。`,unavailable.map(asset=>asset.id),'finding-assets','查看资产');
  const pending=db.assets.filter(asset=>asset.certification==='待更新');
@@ -602,30 +617,16 @@ function checkedFindings(){
  add('duplicates','ai','发现名称相同的资产，建议核对',`涉及 ${duplicateIds.size} 项资产；名称相同不代表口径相同，先对照来源、定义和归属。`,[...duplicateIds],'finding-compare','对照资产');
  for(const domain of db.domains){
   const roots=db.assets.filter(asset=>asset.memberships.some(member=>member.domain===domain.id&&member.group===null)&&!asset.memberships.some(member=>member.domain===domain.id&&member.group));
-  if(roots.length>1)add('group-'+domain.id,'ai',`可以整理「${domain.name}」中的未分组资产`,`${roots.length} 项资产直接放在域内，可以先生成一份业务分组建议。`,roots.map(asset=>asset.id),'finding-organize','查看分组建议',domain.id);
+  if(roots.length)add('group-'+domain.id,'ai',`可以整理「${domain.name}」中的未分组资产`,`${roots.length} 项资产直接放在域内，可以先生成一份业务分组建议。`,roots.map(asset=>asset.id),'finding-organize','查看分组建议',domain.id);
  }
  return findings;
 }
 
 function dismissFinding(key){const finding=checkedFindings().find(item=>item.key===key);if(finding)db.workbench.dismissed.push(finding.fingerprint)}
 
-function findingRow(finding){
- return `<article class="finding-row"><div class="finding-icon ${finding.kind}">${svg(finding.kind==='check'?'shield':'spark')}</div><div class="finding-copy"><div class="inline"><span class="finding-tag ${finding.kind}">${finding.kind==='check'?'检查发现':'AI 建议'}</span><span class="finding-scope">${finding.ids.length} 项资产${finding.domain?' · '+esc(domainName(finding.domain)):''}</span></div><h3>${esc(finding.title)}</h3><p>${esc(finding.description)}</p><div class="finding-actions"><button class="textbtn" data-action="${finding.action}" data-id="${finding.key}">${esc(finding.actionLabel)} ${svg('chevron')}</button>${finding.kind==='ai'?`<button class="textbtn muted" data-action="dismiss-finding" data-id="${finding.key}">暂不处理</button>`:''}</div></div></article>`;
-}
-
-function renderWorkbenchBase(){
- const checked=!!db.workbench.checkedAt;
- const findings=checked?checkedFindings():[];
- const checks=findings.filter(item=>item.kind==='check'),suggestions=findings.filter(item=>item.kind==='ai');
- const shown=findings.filter(item=>workbenchTab==='all'||item.kind===workbenchTab);
- const pendingTasks=db.workbench.tasks.filter(task=>task.status==='待确认'||task.status==='解析中');
- const building=db.assets.filter(asset=>asset.semanticBuild==='生成中');
- return `<div class="workbench-body"><section class="workbench-intro"><div class="intro-heading"><span class="assistant-orb">${svg('spark')}</span><div><h2>把精力放在值得处理的资产上</h2><p>检查来源和维护状态，再和小助手一起完善业务含义。</p></div></div><div class="scan-meta"><span>${checked?'最近检查 '+readableTime(db.workbench.checkedAt):'还没有检查记录'}</span><button class="secondary" data-action="scan-assets" ${scanRunning?'disabled':''}>${svg('sync')}${scanRunning?'正在检查…':checked?'重新检查':'检查资产'}</button></div></section><div class="workbench-grid"><div class="workbench-main"><section class="workbench-card"><header><div><h2>待处理事项</h2><p>${checked?'范围：当前企业资产 · 根据本地示例数据检查':'完成一次检查，查看需要关注的资产和可优化事项'}</p></div>${checked?`<span class="pill">${findings.length} 项事项</span>`:''}</header>${checked?`<div class="workbench-tabs">${[['all','全部',findings.length],['check','检查发现',checks.length],['ai','AI 建议',suggestions.length]].map(([key,label,count])=>`<button class="${workbenchTab===key?'active':''}" data-action="workbench-tab" data-id="${key}">${label}<span>${count}</span></button>`).join('')}</div><div>${shown.map(findingRow).join('')||'<div class="workbench-empty">当前没有待处理的这一类事项。</div>'}</div>`:`<div class="scan-empty"><span class="scan-illustration">${svg('layers')}</span><h3>先了解资产当前的状态</h3><p>检查认证待更新、缺失说明和疑似重复，<br>需要修改的内容会先生成建议供你确认。</p><button class="primary" data-action="scan-assets">${svg('spark')}开始检查</button></div>`}</section><section class="workbench-card recent-card"><header><div><h2>最近处理</h2><p>已确认的同步与维护操作</p></div></header>${db.workbench.activity.length?db.workbench.activity.slice(0,4).map(item=>`<div class="activity-row"><span>${svg('check')}</span><div><b>${esc(item.title)}</b><p>${esc(item.description)}</p></div><time>${readableTime(item.time)}</time></div>`).join(''):'<div class="workbench-empty">完成同步或保存建议后，处理记录会显示在这里。</div>'}</section></div><aside class="workbench-aside"><section class="workbench-card"><header><div><h2>继续处理</h2><p>同步任务与语义构建</p></div></header>${pendingTasks.map(task=>`<div class="task-card"><div class="inline spread"><span class="task-icon">${svg('sync')}</span><span class="pill ${task.status==='待确认'?'tag-orange':'tag-blue'}">${task.status==='解析中'?'可重新开始':task.status}</span></div><h3>${esc(task.name)}</h3><p>${task.count} 项资产 · ${readableTime(task.updatedAt)}</p><button class="textbtn" data-action="resume-global-task" data-id="${task.id}">${task.status==='待确认'?'继续审核方案':'重新选择并解析'} →</button></div>`).join('')}${building.slice(0,3).map(asset=>`<div class="task-card"><div class="inline spread"><span class="task-icon">${svg('file')}</span><span class="pill tag-blue">语义生成中</span></div><h3>${esc(asset.name)}</h3><p>来自 ${esc(asset.source)} · 演示状态</p><button class="textbtn" data-action="workbench-asset" data-id="${asset.id}">查看资产 →</button></div>`).join('')}${!pendingTasks.length&&!building.length?'<div class="workbench-empty">暂时没有进行中的任务。</div>':''}</section><section class="workbench-card assistant-shortcuts"><header><div><h2>${svg('spark')}资产小助手</h2><p>从一个明确任务开始</p></div></header><button data-action="global-sync">${svg('sync')}从 BI 引入并整理资产${svg('chevron')}</button><button data-action="workbench-enrich">${svg('edit')}补充缺失的业务说明${svg('chevron')}</button><button data-action="workbench-organize">${svg('folder')}整理一个业务域的分组${svg('chevron')}</button><button data-action="open-chat">${svg('spark')}说说你的其他需求${svg('chevron')}</button></section></aside></div><p class="workbench-demo-note">本地交互演示：检查依据示例资产状态；AI 建议和 BI 解析使用预设逻辑，修改均在确认后生效。</p></div>`;
-}
-
 function scanAssets(){
  if(scanRunning)return;scanRunning=true;render();
- setTimeout(()=>{scanRunning=false;db.workbench.checkedAt=Date.now();save();render();toast('检查完成，可以查看具体事项')},550);
+ setTimeout(()=>{scanRunning=false;db.workbench.checkedAt=Date.now();save();render();toast('检测结果已更新')},550);
 }
 
 function focusAsset(id){
@@ -636,8 +637,8 @@ function focusAsset(id){
 }
 
 function inspectFinding(key){
- const finding=checkedFindings().find(item=>item.key===key);if(!finding){toast('这项事项已不再需要处理');render();return}
- modal(finding.title,`<div class="dialog-body"><p class="dialog-note">${esc(finding.description)}</p><div class="finding-assets-list">${finding.ids.map(id=>{const asset=getAsset(id);return `<div class="finding-asset-card">${assetIcon(asset)}<div><b>${esc(asset.name)}</b><p>${esc(asset.source)} · ${esc(asset.description||'尚未填写业务含义')}</p>${asset.formula?`<div class="formula">${esc(asset.formula)}</div>`:''}<p>${asset.memberships.map(member=>esc(domainName(member.domain)+' / '+(member.group?groupPath(member.group):'未分组'))).join('；')}</p></div><button class="textbtn" data-action="open-finding-asset" data-id="${id}">打开</button></div>`}).join('')}</div>${key==='duplicates'?'<p class="validation-note">名称相同只能作为核对线索。当前不会自动合并、替换或删除资产。</p>':''}</div>`,`<button class="secondary" data-action="close-dialog">关闭</button>${key==='duplicates'?'<button class="primary" data-action="dismiss-duplicates">已核对，保留这些资产</button>':''}`,true);
+ const finding=checkedFindings().find(item=>item.key===key);if(!finding){toast('当前已没有这类问题');render();return}
+ modal(finding.title,`<div class="dialog-body"><p class="dialog-note">${esc(finding.description)}</p><div class="finding-assets-list">${finding.ids.map(id=>{const asset=getAsset(id);return `<div class="finding-asset-card">${assetIcon(asset)}<div><b>${esc(asset.name)}</b><p>${esc(asset.source)} · ${esc(asset.description||'尚未填写业务含义')}</p>${asset.formula?`<div class="formula">${esc(asset.formula)}</div>`:''}<p>${asset.memberships.map(member=>esc(domainName(member.domain)+' / '+(member.group?groupPath(member.group):'未分组'))).join('；')}</p></div><button class="textbtn" data-action="open-finding-asset" data-id="${id}">打开</button></div>`}).join('')}</div>${key==='duplicates'?'<p class="validation-note">名称相同只能作为核对线索。当前不会自动合并、替换或删除资产。</p>':''}</div>`,`<button class="secondary" data-action="close-dialog">关闭</button>`,true);
 }
 
 function chooseOrganizeDomain(){
@@ -655,8 +656,9 @@ function routeSmartMessage(text){
  text=text.trim();if(!text){openChat();return}
  if(state.draft?.global){message('user',text);adjustGlobalWithMessage(text);return}
  if(state.page!=='home'){sendChat(text);return}
- message('user',text);state.chat=true;state.detail=null;
+ message('user',text);state.chat=false;state.detail=null;
  if(/同步|导入|BI|bi/.test(text)){message('assistant','请先选资产。这次引入不预设目标业务域，整理方案会同时建议业务域和分组。');render();startGlobalSync();return}
+ if(/问题|现状|情况|哪些/.test(text)){db.messages.pop();answerOverviewQuestion(text);return}
  if(/说明|语义|含义|同义词|完善/.test(text)){render();semanticSuggest(db.assets.filter(asset=>!asset.description).map(asset=>asset.id));return}
  if(/检查|扫描|重复|监控/.test(text)){message('assistant','我会检查示例资产中的待更新认证、缺失说明与名称相同的资产，并列出可核对的事项。');scanAssets();return}
  if(/分组|整理/.test(text)){render();chooseOrganizeDomain();return}
@@ -805,7 +807,7 @@ function handleWorkbenchAction(action,target){
  case'global-remove-asset':state.draft.included.delete(id);state.draft.batch.delete(id);persistGlobalDraft();refreshImportReview();return true;
  case'global-chat-sales':message('user','客户相关资产归入销售');adjustGlobalWithMessage('客户归入销售');return true;
  case'global-chat-revenue':message('user','收入和退款放一起');adjustGlobalWithMessage('收入和退款放一起');return true;
- case'park-global-draft':{persistGlobalDraft();closeDialog();state.draft=null;state.page='home';state.chat=false;state.selected.clear();render();toast('方案已暂存，可从工作台继续审核');return true}
+ case'park-global-draft':{persistGlobalDraft();closeDialog();state.draft=null;state.page='home';state.chat=false;state.selected.clear();render();toast('方案已暂存，可从资产总览继续审核');return true}
  case'picker-ai':if(picker?.global){generateGlobalDraft();return true}break;
  case'cancel-generation':if(picker?.global){busyToken++;const task=db.workbench.tasks.find(item=>item.id===picker.taskId);if(task)task.status='已取消';save();renderPicker();return true}break;
  case'back-picker':if(state.draft?.global){picker={global:true,ids:new Set(state.draft.assets.filter(asset=>state.draft.included.has(asset.id)).map(asset=>asset.sourceKey)),filter:'全部',search:'',assetCache:Object.fromEntries(state.draft.assets.filter(asset=>asset.sourceKey).map(asset=>[asset.sourceKey,clone(asset)])),resumeDraft:cloneGlobalDraft(state.draft),taskId:state.draft.taskId,originPage:state.draft.originPage,originDomain:state.draft.originDomain,originGroup:state.draft.originGroup,instructions:state.draft.instructions||''};state.draft=null;render();renderPicker();return true}break;
@@ -887,7 +889,7 @@ function renderImportReviewLegacy(){
 
 function closeImportReview(){
  const draft=state.draft;if(!draft)return;
- if(draft.global){persistGlobalDraft();state.draft=null;closeDialog();state.chat=false;render();toast('方案已暂存，可从资产工作台继续审核');return}
+ if(draft.global){persistGlobalDraft();state.draft=null;closeDialog();state.chat=false;render();toast('方案已暂存，可从资产总览继续审核');return}
  picker.instructions=draft.instructions||'';state.draft=null;state.chat=false;render();renderPicker();
 }
 
@@ -964,10 +966,51 @@ function assistantTaskCards(){
  return tasks.map(task=>`<div class="chat-card"><b>${svg('spark')}资产整理方案待确认</b><p>${task.count} 项资产 · 可继续调整业务域和分组</p><button class="textbtn" data-action="resume-global-task" data-id="${task.id}">继续审核方案 →</button></div>`).join('');
 }
 
+
+function overviewIssues(){
+ const findings=checkedFindings();
+ const definitions=[
+  ['description','业务说明缺失','缺少业务含义，可能影响 AI 理解','book'],
+  ['certification','认证待更新','需核对来源及当前业务定义','shield'],
+  ['source-unavailable','来源不可访问','需检查来源连接或访问状态','link'],
+  ['duplicates','资产疑似重复','名称相同，需进一步核对口径','layers'],
+  ['names','业务名称不清晰','名称仅包含数字或分隔符','edit'],
+  ['ungrouped','资产尚未分组','直接放在业务域下，可整理分类','folder']
+ ];
+ return definitions.map(([key,title,description,icon])=>{
+  const matches=findings.filter(item=>key==='ungrouped'?item.key.startsWith('group-'):item.key===key);
+  return {key,title,description,icon,ids:[...new Set(matches.flatMap(item=>item.ids))]};
+ });
+}
+
+function inspectOverviewIssue(key){
+ const issue=overviewIssues().find(item=>item.key===key);
+ if(!issue?.ids.length){toast('当前没有这类问题');return}
+ modal(issue.title,`<div class="dialog-body"><p class="dialog-note">${issue.ids.length} 项资产 · ${esc(issue.description)}</p><div class="finding-assets-list">${issue.ids.map(id=>{const asset=getAsset(id);return `<div class="finding-asset-card">${assetIcon(asset)}<div><b>${esc(asset.name)}</b><p>${esc(asset.description||'尚未填写业务含义')}</p><p>${asset.memberships.map(member=>esc(domainName(member.domain)+(member.group?' / '+groupPath(member.group):' / 未分组'))).join('；')}</p></div><button class="textbtn" data-action="open-finding-asset" data-id="${id}">查看资产</button></div>`}).join('')}</div>${key==='duplicates'?'<p class="validation-note">名称相同仅作为线索，不自动合并资产。</p>':''}</div>`,`<button class="secondary" data-action="close-dialog">关闭</button>${key==='description'?'<button class="primary" data-action="overview-enrich">让小助手补充说明</button>':key==='ungrouped'?'<button class="primary" data-action="overview-organize">让小助手整理分组</button>':''}`,true);
+}
+
+function answerOverviewQuestion(question){
+ const issues=overviewIssues(),affected=new Set(issues.flatMap(issue=>issue.ids));
+ message('user',question);
+ let answer;
+ if(question.includes('业务说明')){
+  const issue=issues.find(item=>item.key==='description');
+  answer=issue.ids.length?`有 ${issue.ids.length} 项资产缺少业务说明：${issue.ids.map(id=>getAsset(id).name).join('、')}。可以点击“补充业务说明”起草建议，核对后再保存。`:'当前资产都已填写业务说明。';
+ }else if(question.includes('业务域')){
+  answer=db.domains.map(domain=>{const ids=new Set(issues.flatMap(issue=>issue.ids).filter(id=>getAsset(id)?.memberships.some(member=>member.domain===domain.id)));return `${domain.name}：${ids.size} 项资产存在问题`}).join('；')+'。同一资产在每个业务域内只计一次，多业务域之间可能重叠。';
+ }else{
+  answer=affected.size?`当前 ${db.assets.length} 项资产中，${affected.size} 项存在问题。按问题类型：${issues.filter(issue=>issue.ids.length).map(issue=>issue.title+' '+issue.ids.length+' 项').join('；')}。同一资产可能有多类问题，总数已去重。可以从下方问题卡查看具体资产。`:'当前检测未发现资产问题，可以继续引入资产或维护业务语义。';
+ }
+ message('assistant',answer);state.chat=false;state.detail=null;render();
+}
+
 function renderWorkbench(){
- const markup=renderWorkbenchBase();
- const hero=`<section class="assistant-hero"><div class="hero-heading"><span class="assistant-orb">${svg('spark')}</span><div><span class="hero-eyebrow">DORA · 资产小助手</span><h2>一起把企业资产整理好</h2><p>引入资产、建立业务分类、完善业务语义，我会先给你一份可调整的方案。</p></div></div><div class="hero-composer"><textarea id="home-assistant-input" rows="2" aria-label="工作台小助手需求" placeholder="告诉我你想做什么，例如：引入 BI 中的资产，事实表放在「业务事实」分组"></textarea><button class="primary" data-action="hero-send" aria-label="发送工作台需求">${svg('arrow')}</button></div><div class="hero-tasks"><button data-action="global-sync">${svg('sync')}从 BI 引入并整理资产${svg('chevron')}</button><button data-action="workbench-organize">${svg('folder')}整理已有分组</button><button data-action="workbench-enrich">${svg('edit')}完善业务语义</button></div></section>`;
- return markup.replace(/<section class="workbench-intro">[\s\S]*?<\/section>/,hero).replace('<section class="workbench-card"><header><div><h2>待处理事项</h2>',`<section class="workbench-card"><header><div><h2>待处理事项</h2><p>${db.workbench.checkedAt?'最近检查 '+readableTime(db.workbench.checkedAt):'尚未检查'}</p></div><button class="secondary" data-action="scan-assets" ${scanRunning?'disabled':''}>${scanRunning?'正在检查…':'检查资产'}</button></header><header class="check-context"><div><h2 class="sr-only">检查结果</h2>`).replace(/<section class="workbench-card assistant-shortcuts">[\s\S]*?<\/section>/,'');
+ const issues=overviewIssues(),affected=new Set(issues.flatMap(issue=>issue.ids));
+ const saved=db.workbench.tasks.find(task=>task.status==='待确认'&&task.draft);
+ const building=db.assets.filter(asset=>asset.semanticBuild==='生成中').length;
+ const questions=['当前资产主要有哪些问题？','哪些资产缺少业务说明？','各业务域的资产情况怎样？'];
+ const messages=db.messages.slice(-6);
+ return `<div class="workbench-body overview-body"><section class="assistant-hero overview-assistant"><div class="hero-heading"><span class="assistant-orb">${svg('spark')}</span><div><span class="hero-eyebrow">DORA · 资产小助手</span><h2>一起理解和完善企业资产</h2><p>问问资产现状，或告诉我你想怎么整理。</p></div></div>${messages.length?`<div class="overview-conversation" aria-label="资产小助手对话" aria-live="polite">${messages.map(item=>`<div class="chat-message ${item.role}">${item.role==='assistant'?'<div class="chat-label">资产小助手</div>':''}<div>${esc(item.text).replace(/\n/g,'<br>')}</div></div>`).join('')}</div>`:''}<div class="hero-composer"><textarea id="home-assistant-input" rows="3" aria-label="资产总览小助手需求" placeholder="问问资产有哪些问题，或告诉我：引入 BI 中的资产，按业务用途整理分组"></textarea><button class="primary" data-action="hero-send" aria-label="发送资产总览需求">${svg('arrow')}</button></div><div class="overview-recommendations"><span>推荐问题</span><div>${questions.map(question=>`<button data-action="overview-question" data-id="${esc(question)}">${esc(question)} ${svg('chevron')}</button>`).join('')}</div></div><div class="hero-tasks"><span class="overview-action-label">推荐动作</span><button data-action="global-sync">${svg('sync')}从 BI 引入并整理资产</button><button data-action="workbench-enrich">${svg('edit')}补充业务说明</button><button data-action="workbench-organize">${svg('folder')}整理业务分组</button>${saved?`<button data-action="resume-global-task" data-id="${saved.id}">${svg('clock')}继续上次的整理</button>`:''}</div></section><section class="overview-health"><header><div><h2>当前资产状况</h2><p>共 <b>${db.assets.length}</b> 项资产，<b>${affected.size}</b> 项存在问题${building?' · '+building+' 项语义生成中':''}</p></div><div class="overview-check-meta"><span>最近检测 ${readableTime(db.workbench.checkedAt)}</span><button class="textbtn" data-action="scan-assets" ${scanRunning?'disabled':''}>${svg('sync')}${scanRunning?'检测中…':'重新检测'}</button></div></header><div class="overview-issue-grid">${issues.map(issue=>`<button class="overview-issue ${issue.ids.length?'has-issue':''}" data-action="overview-issue" data-id="${issue.key}" ${issue.ids.length?'':'disabled'}><div class="overview-issue-title">${svg(issue.icon)}<span>${esc(issue.title)}</span></div><div class="overview-issue-count"><strong>${issue.ids.length}</strong><span>项资产</span></div><p>${esc(issue.description)}</p><span class="overview-issue-link">${issue.ids.length?'查看资产 '+svg('chevron'):'未发现此类问题'}</span></button>`).join('')}</div><p class="overview-count-note">同一资产可能存在多类问题；上方问题资产总数按唯一资产去重。</p></section><p class="workbench-demo-note">本地交互演示：检测结果基于当前示例资产；AI 与 BI 使用模拟逻辑，修改经确认后生效。</p></div>`;
 }
 
 function membershipForm(ids){
@@ -1112,6 +1155,10 @@ function handleAssetFlowAction(action,target){
  case'restore-review-simulation':restoreReviewBeforeSimulation();return true;
  case'location-jump':navigateLocation(target.dataset.domain,target.dataset.group||null);return true;
  case'global-sync':message('assistant','一起引入并整理 BI 资产。先选择资产，再告诉我整理要求；方案经你确认后才应用。');startGlobalSync();return true;
+ case'overview-question':answerOverviewQuestion(id);return true;
+ case'overview-issue':inspectOverviewIssue(id);return true;
+ case'overview-enrich':closeDialog();semanticSuggest(overviewIssues().find(issue=>issue.key==='description').ids);return true;
+ case'overview-organize':closeDialog();chooseOrganizeDomain();return true;
  case'hero-send':{const text=document.getElementById('home-assistant-input').value.trim();if(/引入|同步|导入|BI|bi/.test(text)){message('user',text);startGlobalSync();picker.instructions=text}else routeSmartMessage(text);return true}
  case'smart-organize':if(state.page==='assets')organize();else chooseOrganizeDomain();return true;
  case'asset-menu':menu(target,[{name:'查看语义属性',icon:'file',action:'detail',id},{name:'调整所在目录',icon:'tree',action:'memberships',id},{separator:true},...(state.page==='assets'?[{name:'从「'+(state.group?groupName(state.group):domainName(state.domain))+'」移除',icon:'close',action:'remove-membership',id}]:[]),{name:'删除资产…',icon:'trash',action:'delete-asset',id,danger:true}]);return true;
@@ -1220,7 +1267,7 @@ new MutationObserver(placePublishedTools).observe(dialog,{attributes:true,attrib
 placePublishedTools();
 document.addEventListener('pointerover',event=>{
  if(!document.body.classList.contains('demo-mode'))return;
- const target=event.target.closest('.domains,.workbench-hero,.review-layout');
+ const target=event.target.closest('.domains,.overview-assistant,.review-layout');
  if(!target){publishedTooltip.hidePopover();return}
  publishedTooltip.textContent=target.matches('.domains')?'目录维护业务域与分组，资产从右侧内容区添加。':target.matches('.review-layout')?'确认前可调整建议目录和资产位置；确认后才创建正式目录。':'从小助手发起跨业务域的资产引入与整理任务。';
  const bounds=target.getBoundingClientRect();
