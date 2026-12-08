@@ -342,6 +342,8 @@ body.demo-mode .semantic-toolbar,body.demo-mode .asset-detail-tabs{outline:2px s
 .detail-relation-empty{font-size:11px;color:#9eacc0;padding:6px 0 15px}.detail-current-relation{display:flex;align-items:center;gap:9px;padding:17px 12px;background:#edf3ff;border-radius:7px;margin:20px 0;font-size:12px;color:#5279bd}
 .detail-popularity{padding:15px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:10px;color:#91a1b8}.detail-popularity svg{width:14px;height:14px}.detail-popularity strong{margin-left:auto;font-weight:500;color:#7488a5}.detail-popularity small{flex-basis:100%;font-size:9px;color:#afbac9}
 .asset-detail-identity{padding-top:15px;padding-bottom:15px}.asset-detail-identity h2{font-size:15px}.asset-detail-scroll{padding-top:15px!important}
+.detail-structure-list>button{padding-left:calc(9px + var(--tree-depth,0)*18px);min-height:34px;flex-shrink:0}.detail-structure-list>button.selected{background:#e7eefc;color:#285ec6;font-weight:600}.detail-structure-list>button:not(.selected) small{display:none}.asset-detail-identity>div{flex:1;min-width:0}.asset-detail-identity .asset-preview-trigger{flex-shrink:0;font-size:11px;color:var(--blue);display:flex;gap:5px;align-items:center}.asset-preview-trigger svg{width:14px;height:14px}
+.semantic-token-box{display:flex;flex-wrap:wrap;align-items:center;gap:7px;border:1px solid var(--line);padding:9px;border-radius:7px;min-height:44px}.semantic-token{display:inline-flex;align-items:center;gap:5px;background:#edf3ff;border-radius:4px;padding:4px 7px;font-size:11px;color:#476591}.semantic-token button{font-size:14px;line-height:1;color:#7e93b0}.semantic-token-entry{display:flex;flex:1;min-width:160px;gap:5px}.semantic-token-entry input{border:0!important;padding:4px!important;min-width:80px;flex:1;background:transparent;outline:none}.semantic-token-entry button{white-space:nowrap;color:var(--blue);font-size:11px}.semantic-suggestions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.semantic-suggestions button{font-size:10px;border:1px dashed #ccd8ea;border-radius:4px;padding:4px 7px;color:#6c82a2}.semantic-control-help{font-size:10px;color:#96a5ba;line-height:1.7;margin-top:7px}.semantic-editor-fields select{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--ink);font:inherit;font-size:12px}.semantic-choices{display:flex;gap:8px;flex-wrap:wrap}.semantic-choices label{display:flex!important;align-items:center;gap:6px;font-size:12px!important;margin:0!important;padding:8px 10px;border:1px solid var(--line);border-radius:5px}.semantic-editor-fields input[type=checkbox]{width:auto}.semantic-section-title{font-size:12px;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:12px;margin:24px 0 18px}.semantic-optional summary{font-size:12px;color:#6c82a2;cursor:pointer;margin:20px 0}.semantic-document-editor{font-family:inherit;line-height:1.9;min-height:210px}.asset-preview-dialog[open]{width:min(1050px,calc(100vw - 48px));max-height:calc(100dvh - 64px);display:flex;flex-direction:column;overflow:hidden}.asset-preview-dialog .dialog-body{overflow:auto;min-height:0;background:#f5f7fb}.preview-document{max-width:720px;margin:auto;background:white;padding:36px;box-shadow:0 2px 12px #1830540a}.preview-document h2{font-size:21px;margin:0 0 24px}.preview-document p{white-space:pre-wrap;font-size:13px;line-height:2.1;color:#45607f}.preview-source-note{font-size:11px;color:#879ab3;margin-bottom:18px}.preview-dashboard-tabs{display:flex;gap:18px;padding-bottom:16px;font-size:12px;color:#879ab3}.preview-dashboard-tabs button.active{color:var(--blue);font-weight:600}.preview-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.preview-kpis>div,.preview-chart{background:white;border:1px solid var(--line);border-radius:8px;padding:20px}.preview-kpis small{color:#879ab3;font-size:12px}.preview-kpis strong{display:block;font-size:26px;margin:12px 0 7px}.preview-kpis span{font-size:11px;color:#58a389}.preview-chart{margin-top:18px}.preview-chart h3{font-size:13px;margin-bottom:20px}.preview-bars{height:160px;display:flex;align-items:end;gap:18px;border-bottom:1px solid var(--line);padding:0 14px}.preview-bars>div{flex:1;background:linear-gradient(#83adff,#507ff2);border-radius:5px 5px 0 0;position:relative}.preview-bars span{position:absolute;top:100%;width:100%;text-align:center;font-size:10px;color:#879ab3;padding-top:6px}.preview-table{width:100%;border-collapse:collapse;background:white;font-size:12px}.preview-table th,.preview-table td{padding:13px;border:1px solid var(--line);text-align:left}.preview-table th{color:#6c82a2;background:#f8faff}.rule-execution-note{padding:14px;background:#f7f9fc;border-radius:6px;font-size:11px;color:#8194af;line-height:1.8}
 
 .workspace:has(.asset-detail-panel) .map-tools{left:18px;right:auto;width:max-content}
 </style></head>
@@ -1311,13 +1313,13 @@ function detailLocation(asset){
 
 function renderSemanticContent(asset){
  const certified=semanticCertified(asset),busy=asset.semanticBuild==='生成中',disabled=busy?' disabled':'';
- return '<section id="asset-tab-semantics" role="tabpanel" aria-labelledby="detail-tab-semantics"><div class="semantic-status-line"><span class="pill '+(certified?'tag-green':asset.certification==='待更新'?'tag-orange':'')+'">'+svg(certified?'shield':'info')+semanticStatus(asset)+'</span><span>语义版本 v'+semanticVersion(asset)+(busy?' · 生成中':'')+'</span></div><div class="semantic-toolbar" aria-label="语义操作"><button class="semantic-ai" data-action="semantic-optimize"'+disabled+'>'+svg('spark')+'智能优化</button><div><button class="secondary" data-action="semantic-edit"'+disabled+'>'+svg('edit')+'编辑语义</button><button class="'+(certified?'secondary':'primary')+'" data-action="semantic-certify"'+disabled+'>'+(certified?'取消认证':'认证语义')+'</button></div></div>'+(busy?'<p class="semantic-state-note">语义信息生成完成后可编辑与认证。</p>':asset.certification==='待更新'?'<p class="semantic-state-note">语义内容已变化，请核对当前版本后重新认证。</p>':'')+'<dl class="semantic-read-list">'+semanticRead('业务名称',asset.name)+semanticRead('业务描述',asset.description)+semanticRead('所属业务域',[...new Set(detailRoot().memberships.map(member=>domainName(member.domain)))].join('、'))+semanticRead('关键词',asset.keywords)+semanticRead('同义词',asset.synonyms)+semanticRead('适用场景',asset.scenarios)+semanticRead('主要适用人群',asset.audience)+(asset.semanticFields||[]).map(([key,label])=>semanticRead(label,asset[key])).join('')+(['knowledge','rule'].includes(asset.type)?semanticRead(asset.type==='rule'?'规则正文':'知识正文',asset.body):'')+'</dl>'+(certified?'<div class="semantic-cert-record">'+svg('shield')+'<div><strong>当前语义版本已认证</strong><p>'+(asset.certifiedBy?esc(asset.certifiedBy)+' · '+readableTime(asset.certifiedAt):'示例认证记录')+' · v'+(asset.certifiedVersion||semanticVersion(asset))+'</p></div></div>':'')+'<div class="detail-popularity">'+svg('users')+'<span>近 30 天使用人数</span><strong>暂无数据</strong><small>未接入使用日志</small></div></section>';
+ return '<section id="asset-tab-semantics" role="tabpanel" aria-labelledby="detail-tab-semantics"><div class="semantic-status-line"><span class="pill '+(certified?'tag-green':asset.certification==='待更新'?'tag-orange':'')+'">'+svg(certified?'shield':'info')+semanticStatus(asset)+'</span><span>语义版本 v'+semanticVersion(asset)+(busy?' · 生成中':'')+'</span></div><div class="semantic-toolbar" aria-label="语义操作"><button class="semantic-ai" data-action="semantic-optimize"'+disabled+'>'+svg('spark')+'智能优化</button><div><button class="secondary" data-action="semantic-edit"'+disabled+'>'+svg('edit')+'编辑语义</button><button class="'+(certified?'secondary':'primary')+'" data-action="semantic-certify"'+disabled+'>'+(certified?'取消认证':'认证语义')+'</button></div></div>'+(busy?'<p class="semantic-state-note">语义信息生成完成后可编辑与认证。</p>':asset.certification==='待更新'?'<p class="semantic-state-note">语义内容已变化，请核对当前版本后重新认证。</p>':'')+'<dl class="semantic-read-list">'+semanticRead('业务名称',asset.name)+semanticRead('业务描述',asset.description)+semanticRead('所属业务域',[...new Set(detailRoot().memberships.map(member=>domainName(member.domain)))].join('、'))+semanticRead('关键词',asset.keywords)+semanticRead('同义词',asset.synonyms)+semanticRead('适用场景',asset.scenarios)+semanticRead('主要适用人群',asset.audience)+(asset.semanticFields||[]).map(([key,label])=>semanticRead(label,asset[key])).join('')+(['knowledge','rule'].includes(asset.type)?(asset.type==='rule'?semanticRead('规则正文',asset.body):'<p class="semantic-control-help">知识正文来自源文件，可通过标题旁的“预览文档”查看；在此维护摘要与适用范围。</p>'):'')+'</dl>'+(certified?'<div class="semantic-cert-record">'+svg('shield')+'<div><strong>当前语义版本已认证</strong><p>'+(asset.certifiedBy?esc(asset.certifiedBy)+' · '+readableTime(asset.certifiedAt):'示例认证记录')+' · v'+(asset.certifiedVersion||semanticVersion(asset))+'</p></div></div>':'')+'<div class="detail-popularity">'+svg('users')+'<span>近 30 天使用人数</span><strong>暂无数据</strong><small>未接入使用日志</small></div></section>';
 }
 function renderAssetAttributes(asset){
  const root=detailRoot(),source=asset.sourceSystem||root.sourceSystem||(asset.source==='BI 同步'?'FineBI':asset.source||'暂无数据');
  const common=[['资产 ID',root.id],...(asset!==root?[['内部对象 ID',asset.id]]:[]),['资产名称',asset.name],['资产大类',asset.category||root.category||(['fr','dashboard','component','page'].includes(asset.type)?'展示资产':asset.type==='rule'?'规则资产':'数据资产')],['具体类型',typeNames[asset.type]],['来源系统',source],['接入方式',root.source],['来源资产 ID',asset.sourceKey||'暂无来源 ID'],['作者',asset.author||root.author||'暂无数据'],['来源所属目录',asset.sourceDirectory||root.sourceDirectory||'暂无数据'],['资产负责人',asset.owner||root.owner||'暂无数据']];
- const special=asset.technicalAttributes|| (asset.formula?[['计算表达式',asset.formula]]:[]);
- return '<section id="asset-tab-attributes" role="tabpanel" aria-labelledby="detail-tab-attributes"><p class="detail-tab-note">来源属性仅供查看；以下为原型示例数据。</p><h3 class="detail-field-heading">基础标识与来源</h3><dl class="semantic-read-list">'+common.map(([label,value])=>semanticRead(label,value)).join('')+'</dl>'+(special.length?'<h3 class="detail-field-heading">'+esc(typeNames[asset.type])+'属性</h3><dl class="semantic-read-list">'+special.map(([label,value])=>semanticRead(label,value)).join('')+'</dl>':'')+'</section>';
+ const special=(asset.type==='rule'&&!asset.executable?[]:asset.technicalAttributes)|| (asset.formula?[['计算表达式',asset.formula]]:[]);
+ return '<section id="asset-tab-attributes" role="tabpanel" aria-labelledby="detail-tab-attributes"><p class="detail-tab-note">来源属性仅供查看；以下为原型示例数据。</p><h3 class="detail-field-heading">基础标识与来源</h3><dl class="semantic-read-list">'+common.map(([label,value])=>semanticRead(label,value)).join('')+'</dl>'+(asset.type==='rule'&&!asset.executable?'<p class="rule-execution-note">此规则以业务文字供 AI 理解，尚未关联可执行实现。认证表示业务口径已核对，不代表 SQL 或系统执行已验证。</p>':'')+(special.length?'<h3 class="detail-field-heading">'+esc(typeNames[asset.type])+'属性</h3><dl class="semantic-read-list">'+special.map(([label,value])=>semanticRead(label,value)).join('')+'</dl>':'')+'</section>';
 }
 
 function renderAssetLineage(asset){
@@ -1328,7 +1330,7 @@ function renderDetail(){
  const asset=detailObject();if(!asset)return '';
  if(state.detailTabAsset!==state.detail+'|'+asset.id){state.detailTabAsset=state.detail+'|'+asset.id;state.detailTab='semantics'}
  const tab=state.detailTab||'semantics';
- return '<aside class="side-panel asset-detail-panel" aria-label="资产详情"><header class="asset-detail-header"><nav class="detail-breadcrumb" aria-label="资产位置">'+detailLocation(asset)+'</nav><button class="iconbtn" data-action="close-panel" aria-label="关闭资产详情">'+svg('close')+'</button></header><div class="asset-detail-identity">'+assetIcon(asset)+'<div><h2>'+esc(asset.name)+'</h2><span>'+typeNames[asset.type]+' · 负责人 '+esc(asset.owner||'李晓')+'</span></div></div>'+renderDetailStructure()+'<div class="asset-detail-tabs" role="tablist" aria-label="资产详情内容">'+[['semantics','语义'],['attributes','属性'],['lineage','血缘']].map(([key,label])=>'<button role="tab" id="detail-tab-'+key+'" aria-selected="'+(tab===key)+'" aria-controls="asset-tab-'+key+'" data-action="detail-tab" data-id="'+key+'" class="'+(tab===key?'active':'')+'">'+label+'</button>').join('')+'</div><div class="panel-scroll asset-detail-scroll" id="detail-scroll">'+(tab==='semantics'?renderSemanticContent(asset):tab==='attributes'?renderAssetAttributes(asset):renderAssetLineage(asset))+'</div></aside>';
+ return '<aside class="side-panel asset-detail-panel" aria-label="资产详情"><header class="asset-detail-header"><nav class="detail-breadcrumb" aria-label="资产位置">'+detailLocation(asset)+'</nav><button class="iconbtn" data-action="close-panel" aria-label="关闭资产详情">'+svg('close')+'</button></header><div class="asset-detail-identity">'+assetIcon(asset)+'<div><h2>'+esc(asset.name)+'</h2><span>'+typeNames[asset.type]+' · 负责人 '+esc(asset.owner||'李晓')+'</span></div><button class="asset-preview-trigger" data-action="asset-preview">'+svg('eye')+assetPreviewLabel(asset)+'</button></div>'+renderDetailStructure()+'<div class="asset-detail-tabs" role="tablist" aria-label="资产详情内容">'+[['semantics','语义'],['attributes','属性'],['lineage','血缘']].map(([key,label])=>'<button role="tab" id="detail-tab-'+key+'" aria-selected="'+(tab===key)+'" aria-controls="asset-tab-'+key+'" data-action="detail-tab" data-id="'+key+'" class="'+(tab===key?'active':'')+'">'+label+'</button>').join('')+'</div><div class="panel-scroll asset-detail-scroll" id="detail-scroll">'+(tab==='semantics'?renderSemanticContent(asset):tab==='attributes'?renderAssetAttributes(asset):renderAssetLineage(asset))+'</div></aside>';
 }
 function startSemanticEditor(mode='edit',id=detailObject()?.id){
  const asset=findDetailObject(id);if(!asset)return;if(asset.semanticBuild==='生成中'){toast('语义生成中，请完成后再操作');return}
@@ -1339,13 +1341,51 @@ function startSemanticEditor(mode='edit',id=detailObject()?.id){
  }
  semanticEdit={id:asset.id,mode,original,values};renderSemanticEditor();
 }
+function semanticItems(value){return [...new Set(String(value||'').split(/[、,，;；\n]/).map(item=>item.trim()).filter(Boolean))]}
+function semanticCandidates(key,asset){
+ const root=detailRoot(),objects=[];
+ function collect(current){objects.push(current);for(const child of current.children||[])collect(child)}
+ collect(root);
+ if(key==='relatedAssets')return db.assets.filter(item=>item.id!==root.id).map(item=>item.name);
+ if(key==='primaryKeys')return objects.filter(item=>item.type==='field').map(item=>item.name);
+ if(key==='recommendedMetrics')return objects.filter(item=>item.type==='metric').map(item=>item.name);
+ if(['recommendedDimensions','analysisDimensions'].includes(key))return [...new Set([...objects.filter(item=>item.type==='dimension').map(item=>item.name),'销售区域','商品','客户','销售渠道','月份'])];
+ return {keywords:['销售','订单','财务','经营分析'],synonyms:[asset.name],scenarios:['日常经营监控','区域经营复盘','财务月结','预算编制'],audience:['销售经理','区域负责人','财务专员','数据分析师'],scopeObjects:['正式销售订单','客户','商品']}[key]||[];
+}
+function semanticControl(key,value,asset){
+ const tokenKeys=['keywords','synonyms','scenarios','audience','scopeObjects','primaryKeys','analysisDimensions','recommendedMetrics','recommendedDimensions','relatedAssets'];
+ const id='semantic-edit-'+key;
+ if(tokenKeys.includes(key)){
+  const items=semanticItems(value),reference=['primaryKeys','analysisDimensions','recommendedMetrics','recommendedDimensions','relatedAssets'].includes(key),candidates=semanticCandidates(key,asset).filter(item=>!items.includes(item));
+  return '<div class="semantic-token-box" id="'+id+'">'+items.map(item=>'<span class="semantic-token">'+esc(item)+'<button aria-label="移除'+esc(item)+'" data-action="semantic-token-remove" data-key="'+key+'" data-value="'+esc(item)+'">×</button></span>').join('')+(reference?'<select aria-label="添加'+esc(key==='primaryKeys'?'主键':key==='relatedAssets'?'关联资产':'推荐对象')+'" data-semantic-reference="'+key+'"><option value="">选择'+(key==='primaryKeys'?'字段':key==='relatedAssets'?'资产':'对象')+'…</option>'+candidates.map(item=>'<option>'+esc(item)+'</option>').join('')+'</select>':'<div class="semantic-token-entry"><input id="semantic-token-'+key+'" data-semantic-token-input="'+key+'" placeholder="'+(key==='synonyms'?'输入业务中常用的其他叫法':'输入并按 Enter 添加')+'"><button data-action="semantic-token-add" data-key="'+key+'">添加</button></div>')+'</div>'+(!reference?'<div class="semantic-suggestions">'+candidates.slice(0,5).map(item=>'<button data-action="semantic-token-pick" data-key="'+key+'" data-value="'+esc(item)+'">＋ '+esc(item)+'</button>').join('')+'</div>':'')+'<p class="semantic-control-help">'+(reference?'从当前可用对象中选择，可逐项移除。':key==='synonyms'?'填写用户可能使用的其他叫法，帮助 AI 匹配相同业务概念。':'每项单独维护，输入后按 Enter 添加；多个条目可用逗号分隔。')+'</p>';
+ }
+ if(key==='timeGrains')return '<div class="semantic-choices">'+['日','周','月','季度','年'].map(item=>'<label><input type="checkbox" data-semantic-multi="'+key+'" value="'+item+'" '+(semanticItems(value).includes(item)?'checked':'')+'>'+item+'</label>').join('')+'</div>';
+ const enums={aggregation:['求和','计数','去重计数','平均值','最大值','最小值','先汇总再计算比率'],timeBasis:['按订单日期统计','按支付日期统计','按发货日期统计','按收入确认日期统计'],unit:['元','万元','亿元','%','个','单','人'],nullHandling:['保留空值','空值按 0 处理','忽略空值'],zeroHandling:['返回空值','返回 0','提示无法计算']};
+ if(enums[key])return '<select id="'+id+'" data-semantic-edit="'+key+'"><option value="">请选择</option>'+[...new Set([...(value?[value]:[]),...enums[key]])].map(item=>'<option '+(item===value?'selected':'')+'>'+esc(item)+'</option>').join('')+'</select>';
+ if(key==='precision')return '<input id="'+id+'" type="number" min="0" max="10" step="1" data-semantic-edit="'+key+'" value="'+esc(value)+'"><p class="semantic-control-help">保留的小数位数，填写 0–10 的整数。</p>';
+ if(['effectiveAt','expiresAt'].includes(key))return '<input id="'+id+'" type="date" data-semantic-edit="'+key+'" value="'+(/^\d{4}-\d{2}-\d{2}$/.test(value)?esc(value):'')+'"><p class="semantic-control-help">'+(key==='expiresAt'?'留空表示长期有效。':'留空表示未限定生效日期。')+'</p>';
+ if(['name','ruleVersion'].includes(key))return '<input id="'+id+'" data-semantic-edit="'+key+'" value="'+esc(value)+'" maxlength="80">';
+ const placeholders={description:'用业务语言说明它是什么、解决什么问题，以及需要注意的口径。',body:'写清规则适用于什么情况、应如何判断，以及例外情况。可分段或使用编号。',basis:'例如：制度名称、条款编号或会议结论；有链接可一并填写。',conditions:'例如：仅统计已支付且未全额退款的正式订单。',grain:'例如：每行代表一笔订单中的一件商品。'};
+ return '<textarea id="'+id+'" data-semantic-edit="'+key+'" rows="'+(key==='body'?9:3)+'" class="'+(key==='body'?'semantic-document-editor':'')+'" placeholder="'+esc(placeholders[key]||'描述该项业务含义')+'">'+esc(value)+'</textarea>';
+}
+function renderSemanticField(key,label,asset){
+ const edit=semanticEdit,ai=edit.mode==='optimize';
+ return '<div class="field"><label for="semantic-edit-'+key+'">'+label+(['name','description','body'].includes(key)?'<span class="required-mark"> *</span>':'')+'</label>'+(ai&&['description','synonyms'].includes(key)?'<div class="semantic-before"><span>当前内容</span>'+esc(edit.original[key]||'未填写')+'</div>':'')+semanticControl(key,edit.values[key]||'',asset)+'</div>';
+}
 function renderSemanticEditor(){
  const edit=semanticEdit,asset=findDetailObject(edit.id);if(!asset)return;edit.confirming=false;
- const ai=edit.mode==='optimize',fields=[['name','业务名称',1],['description','业务描述',4],['keywords','关键词',1],['synonyms','同义词',1],['scenarios','适用场景',2],['audience','主要适用人群',1],...(asset.semanticFields||[]),...('body'in edit.values?[['body',asset.type==='rule'?'规则正文':'知识正文',7]]:[])];
- const body='<div class="dialog-body semantic-editor-body"><div class="semantic-editor-context">'+assetIcon(asset)+'<div><strong>'+esc(asset.name)+'</strong><span>语义版本 v'+semanticVersion(asset)+' · '+semanticStatus(asset)+'</span></div></div>'+(ai?'<div class="semantic-ai-notice">'+svg('spark')+'AI 建议草稿 · 请核对业务口径后保存</div>':'')+'<div class="semantic-editor-fields">'+fields.map(([key,label,rows])=>'<div class="field"><label for="semantic-edit-'+key+'">'+label+(key==='name'||key==='description'?'<span class="required-mark"> *</span>':'')+'</label>'+(ai&&(key==='description'||key==='synonyms')?'<div class="semantic-before"><span>当前内容</span>'+esc(edit.original[key]||'未填写')+'</div>':'')+(rows===1?'<input id="semantic-edit-'+key+'" data-semantic-edit="'+key+'" value="'+esc(edit.values[key])+'" maxlength="'+(key==='name'?80:300)+'">':'<textarea id="semantic-edit-'+key+'" data-semantic-edit="'+key+'" rows="'+rows+'">'+esc(edit.values[key])+'</textarea>')+'</div>').join('')+'</div><p class="semantic-save-note">'+(semanticCertified(asset)?'保存变更后，当前认证将变为“待重新认证”。取消编辑会保留已认证版本。':'保存后为未认证语义，可回到详情核对并认证。')+'</p><div id="semantic-edit-error" class="form-error" role="alert"></div></div>';
+ const ai=edit.mode==='optimize',fields=[['name',asset.type==='rule'?'规则标题':'业务名称',1],['description',asset.type==='rule'?'规则摘要':'业务描述',4],...(asset.type==='rule'?[['body','规则正文',9]]:[]),['keywords','关键词',1],['synonyms','同义词',1],['scenarios','适用场景',2],['audience','主要适用人群',1],...(asset.semanticFields||[])];
+ const optionalKeys=['ruleVersion','effectiveAt','expiresAt'];
+ const body='<div class="dialog-body semantic-editor-body"><div class="semantic-editor-context">'+assetIcon(asset)+'<div><strong>'+esc(asset.name)+'</strong><span>语义版本 v'+semanticVersion(asset)+' · '+semanticStatus(asset)+'</span></div></div>'+(ai?'<div class="semantic-ai-notice">'+svg('spark')+'AI 建议草稿 · 请核对业务口径后保存</div>':'')+'<div class="semantic-editor-fields">'+fields.filter(([key])=>!optionalKeys.includes(key)).map(([key,label])=>renderSemanticField(key,label,asset)).join('')+(asset.type==='rule'?'<details class="semantic-optional" '+(edit.optionalOpen?'open':'')+'><summary>版本与有效期（可选）</summary>'+fields.filter(([key])=>optionalKeys.includes(key)).map(([key,label])=>renderSemanticField(key,label,asset)).join('')+'</details>':'')+'</div><p class="semantic-save-note">'+(semanticCertified(asset)?'保存变更后，当前认证将变为“待重新认证”。取消编辑会保留已认证版本。':'保存后为未认证语义，可回到详情核对并认证。')+'</p>'+(asset.source==='BI 同步'?'<p class="semantic-control-help">这里维护供 AI 理解的语义，来源平台的计算定义保持不变。</p>':'')+'<div id="semantic-edit-error" class="form-error" role="alert"></div></div>';
  modal(ai?'智能优化语义':'编辑语义',body,'<button class="secondary" data-action="semantic-editor-cancel">取消</button><button class="primary" data-action="semantic-editor-save">'+(ai?'采纳并保存':'保存语义')+'</button>',true);dialog.classList.add('semantic-editor-dialog');
 }
-function captureSemanticEditor(){if(semanticEdit)for(const input of dialog.querySelectorAll('[data-semantic-edit]'))semanticEdit.values[input.dataset.semanticEdit]=input.value}
+function captureSemanticEditor(){
+ if(!semanticEdit)return;
+ for(const input of dialog.querySelectorAll('[data-semantic-edit]'))semanticEdit.values[input.dataset.semanticEdit]=input.value;
+ for(const key of new Set([...dialog.querySelectorAll('[data-semantic-multi]')].map(input=>input.dataset.semanticMulti)))semanticEdit.values[key]=[...dialog.querySelectorAll('[data-semantic-multi="'+key+'"]:checked')].map(input=>input.value).join('、');
+ for(const input of dialog.querySelectorAll('[data-semantic-token-input]'))if(input.value.trim())semanticEdit.values[input.dataset.semanticTokenInput]=[...new Set([...semanticItems(semanticEdit.values[input.dataset.semanticTokenInput]),...semanticItems(input.value)])].join('、');
+ semanticEdit.optionalOpen=!!dialog.querySelector('.semantic-optional[open]');
+}
 function cancelSemanticEditor(){
  if(!semanticEdit){closeDialog();return}if(semanticEdit.confirming){renderSemanticEditor();return}
  captureSemanticEditor();
@@ -1357,6 +1397,8 @@ function commitSemanticEditor(){
  captureSemanticEditor();const edit=semanticEdit,asset=findDetailObject(edit?.id);if(!asset)return;
  const values=Object.fromEntries(Object.entries(edit.values).map(([fieldKey,fieldValue])=>[fieldKey,fieldValue.trim()]));
  if(!values.name||!values.description||('body'in values&&!values.body)){document.getElementById('semantic-edit-error').textContent='请填写业务名称、业务描述'+('body'in values?'和正文':'')+'。';return}
+ if('precision'in values&&values.precision!==''&&(!Number.isInteger(Number(values.precision))||Number(values.precision)<0||Number(values.precision)>10)){document.getElementById('semantic-edit-error').textContent='小数精度请输入 0–10 的整数。';return}
+ if(values.effectiveAt&&values.expiresAt&&values.expiresAt<values.effectiveAt){document.getElementById('semantic-edit-error').textContent='失效时间不能早于生效时间。';return}
  const changed=saveSemanticValues(asset,values);semanticEdit=null;closeDialog();save();render();toast(changed?'语义已保存，请核对后认证':'内容未变化，保留当前认证状态');
 }
 function openSemanticCertification(){
@@ -1375,8 +1417,18 @@ function commitSemanticCertification(){
 }
 function handleSemanticDetailAction(action,target){
  switch(action){
+ case'asset-preview':openAssetPreview();return true;
+ case'preview-page':openAssetPreview(target.dataset.id);return true;
+ case'semantic-token-add':case'semantic-token-pick':case'semantic-token-remove':{
+  if(!semanticEdit)return true;
+  const scroll=dialog.querySelector('.semantic-editor-body')?.scrollTop||0,key=target.dataset.key;
+  captureSemanticEditor();
+  const value=target.dataset.value||dialog.querySelector('[data-semantic-token-input="'+key+'"]')?.value||'';
+  semanticEdit.values[key]=(action==='semantic-token-remove'?semanticItems(semanticEdit.values[key]).filter(item=>item!==value):[...new Set([...semanticItems(semanticEdit.values[key]),...semanticItems(value)])]).join('、');
+  renderSemanticEditor();requestAnimationFrame(()=>{dialog.querySelector('[data-semantic-token-input="'+key+'"]')?.focus({preventScroll:true});dialog.querySelector('.semantic-editor-body').scrollTop=scroll});return true;
+ }
  case'assistant-enrich':if(state.detail){startSemanticEditor('optimize');return true}break;
- case'detail-object':state.detailPath=target.dataset.path?target.dataset.path.split('|'):[];state.detailTabAsset=null;render();return true;
+ case'detail-object':state.detailPath=target.dataset.path?target.dataset.path.split('|'):[];state.detailTabAsset=null;render();document.querySelector('.detail-structure-list [aria-selected="true"]')?.scrollIntoView({block:'nearest'});return true;
  case'detail-relation':state.detail=target.dataset.id;state.detailPath=target.dataset.path?target.dataset.path.split('|'):[];state.detailTabAsset=null;state.chat=false;render();return true;
  case'detail-tab':state.detailTab=target.dataset.id;render();return true;
  case'semantic-edit':startSemanticEditor();return true;
@@ -1392,6 +1444,33 @@ function handleSemanticDetailAction(action,target){
 }
 dialog.addEventListener('cancel',event=>{if(semanticEdit){event.preventDefault();event.stopImmediatePropagation();cancelSemanticEditor()}},true);
 dialog.addEventListener('change',event=>{if(event.target.id==='semantic-cert-ack'){const button=dialog.querySelector('[data-action="semantic-cert-confirm"]');if(button)button.disabled=!event.target.checked}});
+dialog.addEventListener('change',event=>{
+ const key=event.target.dataset.semanticReference;if(!key||!semanticEdit||!event.target.value)return;
+ const scroll=dialog.querySelector('.semantic-editor-body').scrollTop;captureSemanticEditor();semanticEdit.values[key]=[...new Set([...semanticItems(semanticEdit.values[key]),event.target.value])].join('、');renderSemanticEditor();requestAnimationFrame(()=>{dialog.querySelector('[data-semantic-reference="'+key+'"]')?.focus({preventScroll:true});dialog.querySelector('.semantic-editor-body').scrollTop=scroll});
+});
+dialog.addEventListener('keydown',event=>{
+ const key=event.target.dataset.semanticTokenInput;if(key&&event.key==='Enter'&&!event.isComposing){event.preventDefault();dialog.querySelector('[data-action="semantic-token-add"][data-key="'+key+'"]').click()}
+});
+function assetPreviewLabel(asset){
+ const root=detailRoot();return root.type==='knowledge'?'预览文档':root.type==='rule'?'阅读规则':['fr','dashboard'].includes(root.type)?'预览'+(asset===root?'原资产':'所在页面'):['data','excel'].includes(root.type)?'预览数据':'查看模型结构';
+}
+function openAssetPreview(pageId){
+ const root=detailRoot(),asset=detailObject();if(!root)return;
+ const note='<p class="preview-source-note">交互示例预览 · '+esc(root.sourceSystem||root.source)+' · '+esc(root.sourceKey||root.id)+'</p>';
+ let content='';
+ if(['knowledge','rule'].includes(root.type))content='<article class="preview-document"><h2>'+esc(root.name)+'</h2><p>'+esc(root.body||'尚未获取原文内容。')+'</p>'+(root.type==='rule'&&root.basis?'<hr><p>来源依据：'+esc(root.basis)+'</p>':'')+'</article>';
+ else if(['dashboard','fr'].includes(root.type)){
+  const pages=root.type==='dashboard'?root.children||[]:[],active=pageId||state.detailPath?.[0]||pages[0]?.id;
+  content='<h2 style="font-size:20px;margin:5px 0 20px">'+esc(root.name)+'</h2><div class="preview-dashboard-tabs">'+pages.map(page=>'<button class="'+(active===page.id?'active':'')+'" data-action="preview-page" data-id="'+page.id+'">'+esc(page.name)+'</button>').join('')+'</div><p class="preview-source-note">统计周期：本月　　销售区域：全部'+(asset!==root?'　　当前定位：'+esc(asset.name):'')+'</p><div class="preview-kpis"><div><small>销售额</small><strong>1,286 万</strong><span>较上月 +12.8%</span></div><div><small>订单量</small><strong>8,642</strong><span>较上月 +8.3%</span></div><div><small>毛利率</small><strong>32.6%</strong><span>较上月 +1.2%</span></div></div><section class="preview-chart"><h3>'+esc(pages.find(page=>page.id===active)?.name||'区域销售趋势')+' · 销售趋势</h3><div class="preview-bars">'+[45,62,56,74,67,89].map((height,index)=>'<div style="height:'+height+'%"><span>'+(index+7)+'月</span></div>').join('')+'</div><div style="height:25px"></div></section>';
+ }else if(['data','excel'].includes(root.type)){
+  const excel=root.type==='excel',headings=excel?['区域编号','月份','预算金额']:['订单编号','订单明细编号','支付金额','订单时间'],rows=excel?[['CN-EAST','2026-10','2800000'],['CN-SOUTH','2026-10','1900000'],['CN-NORTH','2026-10','2300000']]:[['SO-20261001','01','1280.00','2026-10-01 09:30'],['SO-20261002','01','368.00','2026-10-01 10:12'],['SO-20261003','02','5960.00','2026-10-01 11:06']];
+  content='<h3 style="margin:0 0 18px">'+esc(root.name)+(excel?' / 月度预算':'')+'</h3><table class="preview-table"><thead><tr>'+headings.map(heading=>'<th>'+heading+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(value=>'<td>'+esc(value)+'</td>').join('')+'</tr>').join('')+'</tbody></table><p class="preview-source-note" style="margin-top:14px">仅展示模拟样本；正式产品按源资产访问与数据权限获取预览。</p>';
+ }else{
+  function modelBranch(object,depth){return '<p style="padding-left:'+depth*20+'px">'+esc(typeNames[object.type])+' · '+esc(object.name)+'</p>'+(object.children||[]).map(child=>modelBranch(child,depth+1)).join('')}
+  content='<article class="preview-document"><h2>'+esc(root.name)+'</h2>'+modelBranch(root,0)+'</article>';
+ }
+ modal(root.type==='knowledge'?'文档预览':root.type==='rule'?'规则全文':'原资产预览','<div class="dialog-body">'+note+content+'</div>','<button class="primary" data-action="close-dialog">关闭预览</button>',true);dialog.classList.add('asset-preview-dialog');
+}
 
 
 function demoSemanticFields(entries){return entries.map(([key,label])=>[key,label,2])}
@@ -1441,10 +1520,10 @@ function makeAssetTypeExamples(){
   children:[demoAssetNode('topic-metric','销售额','metric','用于主题销售趋势分析。',{technicalAttributes:[['计算表达式','SUM(支付金额)'],['时间字段','订单日期']],upstream:[{root:'example-orders',path:[]}],downstream:[]}),demoAssetNode('topic-dimension','月份','dimension','按自然月汇总。',{technicalAttributes:[['来源字段','订单日期'],['时间粒度','月']],upstream:[{root:'example-orders',path:[]}],downstream:[]})],childLabel:'指标与维度',upstream:[{root:'example-orders',path:[]}],downstream:[]
  });
  const knowledge=demoAssetNode('example-knowledge','收入确认操作手册','knowledge','收入确认制度的操作说明与常见问题。',{source:'知识文件',sourceSystem:'文件上传',sourceKey:'revenue_handbook.pdf',sourceDirectory:'本地上传 / 财务制度',body:'一、适用范围\n适用于对外销售的商品及服务。\n\n二、确认时点\n商品控制权转移且客户验收完成后确认收入。\n\n三、常见问题\n预收款暂计合同负债；退款按已批准的财务口径处理。',technicalAttributes:[['文件类型','PDF'],['文件名','收入确认操作手册.pdf']],upstream:[],downstream:[]});
- const rule=demoAssetNode('example-rule','有效订单过滤规则','rule','统一经营分析中有效订单的筛选范围。',{source:'直接编写',sourceSystem:'Dora',sourceKey:'rule_valid_order',sourceDirectory:'Dora / 财务 / 业务规则',
+ const rule=demoAssetNode('example-rule','有效订单判定口径','rule','统一经营分析中有效订单的筛选范围。',{source:'直接编写',sourceSystem:'Dora',sourceKey:'rule_valid_order',sourceDirectory:'Dora / 财务 / 业务规则',
   body:'有效订单：已支付、未全额退款且不是测试订单。\n适用于销售额、订单量和毛利率的经营分析。',semanticFields:demoSemanticFields([['basis','来源依据'],['scopeObjects','适用对象'],['relatedAssets','关联资产'],['ruleVersion','规则版本'],['effectiveAt','生效时间'],['expiresAt','失效时间']]),
-  basis:'《订单统计管理办法》第三条；财务月结口径会议纪要',scopeObjects:'正式销售订单',relatedAssets:'销售订单明细、销售经营模型指标集',ruleVersion:'1.2',effectiveAt:'2026-01-01',expiresAt:'长期有效',
-  technicalAttributes:[['规则类型','SQL 条件'],['表达式',"payment_status = 'PAID' AND refund_amount < payment_amount AND is_test = false"],['输入参数','统计开始日期、统计结束日期'],['依赖字段','payment_status、refund_amount、payment_amount、is_test'],['输出结果','有效订单明细'],['执行顺序','读取权限内数据 → 日期筛选 → 有效订单过滤'],['失败处理','中止当前计算并提示规则执行失败']],
+  basis:'《订单统计管理办法》第三条；财务月结口径会议纪要',scopeObjects:'正式销售订单',relatedAssets:'销售订单明细、销售经营模型指标集',ruleVersion:'1.2',effectiveAt:'2026-01-01',expiresAt:'',executable:false,
+  technicalAttributes:[],
   upstream:[{root:'example-orders',path:[]}],downstream:[{root:'example-model',path:[]}]
  });
  return [fr,dashboard,dataset,excel,model,topic,knowledge,rule];
@@ -1459,6 +1538,12 @@ function normalizeDemoSource(root){
  }apply(root);
 }
 function ensureAssetTypeExamples(){
+ if(!db.ruleContentMigration){
+  const rule=getAsset('example-rule');
+  if(rule){rule.executable=false;if(rule.name==='有效订单过滤规则'&&semanticVersion(rule)===1&&!semanticCertified(rule))rule.name='有效订单判定口径';if(rule.expiresAt==='长期有效')rule.expiresAt='';}
+  db.ruleContentMigration=1;
+ }
+ for(const rule of db.assets.filter(asset=>asset.type==='rule'))if(!rule.semanticFields)rule.semanticFields=demoSemanticFields([['basis','来源依据'],['scopeObjects','适用对象'],['relatedAssets','关联资产'],['ruleVersion','规则版本'],['effectiveAt','生效时间'],['expiresAt','失效时间']]);
  if(db.assetTypeExamplesVersion===1){for(const asset of db.assets.filter(asset=>asset.id.startsWith('example-')))normalizeDemoSource(asset);return}
  if(!getDomain('finance'))return;
  if(!db.groups.some(group=>group.id==='asset-type-examples'))db.groups.unshift({id:'asset-type-examples',domain:'finance',parent:null,name:'资产类型示例'});
@@ -1484,8 +1569,12 @@ function detailObjectPath(){
 function detailsPathButton(object,path){return '<button data-action="detail-object" data-path="'+esc(path.join('|'))+'">'+assetIcon(object)+'<span>'+esc(object.name)+'</span>'+(object.children?.length?'<small>'+object.children.length+'</small>':'')+'</button>'}
 function renderDetailStructure(){
  const root=detailRoot();if(!root?.children?.length)return '';
- const path=state.detailPath||[],selected=detailObject();
- return '<section class="detail-structure"><header><span>'+esc(root.childLabel||'资产内部结构')+'</span><small>同一资产内查看</small></header><div class="detail-structure-list">'+(path.length?'<button class="detail-return-parent" data-action="detail-object" data-path="'+esc(path.slice(0,-1).join('|'))+'">'+svg('back')+'返回 '+esc(detailObjectPath().at(-2)?.name||root.name)+'</button>':'')+(selected.children||[]).map(child=>detailsPathButton(child,[...path,child.id])).join('')+(path.length&&!selected.children?.length?'<p class="detail-leaf-note">'+esc(typeNames[selected.type])+' · 所属资产 '+esc(root.name)+'</p>':'')+'</div></section>';
+ const selectedPath=(state.detailPath||[]).join('|');
+ function row(object,path,depth){
+  const selected=selectedPath===path.join('|');
+  return '<button role="treeitem" aria-level="'+(depth+1)+'" aria-selected="'+selected+'" class="'+(selected?'selected':'')+'" style="--tree-depth:'+depth+'" data-action="detail-object" data-path="'+esc(path.join('|'))+'">'+assetIcon(object)+'<span>'+esc(object.name)+'</span>'+(selected?'<small>当前</small>':'')+'</button>'+(object.children||[]).map(child=>row(child,[...path,child.id],depth+1)).join('');
+ }
+ return '<section class="detail-structure"><header><span>'+esc(root.childLabel||'资产内部结构')+'</span></header><div class="detail-structure-list" role="tree" aria-label="资产内部结构">'+row(root,[],0)+'</div></section>';
 }
 function relationObject(relation){
  let target=getAsset(relation.root);for(const id of relation.path||[])target=target?.children?.find(item=>item.id===id);return target;
