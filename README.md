@@ -69,6 +69,8 @@ uxdemo/
 
 原型中的 BI、AI 和权限采用本地模拟，编辑结果保存在各自浏览器中。交互说明见 `enterprise-assets/interaction-spec.md`。
 
+企业资产类型与内部层级：[打开完整类型示例](https://zui-luo.github.io/dorauxdemo/enterprise-assets/prototype.html?demo=asset-types)。财务首组包含八类资产，模板组件、仪表板页签、模型指标/维度及 Excel 工作表/字段均在详情内逐层查看。
+
 直接双击任意 `.html` 文件，或用浏览器打开：
 
 ```bash
