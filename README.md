@@ -10,7 +10,7 @@
 
 | 原型 | 描述 | 文件 |
 |------|------|------|
-| BI 目录 · 数据分析小助手 | 目录助手与当前仪表板的专属助手共用侧栏，对比「A 手动进入」和「B 随页恢复」 | [打开原型](bi-directory-assistant/prototype.html) · [交互说明](bi-directory-assistant/interaction-spec.md) |
+| BI 目录 · 数据分析小助手 | 目录助手与当前仪表板的专属助手共用侧栏，对比「A 手动进入」「B 随页恢复」「C 侧栏内进入」 | [打开原型](bi-directory-assistant/prototype.html) · [交互说明](bi-directory-assistant/interaction-spec.md) |
 | Dora 企业资产 | 资产总览对话、资产问题检测、业务域目录、BI 同步与 AI 分组方案审核 | [在线打开](https://zui-luo.github.io/dorauxdemo/enterprise-assets/) · `enterprise-assets/prototype.html` |
 | UX Demo 工作流说明 | 解释基于代码库、AGENTS 与 Skill 的原型协作工作流 | `workflow-explainer.html` |
 | Dora 新架构设计 · 跳转方案 | 前后台通过页面覆盖切换 | `dora-new-architecture-design/dora-new-architecture-design-overlay.html` |

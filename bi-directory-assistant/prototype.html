@@ -27,7 +27,7 @@ html, body, #app {width:100%;height:100%;margin:0;overflow:hidden}
 .ws-demo-switch button[aria-pressed="true"] {background:white;color:#214bb1;font-weight:650;box-shadow:0 1px 3px #22396824}
 .ws-demo-switch button:focus-visible {outline:2px solid var(--ws-blue);outline-offset:-2px}
 .ws-demo-select {display:none;max-width:108px;height:30px;padding:0 4px;border:1px solid #ced9ec;border-radius:6px;background:#f5f7fd;color:#294b89;font:inherit;font-size:11px}
-@container scheme-switch (max-width:185px) {
+@container scheme-switch (max-width:288px) {
   .ws-demo-switch {display:none}
   .ws-demo-select {display:block}
 }
@@ -348,6 +348,24 @@ html, body, #app {width:100%;height:100%;margin:0;overflow:hidden}
 .ap-fixed-source { min-height: 32px; padding: 5px 9px; margin-bottom: 7px; background: #f0f8f6; border: 1px solid #d9e9e5; border-radius: 7px; }
 .ap-fixed-source > span, .ap-fixed-source > svg { flex: none; }
 .ap-fixed-source > strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: #325f5c; }
+.ap-sidebar { container-type: inline-size; }
+.ap-sidebar .ap-header { gap: 8px; justify-content: flex-start; }
+.ap-sidebar .ap-header-actions { margin-left: auto; }
+#assistant-panel .ap-agent-link { display: inline-flex; align-items: center; flex: 0 1 auto; min-width: 0; gap: 4px; padding: 4px 7px; border: 1px solid #c6dedc; border-radius: 6px; background: #f1f9f7; color: #246a68; font-size: 11px; font-weight: 550; white-space: nowrap; }
+#assistant-panel .ap-agent-link:hover { border-color: #85b5b1; background: #e4f3ef; }
+.ap-agent-link span { overflow: hidden; text-overflow: ellipsis; }
+.ap-agent-link svg { transform: rotate(90deg); }
+.ap-sidebar [data-ap="directory"] svg { transform: rotate(-90deg); }
+@container (max-width: 365px) {
+  .ap-sidebar .ap-header { padding-inline: 10px; gap: 6px; }
+  .ap-sidebar .ap-brand { gap: 5px; }
+  .ap-sidebar .ap-brand-text > strong { font-size: 14px; }
+  .ap-sidebar .ap-brand .ap-mark { width: 25px; height: 25px; border-radius: 7px; }
+  .ap-sidebar .ap-brand .ap-mark svg { width: 18px; height: 18px; }
+  #assistant-panel.ap-sidebar .ap-icon-button { width: 25px; height: 28px; }
+  .ap-sidebar .ap-header-actions { gap: 0; }
+  #assistant-panel .ap-agent-link { padding-inline: 5px; gap: 2px; }
+}
 </style>
   <style>
 #overlay-root, #feedback {
@@ -764,7 +782,8 @@ html, body, #app {width:100%;height:100%;margin:0;overflow:hidden}
   const cmd = (action, key='') => 'data-ws-action="'+action+'" data-key="'+escape(key)+'"';
   const schemes = {
     manual:{label:'A 手动进入',hint:'在标签栏选择当前仪表板的专属助手或目录小助手。'},
-    follow:{label:'B 随页恢复',hint:'返回仪表板时，恢复该页上次使用的助手。'}
+    follow:{label:'B 随页恢复',hint:'返回仪表板时，恢复该页上次使用的助手。'},
+    sidebar:{label:'C 侧栏内进入',hint:'打开智能问数，在侧栏内进入当前仪表板的专属助手。'}
   };
   const specialistFor = id => window.DirectoryDemo?.specialists?.[id];
   const tool = (action, name, label) => '<button type="button" class="ws-icon-btn" '+cmd(action)+' title="'+label+'" aria-label="'+label+'">'+icon(name)+'</button>';
@@ -842,7 +861,7 @@ html, body, #app {width:100%;height:100%;margin:0;overflow:hidden}
       if (action==='scheme') return window.BI.setScheme(key);
       if (action==='specialist') return window.BI.enterDedicated(key);
       if (action==='assistant') {
-        if (!state.panelOpen||state.dedicatedId) return window.BI.showDirectory();
+        if (!state.panelOpen||(state.scheme!=='sidebar'&&state.dedicatedId)) return window.BI.showDirectory();
         return window.BI.togglePanel();
       }
       if (action==='folder') ui.collapsed.has(key)?ui.collapsed.delete(key):ui.collapsed.add(key);
@@ -860,7 +879,8 @@ html, body, #app {width:100%;height:100%;margin:0;overflow:hidden}
     if (!root) return;
     const scheme=state.scheme||'manual';
     const active=state.active||'home';
-    const specialist=specialistFor(active);
+    const sidebarEntry=scheme==='sidebar';
+    const specialist=sidebarEntry?null:specialistFor(active);
     root.querySelectorAll('.ws-demo-switch button').forEach(button=>{
       button.setAttribute('aria-pressed',String(button.dataset.key===scheme));
     });
@@ -881,9 +901,12 @@ html, body, #app {width:100%;height:100%;margin:0;overflow:hidden}
     shell.classList.toggle('assistant-open',state.panelOpen);
     root.querySelector('#assistant-panel').hidden=!state.panelOpen;
     const directory=root.querySelector('.ws-assistant-toggle');
-    directory.setAttribute('aria-expanded',String(state.panelOpen&&!state.dedicatedId));
-    directory.setAttribute('aria-pressed',String(state.panelOpen&&!state.dedicatedId));
-    directory.title=state.panelOpen&&!state.dedicatedId?'收起目录小助手':'打开目录小助手，分析当前会话数据';
+    const name=sidebarEntry?'智能问数':'目录小助手';
+    const expanded=state.panelOpen&&(sidebarEntry||!state.dedicatedId);
+    directory.querySelector('span').textContent=name;
+    directory.setAttribute('aria-expanded',String(expanded));
+    directory.setAttribute('aria-pressed',String(expanded));
+    directory.title=(expanded?'收起':'打开')+name;
     const treeSignature=JSON.stringify([state.active,state.resources,ui.query,ui.view,[...ui.collapsed],ui.recent]);
     if (treeSignature!==previousTree) {
       root.querySelector('.ws-tree-rows').innerHTML=treeRows();
@@ -927,7 +950,7 @@ html, body, #app {width:100%;height:100%;margin:0;overflow:hidden}
   const mark = (small = false) => `<span aria-hidden="true" class="ap-mark${small ? ' ap-mark-small' : ''}"><svg viewBox="0 0 32 32" fill="none"><path d="M15.1 4.5c1.7 6.2 3.2 8 9.5 10.2-6.2 1.8-8.1 4-10 10.7-1.6-6.2-3.6-8.7-9.3-10.4 6.1-2 7.9-4.1 9.8-10.5Z" fill="currentColor"/><path d="M25 1.8c.7 2.6 1.6 3.5 4 4.3-2.4.7-3.3 1.8-4.1 4.5-.8-2.5-1.6-3.6-4-4.4 2.5-.7 3.3-1.8 4.1-4.4Z" fill="currentColor" opacity=".84"/></svg></span>`;
   const views = new WeakMap();
   const specialists = () => window.DirectoryDemo.specialists || {};
-  const agentName = (state) => specialists()[state.specialistId]?.name || '数据分析小助手';
+  const agentName = (state) => specialists()[state.specialistId]?.name || (state.scheme === 'sidebar' ? '目录小助手' : '数据分析小助手');
   const sourcePage = (state) => state.resources.find((item) => item.id === state.specialistId);
   const agentMark = (id, small = false) => id
     ? `<span aria-hidden="true" class="ap-mark ap-agent-mark${small ? ' ap-mark-small' : ''}">${icon(id === 'sentiment' ? 'chart-no-axes-combined' : 'message-circle', 19)}</span>`
@@ -1029,8 +1052,13 @@ html, body, #app {width:100%;height:100%;margin:0;overflow:hidden}
 
   function identityHeader(state) {
     const id = state.specialistId;
-    return `<div class="ap-brand" role="heading" aria-level="2">${agentMark(id)}
-      <span class="ap-brand-text"><strong>${escape(agentName(state))}</strong><small>${id ? '仪表板专属 Agent' : '目录助手'}</small></span></div>
+    const sidebar = state.scheme === 'sidebar';
+    const page = sidebar && !id && specialists()[state.active] && state.resources.find(item => item.id === state.active);
+    const forward = page ? `<button type="button" class="ap-agent-link" data-ap="dedicated" aria-label="问${escape(page.short)}，打开${escape(specialists()[page.id].name)}" title="问${escape(page.short)}"><span>问${escape(page.short)}</span>${icon('arrow-up',12)}</button>` : '';
+    const back = sidebar && id ? actionButton('directory', '返回目录小助手', 'arrow-up') : '';
+    const subtitle = id ? '仪表板专属 Agent' : sidebar ? '' : '目录助手';
+    return `${back}<div class="ap-brand" role="heading" aria-level="2">${agentMark(id)}
+      <span class="ap-brand-text"><strong>${escape(agentName(state))}</strong>${subtitle ? '<small>' + subtitle + '</small>' : ''}</span></div>${forward}
       <div class="ap-header-actions">${actionButton('new', '新建会话', 'square-pen')}${actionButton('history', '历史会话', 'history')}${actionButton('close', '收起助手', 'panel-right-close')}</div>`;
   }
 
@@ -1058,6 +1086,14 @@ html, body, #app {width:100%;height:100%;margin:0;overflow:hidden}
       if (!button || button.disabled || !panel.contains(button)) return;
       const api = view.api;
       switch (button.dataset.ap) {
+        case 'dedicated':
+          api.enterDedicated(view.state.active);
+          panel.querySelector('[data-ap="directory"]')?.focus({preventScroll:true});
+          break;
+        case 'directory':
+          api.showDirectory();
+          (panel.querySelector('[data-ap="dedicated"]') || view.input).focus({preventScroll:true});
+          break;
         case 'new': api.newChat(); break;
         case 'history': api.showHistory(button); break;
         case 'close': api.togglePanel(); break;
@@ -1103,6 +1139,7 @@ html, body, #app {width:100%;height:100%;margin:0;overflow:hidden}
     }
 
     panel.classList.toggle('ap-specialist', !!fixed);
+    panel.classList.toggle('ap-sidebar', state.scheme === 'sidebar');
     panel.setAttribute('aria-label', agentName(state));
     view.summary.hidden = !!fixed;
     view.fixed.hidden = !fixed;
@@ -1158,7 +1195,7 @@ html, body, #app {width:100%;height:100%;margin:0;overflow:hidden}
       pageAgents:new Set(), directory, agents:new Map(), get session() { return directory.current; }};
   }
   const scenarios = new Map();
-  let state = createScenario('manual');
+  let state = createScenario('sidebar');
   scenarios.set(state.scheme, state);
   function bookFor(owner) {
     if (!owner) return state.directory;
@@ -1180,7 +1217,7 @@ html, body, #app {width:100%;height:100%;margin:0;overflow:hidden}
   function render() {
     window.Workspace.render(state);
     const owner = state.dedicatedId;
-    const view = {resources, tabs:state.tabs, active:state.active, panelOpen:state.panelOpen,
+    const view = {resources, scheme:state.scheme, tabs:state.tabs, active:state.active, panelOpen:state.panelOpen,
       specialistId:owner, session:bookFor(owner).current, sources:collectSources(owner)};
     window.AssistantPanel.render(view, document.getElementById('assistant-panel'), panelActions(owner));
     renderSessionFiles();
@@ -1238,7 +1275,7 @@ html, body, #app {width:100%;height:100%;margin:0;overflow:hidden}
     feedback.classList.remove('visible');
   }
   function setScheme(scheme) {
-    if (!['manual','follow'].includes(scheme) || scheme === state.scheme) return;
+    if (!['manual','follow','sidebar'].includes(scheme) || scheme === state.scheme) return;
     dismissPopups();
     if (!scenarios.has(scheme)) scenarios.set(scheme, createScenario(scheme));
     state = scenarios.get(scheme);
@@ -1246,6 +1283,7 @@ html, body, #app {width:100%;height:100%;margin:0;overflow:hidden}
   }
   function activatePage(id) {
     if (state.active === id) return;
+    if (state.scheme === 'sidebar' && state.dedicatedId) state.panelOpen = false;
     state.active = id;
     state.dedicatedId = state.scheme === 'follow' && state.pageAgents.has(id) ? id : null;
   }
@@ -1282,6 +1320,7 @@ html, body, #app {width:100%;height:100%;margin:0;overflow:hidden}
   function togglePanel() {
     dismissPopups();
     state.panelOpen = !state.panelOpen;
+    if (state.scheme === 'sidebar' && !state.panelOpen) state.dedicatedId = null;
     render();
   }
   function send(raw, owner = null) {
