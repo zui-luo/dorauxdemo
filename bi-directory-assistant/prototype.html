@@ -1,0 +1,1541 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fb">
+  <title>目录 · BI 分析平台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e80f0'/%3E%3Cpath d='M8 8h9v5h-5v3h6v5h-6v6H8zm12 0h5v19h-5z' fill='white'/%3E%3C/svg%3E">
+  <style>
+html, body, #app {width:100%;height:100%;margin:0;overflow:hidden}
+:root {
+  --ws-ink: #172b50;
+  --ws-muted: #62718b;
+  --ws-blue: #345fd6;
+  --ws-line: #dfe4ec;
+  --ws-tree-width: 244px;
+  --ws-rail-width: 68px;
+  --ws-panel-width: clamp(342px, 27vw, 560px);
+}
+.ws-shell, .ws-shell * {box-sizing:border-box}
+.ws-comparison {height:100vh;height:100dvh;display:flex;flex-direction:column;font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.ws-demo-slot {flex:1;min-width:0;height:52px;display:flex;align-items:center;justify-content:center;container:scheme-switch / inline-size}
+.ws-demo-bar {position:fixed;z-index:5;display:inline-flex;align-items:center;color:#344665}
+.ws-demo-switch {display:inline-flex;flex:none;gap:2px;padding:2px;border:1px solid #d5deed;border-radius:9px;background:#f2f5fa;box-shadow:0 1px 4px #172b5012}
+.ws-demo-switch button {appearance:none;border:0;border-radius:4px;background:none;padding:4px 10px;line-height:18px;font-family:inherit;font-size:12px;color:#52627e;cursor:pointer;white-space:nowrap}
+.ws-demo-switch button:hover {background:#f4f7fc}
+.ws-demo-switch button[aria-pressed="true"] {background:white;color:#214bb1;font-weight:650;box-shadow:0 1px 3px #22396824}
+.ws-demo-switch button:focus-visible {outline:2px solid var(--ws-blue);outline-offset:-2px}
+.ws-demo-select {display:none;max-width:108px;height:30px;padding:0 4px;border:1px solid #ced9ec;border-radius:6px;background:#f5f7fd;color:#294b89;font:inherit;font-size:11px}
+@container scheme-switch (max-width:185px) {
+  .ws-demo-switch {display:none}
+  .ws-demo-select {display:block}
+}
+.ws-shell {position:relative;flex:1;min-height:0;width:100%;display:flex;background:white;color:var(--ws-ink);font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:13px;line-height:1.45;isolation:isolate}
+.ws-platform {display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;overflow:hidden}
+.ws-shell button,.ws-shell input {font-family:inherit}
+.ws-shell button:focus-visible,.ws-shell input:focus-visible {outline:2px solid #6287ef;outline-offset:-2px}
+.ws-shell .ws-icon-btn,.ws-tree button,.ws-tabs button,.ws-tab-actions button,.ws-home button {margin:0;border:0;color:inherit;background:none;cursor:pointer;font:inherit}
+.ws-shell .ws-icon-btn {padding:0;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:4px;flex:none;color:#4f607c}
+.ws-shell .ws-icon-btn:hover {background:#e7ecf5;color:var(--ws-blue)}
+.ws-shell svg {flex-shrink:0}
+.ws-header {height:52px;flex:0 0 52px;display:flex;align-items:center;justify-content:space-between;padding:0 21px 0 19px;background:white;box-shadow:0 1px 8px #25396112;z-index:2;border-bottom:1px solid #e2e6ee}
+.ws-brand,.ws-header-right,.ws-header-right>span {display:flex;align-items:center}
+.ws-brand {gap:10px}
+.ws-brand strong {font-size:18px;letter-spacing:.2px;white-space:nowrap;line-height:1.2;font-weight:720;color:#152f56}
+.ws-logo {display:inline-block;position:relative;background:linear-gradient(105deg,#058aff,#26c4fb);width:31px;height:31px;border-radius:7px;overflow:hidden}
+.ws-logo i,.ws-logo em {display:block;position:absolute;border:3px solid white}
+.ws-logo i {left:8px;top:-4px;width:15px;height:17px;border-top:0;border-right:0}
+.ws-logo em {left:12px;top:10px;width:13px;height:25px;border-left:0;border-bottom:0}
+.ws-header-right {gap:21px;font-size:13px;color:#2d4264}
+.ws-header-right>span {gap:7px;white-space:nowrap}
+.ws-agent-brand {font-size:13px;font-weight:700;line-height:24px;padding:0 12px;color:white;letter-spacing:.2px;border-radius:18px;background:linear-gradient(107deg,#55c9f0 2%,#4278fc 52%,#7750e3)}
+.ws-area {display:flex;min-width:0;min-height:0;flex:1}
+.ws-rail {flex:0 0 var(--ws-rail-width);overflow:auto;background:#f6f7fa;border-right:1px solid #e5e8ed;scrollbar-width:none;padding:12px 0;color:#697b9e}
+.ws-rail-item {height:66px;display:flex;gap:7px;flex-direction:column;justify-content:center;align-items:center;font-size:12px;position:relative;line-height:1.2;user-select:none}
+.ws-rail-item svg {stroke-width:1.8}
+.ws-rail-item.is-active {color:#284eae;background:#e6ebf5;font-weight:600}
+.ws-rail-item.is-active::before {content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#365ec7}
+.ws-tree {display:flex;min-height:0;flex-direction:column;flex:0 0 var(--ws-tree-width);background:white;border-right:1px solid var(--ws-line);overflow:hidden;padding:9px 8px 0}
+.ws-tree-heading {display:flex;align-items:center;justify-content:space-between;padding:0 3px 4px 9px;height:28px}
+.ws-tree-heading strong {font-size:13px;font-weight:650;line-height:18px}
+.ws-tree-tools {display:flex;align-items:center;gap:4px;padding:5px 2px 11px}
+.ws-tree-tabs {display:flex;background:#f3f5f8;border-radius:16px;padding:2px;flex:1}
+.ws-tree-tabs button {height:24px;flex:1;display:grid;place-items:center;color:#647594;border-radius:13px}
+.ws-tree-tabs button.is-active {background:#dfe7fb;color:#315fce}
+.ws-tree-search {padding:0 4px 8px}
+.ws-tree-search[hidden],.ws-toolbar[hidden] {display:none!important}
+.ws-tree-search input {height:29px;width:100%;border:1px solid #bdc9dd;border-radius:4px;padding:0 8px;font-size:12px;color:var(--ws-ink)}
+.ws-tree-rows {flex:1;min-height:0;overflow:auto;padding:2px 0 12px;scrollbar-width:thin;scrollbar-color:#ced7e5 transparent}
+.ws-tree-rows button {display:flex;align-items:center;gap:7px;width:100%;text-align:left;white-space:nowrap;border-radius:3px;height:35px}
+.ws-tree-rows button:hover {background:#f0f3fa}
+.ws-tree-rows button span {min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ws-folder {padding:0 5px;font-size:13px;font-weight:570!important}
+.ws-folder svg:first-child {color:#566987}
+.ws-leaf {padding:0 6px 0 29px;font-size:12.5px!important}
+.ws-tree-rows .ws-leaf.is-active {background:#e2e9fb;color:#2c5ac2}
+.ws-tree-empty {padding:10px 12px;color:var(--ws-muted);font-size:12px}
+.ws-work,.ws-main {display:flex;flex-direction:column;min-width:0;min-height:0;flex:1}
+.ws-work {container:workspace / inline-size}
+.ws-tabs-bar {display:flex;align-items:stretch;height:42px;flex:0 0 42px;background:#f5f6fa;border-bottom:1px solid var(--ws-line);overflow:hidden}
+.ws-tabs {display:flex;min-width:0;flex:1;overflow:auto;scrollbar-width:none;align-items:stretch}
+.ws-tabs::-webkit-scrollbar,.ws-toolbar::-webkit-scrollbar {display:none}
+.ws-tabs-bar>.ws-restore {display:none}
+.tree-collapsed .ws-tree {display:none}
+.tree-collapsed .ws-tabs-bar>.ws-restore {align-self:center;display:grid;margin:0 4px}
+.ws-home-tab {display:grid;place-items:center;min-width:42px;position:relative}
+.ws-tab {display:flex;align-items:center;gap:5px;position:relative;padding:0 7px 0 12px;min-width:0;flex:0 0 auto;border-left:1px solid transparent;border-right:1px solid #e7eaf1}
+.ws-tab.is-active,.ws-home-tab.is-active {background:white}
+.ws-tab.is-active::before,.ws-home-tab.is-active::before {content:"";position:absolute;top:0;right:0;left:0;background:#4169d4;height:2px}
+.ws-tabs button.ws-tab-title {min-width:0;max-width:153px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0;font-size:12px;line-height:40px;font-weight:500;color:#465b7c}
+.ws-tab.is-active .ws-tab-title {color:#1e365e;font-weight:600}
+.ws-tabs .ws-tab-close {width:20px;height:20px;padding:0;border-radius:3px;display:grid;place-items:center;color:#97a4b9}
+.ws-tabs .ws-tab-close:hover {color:var(--ws-ink);background:#e6ebf7}
+.ws-tab-actions {display:flex;align-items:center;gap:6px;padding:0 11px 0 13px;flex:none}
+.ws-tab-actions .ws-assistant-toggle,.ws-tab-actions .ws-specialist-entry {display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;padding:0 10px;height:29px;border:1px solid #cbd5e9;border-radius:5px;background:white;color:#30476d;font-size:12px;font-weight:600}
+.ws-tab-actions button:hover {background:#f2f5fc;border-color:#9daed1}
+.ws-tab-actions .ws-assistant-toggle[aria-pressed="true"] {background:#e7efff;border-color:#92adeb;color:#274ca6}
+.ws-tab-actions .ws-specialist-entry[aria-pressed="true"] {background:#efeafa;border-color:#b6a4e6;color:#533b91}
+.ws-tab-actions button:focus-visible {outline:2px solid #365bcf;outline-offset:1px}
+.ws-tab-actions .ws-specialist-entry[hidden] {display:none}
+.ws-toolbar {height:39px;flex:0 0 39px;display:flex;align-items:center;gap:15px;overflow-x:auto;scrollbar-width:none;padding:0 13px;border-bottom:1px solid var(--ws-line);background:white;user-select:none}
+.ws-toolbar span {white-space:nowrap;display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#35486a;flex:none}
+.ws-toolbar i {flex:1}
+@media (max-width:480px) {.ws-brand strong{font-size:13px}.ws-header-right>.ws-agent-brand{font-size:10px;padding:0 5px}}
+@media (max-width:370px) {.ws-brand strong{display:none}}
+.ws-dashboard {flex:1;min-height:0;min-width:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#c7d0df transparent;background:#e9ecf1;padding:6px;display:flex;flex-direction:column;gap:6px;container-type:inline-size}
+.ws-card {background:white;padding:11px 12px 10px;min-width:0;flex:none}
+.ws-card h3 {margin:0 0 10px;color:#183250;font-weight:650;font-size:15px;line-height:21px}
+.ws-table-frame {overflow-x:auto;scrollbar-width:thin}
+.ws-table {width:100%;border-collapse:collapse;font-size:12px;line-height:1.45;font-variant-numeric:tabular-nums;white-space:nowrap;color:#253b5b}
+.ws-table th,.ws-table td {border:1px solid #dce4f0;height:29px;padding:4px 9px}
+.ws-table th {text-align:center;background:#6688c9;color:white;font-weight:600;border-color:#d5e0f4}
+.ws-table td {background:#f7f9fc;text-align:right}
+.ws-table tbody tr:nth-child(odd) td {background:#edf2fa}
+.ws-table td:first-child {text-align:left}
+.ws-table .ws-total td {font-weight:600;background:#ccd9f0!important}
+.ws-duo {display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:none;min-width:0}
+.ws-duo .ws-card {overflow:hidden}
+.ws-duo .ws-table {font-size:11.5px}
+.ws-duo .ws-table th,.ws-duo .ws-table td {padding-left:6px;padding-right:6px}
+.ws-duo .ws-table td:nth-child(2) {text-align:inherit}
+.ws-metrics {display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;flex:none}
+.ws-metrics>div {background:#fff;padding:16px 17px 14px}
+.ws-metrics span {display:block;color:#61708a;font-size:12px}
+.ws-metrics strong {display:block;margin-top:5px;font-size:26px;line-height:1.2;letter-spacing:-.8px;color:#284980;font-variant-numeric:tabular-nums}
+.ws-metrics small {font-size:12px;font-weight:500;letter-spacing:0;margin-left:4px;color:#65748a}
+.ws-bars {padding:4px 1px 9px;display:grid;gap:13px}
+.ws-bar-line {display:grid;grid-template-columns:64px minmax(30px,1fr) 66px;gap:8px;align-items:center;font-size:12px}
+.ws-bar-track {height:12px;background:#eef2f9;border-radius:2px;overflow:hidden}
+.ws-bar-track i {display:block;height:100%;background:#7095d6;border-radius:2px}
+.ws-bar-line b {text-align:right;font-weight:570;font-variant-numeric:tabular-nums;color:#415575}
+.ws-home {margin:auto;text-align:center;width:min(520px,94%);padding:35px 16px}
+.ws-home-symbol {display:grid;place-items:center;margin:0 auto;width:55px;height:55px;background:#e0e9fc;border-radius:13px;color:var(--ws-blue)}
+.ws-home h2 {font-size:20px;line-height:1.5;margin:13px 0 3px}
+.ws-home p {margin:0 0 22px;color:var(--ws-muted)}
+.ws-home-links {display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;text-align:left}
+.ws-home-links button {display:flex;align-items:center;gap:8px;background:white;border-radius:6px;border:1px solid var(--ws-line);padding:9px 10px;font-size:12px;text-align:left}
+.ws-home-links button svg:last-child {margin-left:auto;color:#8694a9}
+.ws-home-links button:hover {border-color:#b8c9f1;color:var(--ws-blue)}
+.ws-shell>#assistant-panel {position:relative;width:var(--ws-panel-width);flex:0 0 var(--ws-panel-width);max-width:100%;min-width:0;min-height:0;z-index:3;border-left:1px solid #dce2ec;background:white}
+.ws-shell>#assistant-panel[hidden] {display:none!important}
+@container (max-width:665px) {.ws-duo{grid-template-columns:1fr}.ws-metrics>div{padding:12px}.ws-metrics strong{font-size:21px}.ws-card{padding:9px}.ws-table{font-size:11.5px}}
+@media (max-width:1350px) {:root{--ws-tree-width:219px;--ws-rail-width:62px}.ws-toolbar{gap:13px}.ws-tree-rows button{gap:5px}.ws-leaf{padding-left:23px}.ws-tab-actions{gap:3px}}
+@media (max-width:1100px) {:root{--ws-tree-width:200px;--ws-rail-width:58px}.ws-header-right{gap:13px}.ws-rail-item{font-size:11px;height:61px}.ws-toolbar{gap:12px}.ws-leaf{font-size:12px!important}}
+@media (max-width:1000px) {
+  .ws-shell.assistant-open {flex-direction:column}
+  .assistant-open .ws-platform {flex:1 1 42%}
+  .ws-shell.assistant-open>#assistant-panel {position:relative;flex:1 1 58%;width:100%;border:0;border-top:1px solid #c5d0df}
+  .ws-header-utility {display:none!important}
+}
+@media (max-width:720px) {:root{--ws-tree-width:165px;--ws-rail-width:47px}.ws-tree-tools{gap:2px}.ws-rail-item{font-size:10px;height:55px}.ws-header-right{gap:10px}.ws-header-right .ws-shield,.ws-header-right .ws-lang{display:none}.ws-tab-actions{padding:0 4px}.ws-tab-actions .ws-assistant-toggle{padding:0 7px}.ws-leaf{padding-left:12px}.ws-card{padding:8px}.ws-header{padding:0 11px}.ws-agent-brand{font-size:11px}}
+@media (max-width:600px) {:root{--ws-panel-width:100%}.ws-rail{display:none}.ws-tree{flex-basis:112px;padding-left:3px;padding-right:3px}.ws-tree-heading{padding-left:5px}.ws-leaf{padding-left:4px}.ws-tree-rows button{gap:3px}.ws-tree-tools .ws-icon-btn{width:21px}.ws-tree-tabs button{width:15px}.ws-tab-close{margin-left:0}.ws-tab{padding-left:7px;padding-right:3px;gap:2px}.ws-tab-title{max-width:72px!important}.ws-tab-actions .ws-icon-btn{width:21px}.ws-user{font-size:11px}.assistant-open .ws-tree{display:none}.assistant-open .ws-tab-actions .ws-assistant-toggle{min-width:30px}.ws-header-right{gap:7px}.ws-dashboard{padding:3px}.ws-tabs-bar{height:38px;flex-basis:38px}.ws-tab-actions .ws-assistant-toggle{font-size:11px}.ws-toolbar{padding:0 7px}}
+@container workspace (max-width:460px) {
+  .ws-tabs-bar {display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:36px 34px;height:70px;flex-basis:70px}
+  .ws-tabs {grid-column:2;grid-row:1}
+  .ws-tabs-bar .ws-restore {grid-column:1;grid-row:1}
+  .ws-tab-actions {grid-column:1 / -1;grid-row:2;justify-content:flex-end;padding:0 5px;gap:4px;border-top:1px solid #e6eaf1}
+  .ws-tab-actions button {height:26px;padding:0 7px;font-size:11px}
+  .ws-tab-actions>.ws-icon-btn {display:none}
+}
+</style>
+  <style>
+#assistant-panel {
+  --ap-ink: #26344c;
+  --ap-muted: #63718a;
+  --ap-accent: #525bc8;
+  --ap-border: #dfe5ef;
+  --ap-pad: clamp(14px, 1.35vw, 22px);
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #dbe2ed;
+  background: #fff;
+  color: var(--ap-ink);
+  font-size: 13px;
+  text-align: left;
+  line-height: 1.55;
+}
+#assistant-panel[hidden], #assistant-panel [hidden] { display: none !important; }
+#assistant-panel *, #assistant-panel *::before, #assistant-panel *::after { box-sizing: border-box; }
+#assistant-panel button, #assistant-panel textarea { font: inherit; color: inherit; }
+#assistant-panel button { cursor: pointer; box-shadow: none; }
+#assistant-panel button:focus-visible { outline: 2px solid #7078dc; outline-offset: 2px; }
+#assistant-panel button:disabled { cursor: default; }
+#assistant-panel button svg { flex: none; }
+.ap-header {
+  height: 56px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 var(--ap-pad);
+  border-bottom: 1px solid #e5e9f2;
+  background: linear-gradient(105deg, #f3f6ff, #fcfbff 80%);
+}
+.ap-brand, .ap-header-actions, .ap-byline, .ap-compose-actions, .ap-reference, .ap-result { display: flex; align-items: center; }
+.ap-brand { min-width: 0; gap: 9px; }
+.ap-brand-text > strong { margin: 0; color: #243450; font-size: 16px; font-weight: 650; white-space: nowrap; letter-spacing: .1px; }
+.ap-mark {
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 10px;
+  color: #fff;
+  background: radial-gradient(ellipse at 10% 5%, #8da6ff, transparent 65%), linear-gradient(133deg, #557fe6 8%, #575cd6 58%, #8b6de7);
+  box-shadow: inset 0 0 0 1px #6f75dc26;
+}
+.ap-mark svg { display: block; width: 25px; height: 25px; }
+.ap-mark-small { width: 24px; height: 24px; border-radius: 8px; }
+.ap-mark-small svg { width: 19px; height: 19px; }
+.ap-header-actions { gap: 2px; flex: none; }
+#assistant-panel .ap-icon-button, #assistant-panel .ap-add, #assistant-panel .ap-send {
+  display: inline-grid; place-items: center; padding: 0; width: 29px; height: 29px;
+  border: 0; border-radius: 7px; color: #677891; background: transparent;
+}
+#assistant-panel .ap-icon-button:hover, #assistant-panel .ap-add:hover { color: #4657bd; background: #e9edf9; }
+.ap-scroll { flex: 1 1 0%; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #d5dce8 transparent; padding: 22px var(--ap-pad) 12px; }
+.ap-user { display: flex; justify-content: flex-end; margin-bottom: 22px; }
+.ap-user p { margin: 0; padding: 10px 13px; max-width: 89%; border: 1px solid #dedff7; border-radius: 12px 12px 3px 12px; background: #eff0ff; color: #34385d; line-height: 1.65; white-space: pre-line; overflow-wrap: anywhere; }
+.ap-answer { margin: 0 0 23px; min-width: 0; }
+.ap-answer:last-child { margin-bottom: 4px; }
+.ap-byline { gap: 7px; color: #46536c; font-size: 12px; font-weight: 600; }
+.ap-answer > p { margin: 10px 0; font-size: 13px; line-height: 1.77; white-space: pre-line; overflow-wrap: anywhere; }
+.ap-answer > p:empty { display: none; }
+.ap-answer p strong { color: #283b5c; }
+.ap-chart { margin: 13px 0 10px; padding: 14px 14px 15px; background: linear-gradient(115deg, #fafbff, #f6f8fd); border: 1px solid #e0e6f2; border-radius: 10px; }
+.ap-chart figcaption { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 650; color: #34445f; }
+.ap-chart figcaption svg { color: #656ed3; }
+.ap-bars { display: grid; gap: 9px; margin-top: 12px; }
+.ap-bar-row { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) 2em; gap: 8px; align-items: center; line-height: 16px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.ap-bar-row > span { white-space: nowrap; color: #65738a; }
+.ap-bar-row strong { color: #34445f; text-align: right; font-weight: 600; }
+.ap-bar-track { display: flex; align-items: center; height: 7px; border-radius: 3px; background: #e9edf6; min-width: 0; }
+.ap-bar { display: block; height: 100%; border-radius: 3px; }
+.ap-bar-current { background: #616cd8; }
+.ap-bar-previous { background: #9aa8e8; }
+.ap-bar-year { background: #b5c2e1; }
+#assistant-panel .ap-reference {
+  width: fit-content; max-width: 100%; gap: 5px; padding: 4px 7px; border: 1px solid #e2e7f0; border-radius: 5px; background: #fff; color: #60708a; font-size: 11px;
+}
+.ap-reference span, .ap-result-text strong, .ap-result-text small, .ap-output strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#assistant-panel .ap-reference:hover, #assistant-panel .ap-suggestion:hover, #assistant-panel .ap-result:hover { background: #f6f7ff; border-color: #b6beed; color: #4d58a8; }
+.ap-results { display: grid; gap: 7px; margin: 12px 0; }
+#assistant-panel .ap-result { width: 100%; gap: 9px; padding: 9px 10px; text-align: left; border: 1px solid var(--ap-border); border-radius: 8px; background: #fff; color: #6c7894; }
+.ap-result-icon { flex: none; display: grid; place-items: center; width: 31px; height: 31px; color: #546ed0; border-radius: 7px; background: #edf2ff; }
+.ap-result-text { min-width: 0; flex: auto; display: grid; }
+.ap-result-text strong { color: #354563; font-size: 13px; font-weight: 600; }
+.ap-result-text small { color: #718097; font-size: 11px; }
+.ap-result-status { white-space: nowrap; flex: none; background: #eef1fd; color: #5b66b0; border-radius: 4px; font-size: 10px; padding: 1px 5px; }
+#assistant-panel .ap-output {
+  display: flex; align-items: center; gap: 9px; width: 100%; text-align: left;
+  padding: 9px 10px; margin: 10px 0; border: 1px solid #dce5eb; border-radius: 8px; background: #fbfdfd;
+}
+#assistant-panel .ap-output:hover { border-color: #b4cecc; background: #f5faf9; }
+.ap-output .ap-result-icon { background: #e8f4ef; color: #498172; }
+.ap-output strong { min-width: 0; flex: 1; font-size: 13px; font-weight: 600; }
+.ap-output-action { display: inline-flex; align-items: center; gap: 4px; flex: none; color: #53796c; font-size: 11px; }
+.ap-thinking { display: flex; align-items: center; gap: 7px; color: var(--ap-muted); font-size: 12px; }
+.ap-thinking > span:last-child { display: inline-flex; gap: 2px; }
+.ap-thinking i { display: block; width: 3px; height: 3px; border-radius: 50%; background: #a6aec9; }
+.ap-thinking i:first-child { background: #5e69bc; }
+.ap-thinking i:nth-child(2) { background: #8490c8; }
+.ap-empty { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: min(95%, 410px); padding: 18px 5px; }
+.ap-empty > .ap-mark { width: 42px; height: 42px; border-radius: 12px; }
+.ap-empty > .ap-mark svg { width: 32px; height: 32px; }
+.ap-empty h3 { margin: 14px 0 16px; font-size: 19px; letter-spacing: -.25px; color: #35435e; }
+.ap-footer { flex: none; container-type: inline-size; padding: 10px var(--ap-pad) 16px; background: #fff; }
+.ap-draft-files { display:flex; align-items:center; flex-wrap:wrap; gap:5px; padding:0 0 6px; max-height:80px; overflow:auto; font-size:11px; color:#626f88; }
+#assistant-panel .ap-draft-files button { display:inline-flex; align-items:center; gap:4px; min-width:0; max-width:100%; border:1px solid #dce3f0; border-radius:5px; background:#f5f7fb; padding:2px 5px; font-size:11px; color:#4f6386; }
+.ap-draft-files button span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ap-suggestions { display: flex; flex-flow: row wrap; align-items: center; gap: 6px; }
+#assistant-panel .ap-suggestion {
+  min-width: 0; max-width: 100%; display: inline-flex; gap: 4px; align-items: center;
+  padding: 4px 8px; border: 1px solid #e0e5ee; border-radius: 7px; background: #fff; color: #53617a;
+  font-size: 11px; line-height: 18px; text-align: left;
+}
+#assistant-panel .ap-suggestion svg { color: #7c86ab; }
+#assistant-panel .ap-suggestion:disabled { color: #96a0af; }
+.ap-empty-suggestions { display: grid; justify-items: start; }
+#assistant-panel .ap-empty-suggestions .ap-suggestion { font-size: 12px; padding: 6px 9px; }
+#assistant-panel .ap-summary {
+  display: flex; align-items: center; width: 100%; padding: 7px 9px; margin-bottom: 7px; min-height: 32px; gap: 7px; color: #606d85;
+  border: 1px solid #e1e7f2; border-radius: 7px; background: #f7f9fd; font-size: 11px; text-align: left;
+}
+#assistant-panel .ap-summary:hover { border-color: #b8c3ed; background: #f1f4fe; }
+.ap-summary-counts { display: flex; align-items: center; justify-content: flex-end; margin-left: auto; gap: 9px; }
+.ap-summary-count { white-space: nowrap; color: #64718a; }
+.ap-summary-count b { color: #455578; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ap-summary-label { flex: none; white-space: nowrap; color: #374b70; font-size: 12px; font-weight: 600; }
+.ap-summary > svg:first-child { color: #717cc7; }
+.ap-summary > svg:last-child { color: #8593aa; transform: rotate(180deg); }
+.ap-summary[aria-expanded="true"] > svg:last-child { transform: none; }
+@container (max-width: 300px) {
+  #assistant-panel .ap-summary { padding-inline: 6px; gap: 5px; }
+  .ap-summary-counts { gap: 6px; }
+}
+@container (max-width: 250px) {
+  .ap-summary > svg:first-child { display: none; }
+}
+.ap-composer { border: 1px solid #c7cfea; border-radius: 11px; padding: 9px 10px 8px; background: #fff; box-shadow: 0 2px 8px #34427b08; }
+.ap-composer:focus-within { border-color: #7f87db; box-shadow: 0 0 0 2px #737de714; }
+#assistant-panel .ap-input {
+  display: block; width: 100%; height: 46px; min-height: 0; padding: 0 1px;
+  resize: none; border: 0; outline: none; background: transparent; font-size: 13px; color: #293952; line-height: 1.65;
+}
+.ap-input::placeholder { color: #939eb1; }
+.ap-compose-actions { justify-content: space-between; }
+#assistant-panel .ap-add { color: #626e87; background: #f4f6fa; width: 27px; height: 27px; }
+#assistant-panel .ap-send { color: white; background: #5e68d6; width: 28px; height: 28px; border-radius: 8px; }
+#assistant-panel .ap-send:hover:not(:disabled) { background: #4b54bd; }
+#assistant-panel .ap-send:disabled { color: #f4f5ff; background: #acb3e2; }
+@media (max-width: 1280px) {
+  #assistant-panel { --ap-pad: 14px; }
+  .ap-header { gap: 4px; }
+  .ap-header-actions { gap: 0; }
+}
+@media (max-width: 1050px) {
+  #assistant-panel { --ap-pad: 12px; }
+  .ap-brand { gap: 7px; }
+  .ap-brand-text > strong { font-size: 15px; }
+  .ap-chart { padding: 12px; }
+}
+@media (max-height: 760px) {
+  .ap-scroll { padding-top: 16px; }
+  .ap-footer { padding-top: 7px; padding-bottom: 10px; }
+  .ap-user, .ap-answer { margin-bottom: 16px; }
+  #assistant-panel .ap-input { height: 40px; }
+}
+.ap-brand-text { display: grid; gap: 1px; min-width: 0; text-align: left; }
+.ap-brand-text > strong { overflow: hidden; text-overflow: ellipsis; line-height: 21px; }
+.ap-brand-text > small { color: #758199; font-size: 10px; line-height: 14px; }
+.ap-agent-mark { background: linear-gradient(135deg, #219991 0%, #24748c 100%); box-shadow: inset 0 0 0 1px #006b750f; }
+.ap-agent-mark svg { width: 19px; height: 19px; }
+.ap-agent-mark.ap-mark-small svg { width: 15px; height: 15px; }
+.ap-specialist .ap-header { background: linear-gradient(105deg, #edf8f7, #fbfefd 80%); }
+.ap-specialist .ap-user p { background: #eaf6f4; border-color: #d6ebe6; color: #294f50; }
+.ap-specialist .ap-composer:focus-within { border-color: #67a9a3; box-shadow: 0 0 0 2px #5ca39914; }
+.ap-specialist .ap-compose-actions { justify-content: flex-end; }
+#assistant-panel.ap-specialist .ap-send { background: #26817d; }
+#assistant-panel.ap-specialist .ap-send:hover:not(:disabled) { background: #1c6c68; }
+#assistant-panel.ap-specialist .ap-send:disabled { background: #a9cbc6; }
+.ap-fixed-source { display: flex; align-items: center; gap: 7px; font-size: 11px; color: #516f71; }
+.ap-fixed-source { min-height: 32px; padding: 5px 9px; margin-bottom: 7px; background: #f0f8f6; border: 1px solid #d9e9e5; border-radius: 7px; }
+.ap-fixed-source > span, .ap-fixed-source > svg { flex: none; }
+.ap-fixed-source > strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: #325f5c; }
+</style>
+  <style>
+#overlay-root, #feedback {
+  font: 13px/1.5 Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #24324a;
+}
+#overlay-root *, #feedback { box-sizing: border-box; }
+#overlay-root button, #overlay-root input { font: inherit; color: inherit; }
+#overlay-root button { cursor: pointer; }
+#overlay-root button:focus-visible, #overlay-root input:focus-visible { outline: 2px solid #5a77ec; outline-offset: 2px; }
+.bi-pop, .bo-modal { background: #fff; border: 1px solid #dde2ec; border-radius: 13px; box-shadow: 0 12px 42px #25395b26, 0 2px 8px #28324b0c; overflow: hidden; }
+.bi-pop { position: fixed; z-index: 90; max-height: min(490px, 82vh); display: flex; flex-direction: column; }
+.bo-head, .bo-foot { display: flex; align-items: center; gap: 10px; }
+.bo-head { justify-content: space-between; padding: 13px 16px 12px; border-bottom: 1px solid #edf0f5; }
+.bo-head strong { font-size: 14px; font-weight: 650; }
+.bo-icon { background: transparent; border: 0; padding: 4px; border-radius: 5px; display: inline-grid; place-items: center; color: #68758b !important; flex: none; }
+.bo-icon:hover { background: #eff2f8; }
+.bo-body { overflow-y: auto; padding: 7px; }
+.bo-option { background: transparent; border: 0; width: 100%; padding: 10px; display: flex; align-items: center; gap: 11px; text-align: left; border-radius: 7px; }
+.bo-option:hover, .bo-resource:hover { background: #f0f4fc; }
+.bo-option > svg { color: #697997; flex: none; }
+.bo-option > span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bo-option small, .bo-source em, .bo-resource em { font-style: normal; font-size: 11px; color: #516bc2; white-space: nowrap; }
+.bo-label { font-size: 11px; font-weight: 600; margin: 10px 9px 4px; color: #69778b; }
+.bo-label span { color: #8996a9; padding-left: 3px; }
+.bo-source, .bo-resource, .bo-sample { display: flex; align-items: center; gap: 9px; }
+.bo-source { padding: 8px 7px; }
+.bo-source > div, .bo-resource > span, .bo-sample > span { flex: 1; min-width: 0; }
+.bo-source b, .bo-resource b, .bo-sample b { display: block; font-size: 12.5px; font-weight: 550; word-break: break-word; }
+.bo-source small, .bo-resource small, .bo-sample small { display: block; font-size: 11px; color: #7b889b; margin-top: 2px; }
+.bo-type { display: inline-grid; place-items: center; border-radius: 7px; color: #5278cc; background: #ecf2ff; width: 30px; height: 30px; flex: none; }
+.bo-type.file { color: #258469; background: #e9f6ef; }
+.bo-type.platform { color: #785eb4; background: #f1edfc; }
+.bo-note { color: #728198; font-size: 13px; margin: 13px 10px; }
+.bo-scrim { position: fixed; inset: 0; z-index: 100; background: #192b4855; display: grid; place-items: center; padding: 15px; }
+.bo-modal { width: min(440px,100%); max-height: 88vh; display: flex; flex-direction: column; }
+.bo-modal .bo-head { padding: 16px 19px; }
+.bo-modal .bo-head strong { font-size: 16px; }
+.bo-modal-body { padding: 16px 18px; overflow-y: auto; }
+.bo-find { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid #cdd5e4; border-radius: 7px; color: #7a879b; }
+.bo-find:focus-within { border-color: #7086dc; }
+.bo-find input { min-width: 0; flex: 1; border: 0; outline: none !important; background: transparent; }
+.bo-list { max-height: min(340px,46vh); overflow: auto; margin-top: 10px; }
+.bo-resource { cursor: pointer; padding: 9px 4px; border-radius: 6px; }
+.bo-resource input { accent-color: #536cda; margin: 0 2px; }
+.bo-foot { justify-content: flex-end; padding: 12px 18px; border-top: 1px solid #edf0f5; }
+.bo-foot small { color: #758094; margin-right: auto; }
+.bo-primary, .bo-secondary { padding: 6px 12px; border: 1px solid #d5dce6; background: #fff; border-radius: 6px; }
+.bo-primary { background: #506cdb; color: white !important; border-color: #506cdb; }
+.bo-primary:disabled { opacity: .45; cursor: default !important; }
+.bo-drop { display: flex; flex-direction: column; gap: 5px; align-items: center; width: 100%; padding: 25px; border: 1px dashed #aebee1; border-radius: 9px; background: #f7f9fe; }
+.bo-drop:hover, .bo-drop.hover { background: #eef3ff; border-color: #728bd4; }
+.bo-drop svg { margin-bottom: 4px; color: #647cce; }
+.bo-drop small { color: #728099; }
+.bo-sample { margin-top: 16px; border-top: 1px solid #eff1f5; padding-top: 14px; }
+.bo-hidden-file { display: none; }
+.bo-file-status:not(:empty) { margin-top: 10px; color: #74603b; }
+#feedback { position: fixed; top: 64px; left: 50%; transform: translate(-50%, -4px); opacity: 0; z-index: 120; border-radius: 7px; color: #fff; background: #24364e; box-shadow: 0 3px 12px #1b2c431c; padding: 8px 14px; pointer-events: none; transition: .15s ease; }
+#feedback.visible { opacity: 1; transform: translate(-50%,0); }
+#assistant-panel .ap-footer { position:relative; }
+#bi-session-files { position:absolute; z-index:5; display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid #dce2ee; border-radius:10px; background:#fff; color:#26344c; box-shadow:0 7px 26px #25395b1e,0 2px 7px #27334b0d; }
+.bo-files-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; flex:none; padding:0 9px 0 13px; border-bottom:1px solid #e6eaf1; }
+.bo-file-tabs { display:flex; gap:17px; }
+#bi-session-files .bo-file-tabs button { border:0; background:transparent; padding:9px 0 7px; font-size:12px; color:#6d788b; border-bottom:2px solid transparent; }
+#bi-session-files .bo-file-tabs button[aria-selected=true] { color:#4d59b6; border-bottom-color:#6572c9; font-weight:600; }
+.bo-file-tabs span { font-size:11px; margin-left:2px; }
+.bo-files-list { min-height:0; overflow:auto; overscroll-behavior:contain; padding:5px 12px 8px; }
+#bi-session-files .bo-label { margin:8px 0 2px; }
+#bi-session-files .bo-source { gap:7px; padding:5px 0; }
+#bi-session-files .bo-type { width:26px; height:26px; border-radius:6px; }
+#bi-session-files .bo-source b { font-weight:520; font-size:12px; }
+#bi-session-files .bo-source small { margin-top:0; font-size:10.5px; }
+.bo-files-empty { text-align:center; padding:16px 5px 12px; }
+.bo-files-empty > i { display:grid; place-items:center; width:36px; height:36px; margin:0 auto 7px; border-radius:10px; color:#6874cb; background:#f0f2fc; }
+.bo-files-empty strong { display:block; font-size:14px; }
+.bo-files-empty p { margin:4px 0 17px; color:#6b788e; font-size:12px; }
+#bi-session-files .bo-files-empty button { color:#5362b9; font-size:12px; }
+</style>
+</head>
+<body><div id="app"></div><div id="overlay-root"></div><div id="feedback" role="status"></div>
+<script>
+(() => {
+  const paths = {
+    'layout-dashboard':'<rect x="3" y="3" width="7" height="10" rx="1.5"/><rect x="14" y="3" width="7" height="6" rx="1.5"/><rect x="3" y="17" width="7" height="4" rx="1.5"/><rect x="14" y="13" width="7" height="8" rx="1.5"/>',
+    'layout-grid':'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    'database':'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>',
+    'folder':'<path d="M3 8V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/>',
+    'file-text':'<path d="M5 3h9l5 5v13H5zM14 3v6h5M8.5 13h7M8.5 16h7"/>',
+    'file-spreadsheet':'<path d="M5 3h9l5 5v13H5zM14 3v6h5M8 12h8v6H8zM12 12v6M8 15h8"/>',
+    'chevron-right':'<path d="m9 5 7 7-7 7"/>','chevron-down':'<path d="m5 9 7 7 7-7"/>',
+    'x':'<path d="m6 6 12 12M18 6 6 18"/>','check':'<path d="m4 12 5 5L20 6"/>',
+    'house':'<path d="m2 11 10-8 10 8M5 10v11h5v-6h4v6h5V10"/>',
+    'list':'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3" cy="6" r=".7"/><circle cx="3" cy="12" r=".7"/><circle cx="3" cy="18" r=".7"/>',
+    'star':'<path d="m12 2 3.1 6.2 6.9 1-5 5 1.2 6.8-6.2-3.2L5.8 21 7 14.2l-5-5 6.9-1z"/>',
+    'clock':'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+    'history':'<path d="M3 4v5h5M3.5 9a9 9 0 1 1 .3 7M12 7v5l3 2"/>',
+    'search':'<circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/>',
+    'panel-left-close':'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m8-11-3 3 3 3"/>',
+    'panel-left-open':'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m5-11 3 3-3 3"/>',
+    'panel-right-close':'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M7 9l3 3-3 3"/>',
+    'sparkles':'<path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2zM20 2v4m-2-2h4"/>',
+    'ellipsis':'<circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/>',
+    'download':'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+    'maximize':'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/>',
+    'chart-no-axes-combined':'<path d="M3 20h18M5 17v-4m5 4V9m5 8v-5m5 5V6M4 9l6-5 5 3 6-5"/>',
+    'chart-no-axes-column-increasing':'<path d="M5 20v-6m7 6V8m7 12V3"/>',
+    'info':'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/>',
+    'link':'<path d="m9 15 6-6m-6 4-2 2a3 3 0 1 1-4-4l5-5a3 3 0 0 1 4 0m0 12a3 3 0 0 0 4 0l5-5a3 3 0 0 0-4-4l-2 2"/>',
+    'link-2':'<path d="M9 15H7a4 4 0 0 1 0-8h4m2 0h4a4 4 0 0 1 0 8h-2m-7-4h8"/>',
+    'bell':'<path d="M4 17h16l-2-3V9a6 6 0 0 0-12 0v5zm6 3c1 2 3 2 4 0"/>',
+    'presentation':'<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M12 17v4m-5 0 5-4 5 4"/>',
+    'sliders-horizontal':'<path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4v4m6 2v4m-8 2v4"/>',
+    'layers':'<path d="m3 8 9-5 9 5-9 5zm0 5 9 5 9-5M3 17l9 5 9-5"/>',
+    'boxes':'<path d="m12 2 5 3-5 3-5-3zm-5 3v5l5 3 5-3V5M3 14l5-3 5 3-5 3zm0 0v5l5 3 5-3v-5m-1-1 4-2 5 3-5 3-3-2m3 2v5l5-3v-5"/>',
+    'settings':'<path d="m10 2 4 0 1 3 3 1 3 1-1 4 1 3-2 3-3 0-2 4h-4l-1-3-3-1-3-1 1-4-1-3 2-3h3z"/><circle cx="12" cy="12" r="3"/>',
+    'user':'<circle cx="12" cy="7" r="4"/><path d="M4 21c0-8 16-8 16 0"/>',
+    'network':'<rect x="9" y="2" width="6" height="5" rx="1"/><path d="M12 7v5M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/>',
+    'trash-2':'<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>',
+    'copy':'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/>',
+    'circle-help':'<circle cx="12" cy="12" r="9"/><path d="M9 8a3 3 0 0 1 6 0c0 3-3 3-3 6m0 3v.1"/>',
+    'shield-check':'<path d="m12 2 8 3v7c0 4-3.4 7.4-8 10-4.6-2.6-8-6-8-10V5zM8 11l3 3 5-5"/>',
+    'square-pen':'<path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7m-2-9 3 3-10 10-4 1 1-4z"/>',
+    'plus':'<path d="M12 5v14M5 12h14"/>','arrow-up':'<path d="M12 20V4m-7 7 7-7 7 7"/>',
+    'arrow-up-right':'<path d="M6 18 18 6M6 6h12v12"/>',
+    'corner-down-right':'<path d="M4 5v7a3 3 0 0 0 3 3h13m-5-5 5 5-5 5"/>',
+    'upload':'<path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/>',
+    'message-circle':'<path d="M21 11a9 9 0 0 1-13 8l-5 2 1-5A9 9 0 1 1 21 11Z"/>'
+  };
+  window.icon = (name, size = 18) => '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="' + Number(size) + '" height="' + Number(size) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (paths[name] || paths['layout-dashboard']) + '</svg>';
+})();
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const resources = [
+    { id: "sentiment", name: "陕西省烟草局舆情分析", short: "舆情分析", folder: "siryzhang", kind: "dashboard", keywords: ["烟草", "舆情", "专卖"] },
+    { id: "civic", name: "陕西省烟草局政民互动分析", short: "政民互动分析", folder: "siryzhang", kind: "dashboard", keywords: ["政民", "互动", "办结", "咨询", "投诉"] },
+    { id: "cockpit", name: "决策支持驾驶舱", short: "决策支持驾驶舱", folder: "siryzhang", kind: "dashboard", keywords: ["经营", "决策", "驾驶舱"] },
+    { id: "marketing", name: "营销总览", short: "营销总览", folder: "营销分析", kind: "dashboard", keywords: ["营销", "销售", "业绩"] },
+    { id: "channels", name: "渠道营销分析", short: "渠道营销分析", folder: "营销分析", kind: "dashboard", keywords: ["营销", "渠道", "电商", "销售"] },
+    { id: "definitions", name: "一级分类口径表", short: "一级分类口径表", folder: "数据标准", kind: "dataset", keywords: ["口径", "分类", "标准", "定义"] }
+  ];
+  const targetSample = [["一级分类", "本季度目标"], ["专卖", "4"], ["人事", "3"], ["控烟", "3"], ["营销", "5"]];
+  const sentimentValues = { "专卖": 3, "人事": 2, "企管": 0, "其他": 0, "控烟": 2, "烟叶": 0, "物流": 1, "营销": 3 };
+  const civicValues = { "咨询": 128, "建议": 46, "投诉": 32, "表扬": 18 };
+  const channelValues = {
+    "电商": { sales: 326, growth: 32.8 }, "直营网点": { sales: 248, growth: 18.6 },
+    "合作渠道": { sales: 196, growth: 12.4 }, "其他渠道": { sales: 92, growth: 6.2 }
+  };
+  const rates = value => Number(value.toFixed(1)).toLocaleString("zh-CN") + "%";
+  const referenced = (text, ...sources) => ({ text, sources: sources.map(source => ({ id: source.id, name: source.name })) });
+  const normalized = value => String(value ?? "").normalize("NFKC").toLowerCase().trim();
+  const specialists = Object.fromEntries([
+    ["sentiment", "舆情专属助手", ["本季度舆情表现如何？", "哪类舆情数量最多？"]],
+    ["civic", "政民互动专属助手", ["本季度互动办结率是多少？", "哪类互动数量最多？"]]
+  ].map(([id, name, prompts]) => [id, { id, boardId: id, boardName: resources.find(board => board.id === id).name, name, prompts }]));
+
+  function makeSpecialistReply(specialistId, text, sourceSnapshot, previousMessages = []) {
+    const specialist = Object.hasOwn(specialists, specialistId) && specialists[specialistId];
+    if (!specialist) return { text: "当前仪表板尚未配置专属助手。" };
+    const source = { id: specialist.boardId, name: specialist.boardName };
+    const question = normalized(text);
+    const foreignBoard = resources.some(board => board.id !== source.id &&
+      [board.name, board.short].some(name => question.includes(normalized(name))));
+    const wantsOtherData = /找表|搜表|目录|检索|搜索|找找|查找|找一下|找.*(?:仪表|数据集|报表|资源)|附件|本地|上传|文件|连接器|目标|(?:跨|两[个张份]?|其[他它]|另[一外]|别的|全部|所有)(?:.*?)(?:仪表|看板|页面|报表|来源|数据)|\.(xlsx?|csv|tsv|pdf)(?:\b|$)/i.test(question);
+    const otherTopic = specialistId === "sentiment" ? /政民|互动|办结|渠道|销售额/.test(question) : /舆情|专卖|控烟|营销|渠道|销售额/.test(question);
+    if (foreignBoard || wantsOtherData || otherTopic) {
+      return { text: "我只使用《" + source.name + "》的数据。查找其他仪表板、跨表比较或使用附件时，请切换到目录小助手。" };
+    }
+    const describe = answer => referenced(answer, source);
+    const categories = specialistId === "sentiment" ? sentimentValues : civicValues;
+    const latest = Array.isArray(previousMessages) && previousMessages.findLast(message => message.role === "assistant");
+    const lastOwnQuestion = latest?.sources?.length === 1 && latest.sources[0].id === source.id ? latest.text : "";
+    const precisionFollowup = /保留.*(?:两|二|2)位/.test(question);
+    const category = Object.keys(categories).find(name => question.includes(name)) ||
+      (precisionFollowup && Object.keys(categories).find(name => lastOwnQuestion.includes(name)));
+    if (specialistId === "sentiment") {
+      if (category && !/上季|去年|环比|同比|年度|今年/.test(question)) {
+        if (!sentimentValues[category]) return describe("「一级分类本季度」中，" + category + "的本季度数量显示为「—」。");
+        const count = sentimentValues[category];
+        return describe(category + "本季度共 " + count + " 条，占 11 条舆情的 " + (count / 11 * 100).toFixed(precisionFollowup ? 2 : 1) + "%。");
+      }
+      if (!category && /最多|最高|分布|分类|排行/.test(question) && !/年度|今年/.test(question)) return describe("专卖和营销并列第一，各 3 条；人事和控烟各 2 条，物流 1 条。");
+      if (!category && /今年以来|年度累计/.test(question)) return describe("今年以来累计 110 条舆情，去年同期 182 条，同比下降 39.56%。");
+      if (!category && /本季|上季|去年同期|同比|环比|总结|概览|变化|表现|分析|趋势|舆情总量/.test(question)) {
+        return { ...describe("本季度共 11 条舆情，较上季度的 48 条减少 37 条，环比下降 77.08%；去年同期为 42 条，同比下降 73.81%。"), visual: "quarter" };
+      }
+    } else {
+      if (!/去年|上季|环比|同比|今年以来/.test(question)) {
+        if (category) {
+          const closed = { "咨询": 121, "建议": 43, "投诉": 30, "表扬": 18 }[category];
+          const count = civicValues[category];
+          return describe(category + "受理 " + count + " 件，已办结 " + closed + " 件，办结率为 " + (closed / count * 100).toFixed(1) + "%，占全部互动的 " + (count / 224 * 100).toFixed(precisionFollowup ? 2 : 1) + "%。");
+        }
+        if (/最多|最高|分布|类型|分类|排行/.test(question) && !/办结率/.test(question)) return describe("咨询类数量最多，共 128 件，占本季度 224 件互动的 57.1%。其余为建议 46 件、投诉 32 件、表扬 18 件。");
+        if (/办结率.*最高|最高.*办结率/.test(question)) return describe("表扬类办结率最高：受理 18 件，全部办结，办结率为 100.0%。");
+        if (/互动|办结|本季|总结|概览|概况|解读|分析/.test(question)) return describe("本季度共收到 224 件互动，已办结 212 件，剩余 12 件，总办结率为 94.6%。");
+      }
+    }
+    return { text: "当前仪表板的演示数据无法回答这个问题。你可以问我“" + specialist.prompts[0] + "”" };
+  }
+
+  function findResources(query, sources) {
+    const terms = normalized(query)
+      .replace(/帮我|请问|麻烦|给我|请|能否|能不能|可以|找一找|找找|找一下|寻找|查找|检索|搜索|查询|搜一下|搜搜|查一下|找|搜|有没有|有哪些|哪里有|帮忙|浏览|整个|全量|目录|当前会话|相关的?|关于|我想看|我想要|需要|一些|一下|有关的?|的|类|主题|仪表板|仪表盘|看板|数据集|数据|资源|报表|表格|有哪些|吗|呢|[，。！？、,.!?：:《》“”「」'" ]/g, "")
+      .trim();
+    const inScope = new Set(sources.map(source => source.id));
+    const dashboardOnly = /仪表[板盘]|看板/.test(query) && !/或者|或数据/.test(query);
+    const matches = resources.filter(resource => {
+      if (dashboardOnly && resource.kind !== "dashboard") return false;
+      return !terms || [resource.name, resource.short, resource.folder, ...resource.keywords]
+        .some(word => normalized(word).includes(terms) || (word.length >= 2 && terms.includes(normalized(word))));
+    }).sort((left, right) => Number(inScope.has(right.id)) - Number(inScope.has(left.id)));
+    if (!matches.length) return { text: "已搜索整个目录，暂时没有找到匹配的资源。可以换一个主题词，例如“营销”“舆情”或“政民互动”。", results: [] };
+    const existing = matches.filter(item => inScope.has(item.id)).length;
+    const noun = matches.every(item => item.kind === "dashboard") ? "张仪表板" : "项资源";
+    const context = existing ? "其中 " + existing + " 项已在本会话中。" : "当前会话中没有匹配项。";
+    return { text: "在目录中找到 " + matches.length + " " + noun + "。" + context + "点击资源名即可打开。", results: matches.map(item => item.id) };
+  }
+
+  function answerComparison(query, snapshot, category) {
+    const files = snapshot.sources.filter(source => source.type === "file");
+    const explicit = files.find(file => query.includes(file.name));
+    const matches = (explicit ? [explicit] : files).filter(file => file.rows?.[0]?.some(cell => /目标/.test(cell)));
+    if (!matches.length) return { text: "请先把包含分类和季度目标的文件添加到当前会话，我就可以用实际数量和目标对照。" };
+    if (matches.length > 1) return { text: "当前有多份目标文件，请指定要使用的文件名。" };
+    const file = matches[0];
+    const [header, ...rows] = file.rows;
+    const groupColumn = header.findIndex(cell => /分类|类别|项目|类型/.test(cell));
+    const goalColumn = header.findIndex(cell => /目标/.test(cell));
+    const item = rows.find(row => normalized(row[groupColumn]) === category);
+    if (!category || groupColumn < 0 || !item) {
+      return referenced("请指定要比较的分类。文件中的字段有 " + header.join("、") + "。", file);
+    }
+    const target = Number(String(item[goalColumn] ?? "").replaceAll(",", "").trim());
+    if (item[goalColumn] === "" || !Number.isFinite(target)) return referenced(category + "的目标值未填写为可用数值。", file);
+    if (/只看|仅看|目标是多少|目标为多少|目标是什么/.test(query)) return referenced(category + "的本季度目标为 " + target + "。", file);
+    const source = snapshot.sources.find(source => source.id === "sentiment");
+    if (!source) return referenced("文件中" + category + "的本季度目标为 " + target + "。打开「舆情分析」后可以比较本季度实际数。", file);
+    const actual = sentimentValues[category];
+    const gap = target - actual;
+    const difference = gap > 0 ? "距离目标还差 " + gap : gap === 0 ? "已达到目标" : "超过目标 " + Math.abs(gap);
+    return referenced(category + "本季度实际为 " + actual + "，目标为 " + target + "，" + difference + "。", source, file);
+  }
+
+  function fileSummary(source) {
+    const [header = [], ...rows] = source.rows || [];
+    return referenced("《" + source.name + "》有 " + rows.length + " 行数据，包含" + header.length + "个字段：" + header.join("、") + "。", source);
+  }
+
+  function reply(query, snapshot, previous) {
+    query = String(query).trim();
+    const sources = snapshot.sources || [];
+    const explicitResource = /仪表[板盘]|资源|数据集|看板|报表|目录/.test(query);
+    const ranking = /最高|最低|最快|最慢|最多|最少|占比|同比|环比|差多少|是多少/.test(query);
+    if ((/搜|找|检索|查一下|查询/.test(query) && !ranking) || (explicitResource && /有哪些|有没有|哪里有|哪几张/.test(query))) return findResources(query, sources);
+    if (/保留.{0,2}[两二2]位|两位小数/.test(query) && previous?.sources?.some(source => source.id === "sentiment") && /占.*%/.test(previous.text || "")) {
+      const category = Object.keys(sentimentValues).find(name => previous.text.includes(name));
+      if (category) return { text: "基于上一条回答，" + category + "占比为 " + (sentimentValues[category] / 11 * 100).toFixed(2) + "%。", sources: previous.sources };
+    }
+    if (/可用数据|数据来源|哪些数据|当前范围|已有.*数据/.test(query)) return { text: sources.length ? "本会话可参考 " + sources.length + " 项数据：" + sources.map(source => source.name).join("、") + "。" : "当前还没有可用数据。打开一个仪表板，或通过输入框旁的加号添加数据。" };
+    const requestedCategory = Object.keys(sentimentValues).find(category => query.includes(category));
+    const category = requestedCategory || (/刚才|刚刚|相比|还差|和.*目标/.test(query) && Object.keys(sentimentValues).find(name => previous?.text?.includes(name)));
+    if (/目标/.test(query) && (/对照|比较|对比|相比|还差|完成|目标(?:为|是|有)多少|只看|仅看/.test(query) || category)) {
+      if (/这页|当前页/.test(query) && snapshot.active !== "sentiment") return { text: "当前页面没有可与季度目标文件对应的舆情分类。请先切到「舆情分析」，或在问题里指定要比较的页面。" };
+      return answerComparison(query, snapshot, category);
+    }
+    const file = sources.find(source => source.type === "file" && (query.includes(source.name) || query.includes(source.name.replace(/\.[^.]+$/, ""))));
+    if (file) return fileSummary(file);
+    const explicit = resources.find(item => query.includes(item.name) || query.includes(item.short));
+    const source = sources.find(item => item.id === (explicit?.id || snapshot.active));
+    if (explicit && !source) return { text: "请先打开《" + explicit.name + "》或将它添加到本会话，再继续分析。" };
+    if (!source) return { text: sources.length ? "当前页面没有可分析的数据。可以切到一个数据页，或在问题里点明资源名称。" : "当前会话还没有可用数据。可以打开目录中的仪表板、添加文件，或让我帮你找表。" };
+    if (source.id === "sentiment") {
+      if (requestedCategory && /占比|比重|比例/.test(query)) return referenced(requestedCategory + "本季度为 " + sentimentValues[requestedCategory] + "，占全部 11 条舆情的 " + rates(sentimentValues[requestedCategory] / 11 * 100) + "。", source);
+      if (requestedCategory) return referenced(requestedCategory + "本季度共 " + sentimentValues[requestedCategory] + " 条，占本季度舆情总数的 " + rates(sentimentValues[requestedCategory] / 11 * 100) + "。", source);
+      if (/最多|最高|分布|占比|分类|排行/.test(query)) return referenced("专卖和营销并列第一，各有 3 条，各占 27.3%。人事和控烟各有 2 条，物流有 1 条。", source);
+      if (/同比|环比|总结|概览|概况|分析|季度|变化|趋势|表现|汇总|解读|下降/.test(query)) {
+        return { ...referenced("本季度共 11 条舆情，较上季度减少 37 条，环比下降 77.08%。与去年同期的 42 条相比，同比下降 73.81%。", source), visual: "quarter" };
+      }
+    }
+    if (source.id === "marketing" || source.id === "channels") {
+      const channel = Object.keys(channelValues).find(name => query.includes(name));
+      if (channel) return referenced(channel + "销售额为 " + channelValues[channel].sales + " 万元，同比增长 " + rates(channelValues[channel].growth) + "。", source);
+      if (/渠道|营销|销售|增长|最快|表现|概览|分析|总结|趋势|概况|解读/.test(query)) return referenced("电商渠道增长最快，同比增长 32.8%，销售额为 326 万元，占四个渠道合计 862 万元的 37.8%。直营网点、合作渠道和其他渠道的同比增幅分别为 18.6%、12.4% 和 6.2%。", source);
+    }
+    if (source.id === "civic") {
+      const kind = Object.keys(civicValues).find(name => query.includes(name));
+      if (kind) return referenced("本季度" + kind + "共 " + civicValues[kind] + " 件，占 224 件互动的 " + rates(civicValues[kind] / 224 * 100) + "。", source);
+      if (/互动|办结|概览|概况|分析|总结|季度|表现|解读/.test(query)) return referenced("本季度共收到 224 件互动，已办结 212 件，办结率为 94.6%。咨询量最大，有 128 件，占全部互动的 57.1%。", source);
+    }
+    if (source.id === "cockpit" && /季度|舆情|互动|驾驶舱|概览|概况|总结|分析|解读/.test(query)) return referenced("今年以来累计舆情 110 条，本季度为 11 条。本季度政民互动 224 件，办结率为 94.6%。", source);
+    if (source.id === "definitions") return referenced("一级分类包括专卖、人事、企管、其他、控烟、烟叶、物流和营销，可用作不同来源间的分类对照。", source);
+    return { text: "当前演示数据还无法回答这个问题。可以试试“总结当前页”或“帮我找找营销相关的仪表板”。" };
+  }
+
+  function validateRows(rows) {
+    const nonempty = rows.filter(row => row.some(value => String(value).trim()));
+    if (!nonempty.length) throw new Error("没有读到表格内容。");
+    if (nonempty.length > 5000 || nonempty.some(row => row.length > 150)) throw new Error("请选择 5,000 行、150 列以内的表格。");
+    return nonempty;
+  }
+
+  function parseDelimited(text, delimiter) {
+    const rows = [];
+    let fields = [], field = "", quoted = false;
+    for (let index = 0; index < text.length; index++) {
+      const character = text[index];
+      if (character === '"') {
+        if (quoted && text[index + 1] === '"') { field += '"'; index++; }
+        else quoted = !quoted;
+      } else if (!quoted && character === delimiter) {
+        fields.push(field);
+        field = "";
+      } else if (!quoted && (character === "\n" || character === "\r")) {
+        if (character === "\r" && text[index + 1] === "\n") index++;
+        rows.push([...fields, field]);
+        field = ""; fields = [];
+      } else field += character;
+    }
+    if (quoted) throw new Error("表格中有未闭合的引号，请检查文件格式。");
+    rows.push([...fields, field]);
+    return validateRows(rows);
+  }
+
+  function zipEntries(bytes) {
+    const data = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    let end = bytes.length - 22;
+    while (end >= Math.max(0, bytes.length - 65557) && data.getUint32(end, true) !== 0x06054b50) end--;
+    if (end < 0 || data.getUint32(end, true) !== 0x06054b50) throw new Error("无法读取工作簿，请另存为 .xlsx 或 .csv。");
+    const count = data.getUint16(end + 10, true), entries = new Map();
+    let offset = data.getUint32(end + 16, true);
+    for (let index = 0; index < count; index++) {
+      if (data.getUint32(offset, true) !== 0x02014b50) throw new Error("工作簿目录损坏。");
+      const nameLength = data.getUint16(offset + 28, true);
+      const name = new TextDecoder().decode(bytes.slice(offset + 46, offset + 46 + nameLength));
+      entries.set(name, { method: data.getUint16(offset + 10, true), size: data.getUint32(offset + 20, true), expandedSize: data.getUint32(offset + 24, true), offset: data.getUint32(offset + 42, true) });
+      offset += 46 + nameLength + data.getUint16(offset + 30, true) + data.getUint16(offset + 32, true);
+    }
+    return async name => {
+      const entry = entries.get(name);
+      if (!entry) return null;
+      if (entry.expandedSize > 12 * 1024 * 1024) throw new Error("工作表内容过大，请缩小范围后重试。");
+      const start = entry.offset + 30 + data.getUint16(entry.offset + 26, true) + data.getUint16(entry.offset + 28, true);
+      const body = bytes.slice(start, start + entry.size);
+      let text;
+      if (entry.method === 0) text = new TextDecoder().decode(body);
+      else if (entry.method === 8) text = await new Response(new Blob([body]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+      else throw new Error("请将工作簿另存为普通 .xlsx 或 .csv。");
+      const xml = new DOMParser().parseFromString(text, "application/xml");
+      if (xml.getElementsByTagName("parsererror").length) throw new Error("工作簿内容格式有误。");
+      return xml;
+    };
+  }
+
+  const nodes = (element, tag) => Array.from(element?.getElementsByTagNameNS("*", tag) || []);
+  async function parseWorkbook(bytes) {
+    const read = zipEntries(bytes);
+    const workbook = await read("xl/workbook.xml");
+    const sheet = nodes(workbook, "sheet").find(item => !["hidden", "veryHidden"].includes(item.getAttribute("state")));
+    if (!sheet) throw new Error("工作簿中没有可见工作表。");
+    const relations = await read("xl/_rels/workbook.xml.rels");
+    const id = sheet.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id") || sheet.getAttribute("r:id");
+    const target = nodes(relations, "Relationship").find(item => item.getAttribute("Id") === id)?.getAttribute("Target");
+    if (!target) throw new Error("没有找到工作表数据。");
+    const sheetPath = new URL(target, "https://workbook.invalid/xl/").pathname.slice(1);
+    const worksheet = await read(decodeURIComponent(sheetPath));
+    const strings = nodes(await read("xl/sharedStrings.xml"), "si").map(item => nodes(item, "t").map(node => node.textContent).join(""));
+    const rows = nodes(worksheet, "row").map(row => {
+      const fields = [];
+      for (const cell of nodes(row, "c")) {
+        const address = cell.getAttribute("r")?.match(/^[A-Z]+/)?.[0] || "";
+        const column = address ? [...address].reduce((sum, letter) => sum * 26 + letter.charCodeAt(0) - 64, 0) - 1 : fields.length;
+        if (column >= 150) throw new Error("请选择 150 列以内的表格。");
+        const value = nodes(cell, "v")[0]?.textContent || "";
+        const type = cell.getAttribute("t");
+        fields[column] = type === "s" ? strings[Number(value)] || "" : type === "inlineStr" ? nodes(cell, "t").map(node => node.textContent).join("") : value;
+      }
+      return Array.from(fields, value => value ?? "");
+    });
+    return validateRows(rows);
+  }
+
+  async function readLocalFile(file) {
+    if (file.size > 5 * 1024 * 1024) throw new Error("请选择小于 5 MB 的文件。");
+    const extension = file.name.split(".").pop().toLowerCase();
+    if (!["csv", "tsv", "xlsx"].includes(extension)) throw new Error("请选择 .xlsx、.csv 或 .tsv 格式的表格。");
+    const buffer = await file.arrayBuffer();
+    if (extension === "xlsx") {
+      try { return await parseWorkbook(new Uint8Array(buffer)); }
+      catch (error) {
+        if (error instanceof RangeError || error instanceof TypeError) throw new Error("无法读取该工作簿，可另存为 .csv 后添加。");
+        throw error;
+      }
+    }
+    let content;
+    try { content = new TextDecoder("utf-8", { fatal: true }).decode(buffer); }
+    catch { content = new TextDecoder("gb18030").decode(buffer); }
+    return parseDelimited(content.replace(/^\uFEFF/, ""), extension === "tsv" ? "\t" : ",");
+  }
+
+  window.DirectoryDemo = { resources, targetSample, reply, readLocalFile, specialists, makeSpecialistReply };
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const rail = [['list','目录'],['layout-grid','模板市场'],['chart-no-axes-combined','我的分析'],['database','数据目录'],['boxes','模型指标'],['settings','管理系统'],['user','用户中心'],['network','BI效率工具'],['trash-2','回收站']];
+  const ui = { treeCollapsed: false, view: 'list', searchOpen: false, query: '', collapsed: new Set(), recent: [], active: null };
+  let root, state, previousTree, previousTabs, previousDashboard;
+  const icon = (name,size=16) => window.icon(name,size);
+  const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const cmd = (action, key='') => 'data-ws-action="'+action+'" data-key="'+escape(key)+'"';
+  const schemes = {
+    manual:{label:'A 手动进入',hint:'在标签栏选择当前仪表板的专属助手或目录小助手。'},
+    follow:{label:'B 随页恢复',hint:'返回仪表板时，恢复该页上次使用的助手。'}
+  };
+  const specialistFor = id => window.DirectoryDemo?.specialists?.[id];
+  const tool = (action, name, label) => '<button type="button" class="ws-icon-btn" '+cmd(action)+' title="'+label+'" aria-label="'+label+'">'+icon(name)+'</button>';
+  const sentiment = [
+    ['专卖',3,12,'-75.00%',8,'-62.50%'],['人事',2,4,'-50.00%',9,'-77.78%'],['企管','—',2,'-100.00%',2,'-100.00%'],['其他','—',4,'-100.00%','—','—'],
+    ['控烟',2,5,'-60.00%',4,'-50.00%'],['烟叶','—',3,'-100.00%','—','—'],['物流',1,1,'0.00%','—','—'],['营销',3,17,'-82.35%',8,'-62.50%'],['合计',11,48,'-77.08%',42,'-73.81%']
+  ];
+  const ytd = [['专卖',34,21,'61.90%','-1.76%'],['人事',21,27,'-22.22%','-30.75%'],['企管',3,10,'-70.00%','-70.00%'],['其他',12,'—','—','—'],['控烟',15,43,'-65.12%','-62.50%'],['烟叶',5,6,'-16.67%','-81.82%'],['物流',2,1,'100.00%','50.00%'],['营销',18,29,'-37.93%','48.15%'],['合计',110,182,'-39.56%','-42.67%']];
+  const civic = [['咨询',128,121,'94.5%'],['建议',46,43,'93.5%'],['投诉',32,30,'93.8%'],['表扬',18,18,'100.0%'],['合计',224,212,'94.6%']];
+  const marketing = [['电商',326,'32.8%','37.8%'],['直营网点',248,'18.6%','28.8%'],['合作渠道',196,'12.4%','22.7%'],['其他渠道',92,'6.2%','10.7%'],['合计',862,'—','100%']];
+  const dataTable = (head,rows) => '<div class="ws-table-frame"><table class="ws-table"><thead><tr>'+head.map(h=>'<th>'+escape(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr'+(row[0]==='合计'?' class="ws-total"':'')+'>'+row.map(v=>'<td>'+escape(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  const card = (title,contents) => '<section class="ws-card"><h3>'+escape(title)+'</h3>'+contents+'</section>';
+  const bars = (title,values,unit,max) => card(title,'<div class="ws-bars">'+values.map(([name,value])=>'<div class="ws-bar-line"><span>'+escape(name)+'</span><div class="ws-bar-track"><i style="width:'+value/max*100+'%"></i></div><b>'+value+escape(unit)+'</b></div>').join('')+'</div>');
+  const metrics = values => '<div class="ws-metrics">'+values.map(([name,value,unit])=>'<div><span>'+name+'</span><strong>'+value+'<small>'+unit+'</small></strong></div>').join('')+'</div>';
+  const duo = (first,second) => '<div class="ws-duo">'+first+second+'</div>';
+  const trendBreakdown = [['专卖','打假打私',2,2],['专卖','市场监管',1,3],['人事','薪酬管理',2,2],['控烟','控烟舆情',2,2],['物流','配送服务',1,3],['营销','客户服务',1,3],['营销','卷烟销售',2,2],['合计','',11,'—']];
+  function dashboard(id) {
+    if (id==='home') return '<div class="ws-home"><div class="ws-home-symbol">'+icon('house',26)+'</div><h2>目录首页</h2><p>选择仪表板，开始查看数据</p><div class="ws-home-links">'+state.resources.filter(r=>r.kind==='dashboard').map(r=>'<button '+cmd('open',r.id)+'>'+icon('layout-dashboard',16)+escape(r.short||r.name)+icon('chevron-right',14)+'</button>').join('')+'</div></div>';
+    if (id==='sentiment') return card('一级分类本季度',dataTable(['一级分类','本季度','上季度','季度环比','去年季度同期','季度同比'],sentiment))+duo(card('二级分类分布',dataTable(['一级分类','二级分类','本季度','排名'],trendBreakdown)),card('一级分类今年以来',dataTable(['一级分类','今年以来','年同期值','今年以来同比','今年以来环比'],ytd)))+duo(bars('一级分类分布图 · 本季度',[['专卖',3],['营销',3],['人事',2],['控烟',2],['物流',1]],'件',3),bars('一级分类分布图 · 本年度',[['专卖',34],['人事',21],['营销',18],['控烟',15]],'件',34));
+    if (id==='civic') return metrics([['互动总量','224','件'],['已办结','212','件'],['办结率','94.6','%']])+card('本季度政民互动办理情况',dataTable(['互动类型','受理数量','已办结','办结率'],civic))+bars('各类互动分布',civic.slice(0,-1).map(r=>[r[0],r[1]]),'件',128);
+    if (id==='cockpit') return metrics([['累计舆情','110','件'],['本季度舆情','11','件'],['本季度互动','224','件'],['互动办结率','94.6','%']])+duo(card('本季度舆情',dataTable(['一级分类','本季度'],sentiment.map(r=>r.slice(0,2)))),card('本季度政民互动',dataTable(['互动类型','受理数量','已办结'],civic.map(r=>r.slice(0,3)))));
+    if (id==='marketing'||id==='channels') {
+      const performance=card('渠道销售明细',dataTable(['销售渠道','销售额（万元）','同比增长率','销售额占比'],marketing));
+      const growth=bars('各渠道同比增长率',[['电商',32.8],['直营网点',18.6],['合作渠道',12.4],['其他渠道',6.2]],'%',34);
+      const share=bars('各渠道销售额',[['电商',326],['直营网点',248],['合作渠道',196],['其他渠道',92]],' 万元',326);
+      return metrics([['本季度销售额','862','万元'],['销售渠道','4','个'],['最高同比增长率','32.8','%']])+(id==='channels'?growth+performance:performance+duo(growth,share));
+    }
+    if (id==='definitions') return card('一级分类口径表',dataTable(['一级分类','统计范围','统计单位'],[['专卖','打假打私、市场监管','件'],['人事','员工关系、薪酬管理','件'],['控烟','控烟政策与公众反馈','件'],['营销','客户服务与卷烟销售','件'],['物流','仓储与配送服务','件']]));
+    return '<div class="ws-home"><h2>'+escape(state.resources.find(r=>r.id===id)?.name||'数据页')+'</h2></div>';
+  }
+  function treeRows() {
+    const groups = new Map();
+    const query = ui.query.trim().toLowerCase();
+    const resources = ui.view==='clock' ? ui.recent.map(id=>state.resources.find(r=>r.id===id)).filter(Boolean) : state.resources;
+    resources.forEach(r=>{
+      if (ui.view==='star'&&!r.favorite) return;
+      if (query&&!r.name.toLowerCase().includes(query)) return;
+      const folder = r.folder||'目录';
+      if (!groups.has(folder)) groups.set(folder,[]);
+      groups.get(folder).push(r);
+    });
+    if (!groups.size) return '<p class="ws-tree-empty">'+(query?'没有找到相关资源':ui.view==='star'?'暂无收藏':'暂无浏览记录')+'</p>';
+    return [...groups].map(([folder,resources])=>{
+      const expanded = !ui.collapsed.has(folder)||Boolean(query);
+      return '<button class="ws-folder" aria-expanded="'+expanded+'" '+cmd('folder',folder)+'>'+icon(expanded?'chevron-down':'chevron-right',13)+icon('folder',16)+'<span>'+escape(folder)+'</span></button>'+(expanded?resources.map(r=>'<button class="ws-leaf'+(state.active===r.id?' is-active':'')+'" title="'+escape(r.name)+'" '+cmd('open',r.id)+'>'+icon(r.kind==='dataset'?'database':'file-text',15)+'<span>'+escape(r.name)+'</span></button>').join(''):'');
+    }).join('');
+  }
+  function tabs() {
+    const normal = state.tabs.filter(id=>id!=='home').map(id=>{
+      const r=state.resources.find(r=>r.id===id);
+      if (!r) return '';
+      return '<div class="ws-tab'+(id===state.active?' is-active':'')+'"><button class="ws-tab-title" '+cmd('open',id)+' title="'+escape(r.name)+'">'+escape(r.short||r.name)+'</button><button class="ws-tab-close" '+cmd('close',id)+' title="关闭标签" aria-label="关闭'+escape(r.short||r.name)+'标签">'+icon('x',13)+'</button></div>';
+    }).join('');
+    return '<button class="ws-home-tab'+(!state.active||state.active==='home'?' is-active':'')+'" title="目录首页" aria-label="目录首页" '+cmd('open','home')+'>'+icon('house',17)+'</button>'+normal;
+  }
+  const toolbar = () => [['copy','仪表板另存为'],['download','导出'],['maximize','自适应'],['chart-no-axes-combined','性能分析'],['info','指标信息'],['link','仪表板预览链接'],['bell','订阅']].map(([glyph,label])=>'<span title="'+label+'">'+icon(glyph,15)+label+'</span>').join('')+'<i></i><span>'+icon('sliders-horizontal',15)+'原始查询条件</span><span>'+icon('presentation',15)+'进入演示模式</span>';
+  function mount(container) {
+    root=typeof container==='string'?document.querySelector(container):container;
+    const schemeButtons=Object.entries(schemes).map(([id,scheme])=>'<button type="button" '+cmd('scheme',id)+' title="'+scheme.hint+'">'+scheme.label+'</button>').join('');
+    const schemeOptions=Object.entries(schemes).map(([id,scheme])=>'<option value="'+id+'">'+scheme.label+'</option>').join('');
+    const comparison='<div class="ws-demo-slot"><nav class="ws-demo-bar" aria-label="交互方案对比"><div class="ws-demo-switch">'+schemeButtons+'</div><select class="ws-demo-select" aria-label="切换交互方案">'+schemeOptions+'</select></nav></div>';
+    root.innerHTML='<div class="ws-comparison"><div class="ws-shell"><div class="ws-platform">' +
+      '<header class="ws-header"><div class="ws-brand"><b class="ws-logo" aria-hidden="true"><i></i><em></em></b><strong>BI分析平台</strong></div>'+comparison+'<div class="ws-header-right"><span class="ws-shield">'+icon('shield-check',16)+'</span><span class="ws-agent-brand">Data Agent</span><span class="ws-lang">简体中文 '+icon('chevron-down',12)+'</span><span class="ws-header-utility">'+icon('folder',16)+'</span><span class="ws-header-utility">'+icon('bell',16)+'</span><span class="ws-user">'+icon('user',16)+' admin '+icon('chevron-down',12)+'</span></div></header>' +
+      '<div class="ws-area"><aside class="ws-rail" aria-label="平台模块">'+rail.map(([name,text],i)=>'<div class="ws-rail-item'+(!i?' is-active':'')+'">'+icon(name,21)+'<span>'+text+'</span></div>').join('')+'</aside>' +
+      '<aside class="ws-tree"><div class="ws-tree-heading"><strong>目录</strong>'+tool('collapse','panel-left-close','收起目录')+'</div><div class="ws-tree-tools"><div class="ws-tree-tabs">'+[['list','全部资源'],['star','收藏'],['clock','最近浏览']].map(([key,label])=>'<button '+cmd('view',key)+' title="'+label+'" aria-label="'+label+'">'+icon(key,16)+'</button>').join('')+'</div>'+tool('search','search','搜索目录')+'</div><div class="ws-tree-search" hidden><input placeholder="搜索目录" aria-label="搜索目录资源"></div><div class="ws-tree-rows"></div></aside>' +
+      '<main class="ws-work"><div class="ws-tabs-bar"><button class="ws-restore ws-icon-btn" '+cmd('collapse')+' title="展开目录" aria-label="展开目录">'+icon('panel-left-open',17)+'</button><div class="ws-tabs"></div><div class="ws-tab-actions" role="group" aria-label="助手入口"><button type="button" class="ws-specialist-entry" aria-controls="assistant-panel" '+cmd('specialist')+' hidden>'+icon('sparkles',15)+'<span></span></button><button type="button" class="ws-assistant-toggle" aria-controls="assistant-panel" '+cmd('assistant')+'>'+icon('folder',15)+'<span>目录小助手</span></button><span class="ws-icon-btn" aria-hidden="true">'+icon('ellipsis',17)+'</span></div></div>' +
+      '<div class="ws-main"><div class="ws-toolbar">'+toolbar()+'</div><div class="ws-dashboard"></div></div></main></div></div>' +
+      '<aside id="assistant-panel" aria-label="数据分析小助手" hidden></aside></div></div>';
+    root.addEventListener('click',event=>{
+      const el=event.target.closest('[data-ws-action]');
+      if (!el||!root.contains(el)) return;
+      const {wsAction:action,key}=el.dataset;
+      if (action==='open') return window.BI.openTab(key);
+      if (action==='close') return window.BI.closeTab(key);
+      if (action==='scheme') return window.BI.setScheme(key);
+      if (action==='specialist') return window.BI.enterDedicated(key);
+      if (action==='assistant') {
+        if (!state.panelOpen||state.dedicatedId) return window.BI.showDirectory();
+        return window.BI.togglePanel();
+      }
+      if (action==='folder') ui.collapsed.has(key)?ui.collapsed.delete(key):ui.collapsed.add(key);
+      if (action==='collapse') ui.treeCollapsed=!ui.treeCollapsed;
+      if (action==='view') ui.view=key;
+      if (action==='search') { ui.searchOpen=!ui.searchOpen; if (!ui.searchOpen) ui.query=''; }
+      render(state);
+      if (action==='search'&&ui.searchOpen) root.querySelector('.ws-tree-search input').focus();
+    });
+    root.querySelector('.ws-tree-search input').addEventListener('input',event=>{ui.query=event.target.value;render(state);});
+    root.querySelector('.ws-demo-select').addEventListener('change',event=>window.BI.setScheme(event.target.value));
+  }
+  function render(next) {
+    state=next;
+    if (!root) return;
+    const scheme=state.scheme||'manual';
+    const active=state.active||'home';
+    const specialist=specialistFor(active);
+    root.querySelectorAll('.ws-demo-switch button').forEach(button=>{
+      button.setAttribute('aria-pressed',String(button.dataset.key===scheme));
+    });
+    root.querySelector('.ws-demo-select').value=scheme;
+    root.querySelector('.ws-toolbar').hidden=active==='home';
+    const entry=root.querySelector('.ws-specialist-entry');
+    entry.hidden=!specialist;
+    entry.setAttribute('aria-pressed',String(Boolean(specialist&&state.panelOpen&&state.dedicatedId===active)));
+    if(specialist){
+      entry.dataset.key=active;
+      entry.title='打开'+specialist.name+'，分析当前仪表板';
+      entry.querySelector('span').textContent='问'+specialist.name.replace('专属助手','助手');
+    }
+    if (ui.active!==state.active&&state.active!=='home') ui.recent=[state.active,...ui.recent.filter(id=>id!==state.active)];
+    ui.active=state.active;
+    const shell=root.querySelector('.ws-shell');
+    shell.classList.toggle('tree-collapsed',ui.treeCollapsed);
+    shell.classList.toggle('assistant-open',state.panelOpen);
+    root.querySelector('#assistant-panel').hidden=!state.panelOpen;
+    const directory=root.querySelector('.ws-assistant-toggle');
+    directory.setAttribute('aria-expanded',String(state.panelOpen&&!state.dedicatedId));
+    directory.setAttribute('aria-pressed',String(state.panelOpen&&!state.dedicatedId));
+    directory.title=state.panelOpen&&!state.dedicatedId?'收起目录小助手':'打开目录小助手，分析当前会话数据';
+    const treeSignature=JSON.stringify([state.active,state.resources,ui.query,ui.view,[...ui.collapsed],ui.recent]);
+    if (treeSignature!==previousTree) {
+      root.querySelector('.ws-tree-rows').innerHTML=treeRows();
+      root.querySelectorAll('.ws-tree-tabs button').forEach(el=>{el.classList.toggle('is-active',el.dataset.key===ui.view);el.setAttribute('aria-pressed',String(el.dataset.key===ui.view));});
+      previousTree=treeSignature;
+    }
+    root.querySelector('.ws-tree-search').hidden=!ui.searchOpen;
+    if (!ui.searchOpen) root.querySelector('.ws-tree-search input').value='';
+    const tabSignature=JSON.stringify([state.tabs,state.active,state.resources.map(r=>[r.id,r.name,r.short])]);
+    if (tabSignature!==previousTabs) {
+      const strip=root.querySelector('.ws-tabs');
+      strip.innerHTML=tabs();
+      const active=strip.querySelector('.is-active');
+      if (active) {
+        const bounds=strip.getBoundingClientRect(),tabBounds=active.getBoundingClientRect();
+        if (tabBounds.right>bounds.right) strip.scrollLeft+=tabBounds.right-bounds.right;
+        if (tabBounds.left<bounds.left) strip.scrollLeft-=bounds.left-tabBounds.left;
+      }
+      previousTabs=tabSignature;
+    }
+    if (previousDashboard!==active) {
+      const page=root.querySelector('.ws-dashboard');
+      page.innerHTML=dashboard(active);
+      page.scrollTop=0;
+      previousDashboard=active;
+    }
+  }
+  window.Workspace={mount,render};
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const searchPrompt = '帮我找找营销相关的仪表板';
+  const sourceLabels = { tab: '当前打开', file: '上传', platform: '添加' };
+  const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[character]);
+  const icon = (name, size = 16) => window.icon(name, size);
+  const mark = (small = false) => `<span aria-hidden="true" class="ap-mark${small ? ' ap-mark-small' : ''}"><svg viewBox="0 0 32 32" fill="none"><path d="M15.1 4.5c1.7 6.2 3.2 8 9.5 10.2-6.2 1.8-8.1 4-10 10.7-1.6-6.2-3.6-8.7-9.3-10.4 6.1-2 7.9-4.1 9.8-10.5Z" fill="currentColor"/><path d="M25 1.8c.7 2.6 1.6 3.5 4 4.3-2.4.7-3.3 1.8-4.1 4.5-.8-2.5-1.6-3.6-4-4.4 2.5-.7 3.3-1.8 4.1-4.4Z" fill="currentColor" opacity=".84"/></svg></span>`;
+  const views = new WeakMap();
+  const specialists = () => window.DirectoryDemo.specialists || {};
+  const agentName = (state) => specialists()[state.specialistId]?.name || '数据分析小助手';
+  const sourcePage = (state) => state.resources.find((item) => item.id === state.specialistId);
+  const agentMark = (id, small = false) => id
+    ? `<span aria-hidden="true" class="ap-mark ap-agent-mark${small ? ' ap-mark-small' : ''}">${icon(id === 'sentiment' ? 'chart-no-axes-combined' : 'message-circle', 19)}</span>`
+    : mark(small);
+
+  function actionButton(action, label, symbol) {
+    return `<button type="button" class="ap-icon-button" data-ap="${action}" aria-label="${label}" title="${label}">${icon(symbol, 17)}</button>`;
+  }
+
+  function updateSummary(view, state) {
+    const active = state.sources.find((source) => source.active);
+    const counts = { tab: 0, file: 0, platform: 0 };
+    for (const source of state.sources) counts[source.type]++;
+    const labels = [];
+    for (const field of view.counts) {
+      const type = field.dataset.sourceType;
+      field.textContent = counts[type];
+      labels.push(sourceLabels[type] + ' ' + counts[type]);
+    }
+    const focus = active ? `当前优先 · ${active.name}` : '暂无优先页';
+    const label = `会话文件，${labels.join('，')}，${focus}`;
+    view.summary.title = label;
+    view.summary.setAttribute('aria-label', label);
+  }
+
+  function outputCard(output) {
+    return `<button type="button" class="ap-output" data-ap="download" data-id="${escape(output.id)}" title="${escape(`下载 ${output.name}`)}" aria-label="${escape(`下载 ${output.name}`)}">
+      <span class="ap-result-icon">${icon('file-text', 18)}</span>
+      <strong>${escape(output.name)}</strong>
+      <span class="ap-output-action">${icon('download', 14)}下载</span>
+    </button>`;
+  }
+
+  function comparisonChart() {
+    return `<figure class="ap-chart" aria-label="季度数量对比，本季度 11，上季度 48，去年同期 42">
+      <figcaption>${icon('chart-no-axes-column-increasing', 16)}季度数量对比</figcaption>
+      <div class="ap-bars">${[['本季度', 11, 'current'], ['上季度', 48, 'previous'], ['去年同期', 42, 'year']].map(([label, value, period]) => `
+        <div class="ap-bar-row"><span>${label}</span><div class="ap-bar-track" aria-hidden="true"><i class="ap-bar ap-bar-${period}" style="width:${value * 2}%"></i></div><strong>${value}</strong></div>`
+      ).join('')}</div></figure>`;
+  }
+
+  function resultCard(id, state) {
+    const resource = state.resources.find((item) => item.id === id);
+    if (!resource) return '';
+    const included = state.sources.some((source) => source.id === id);
+    return `<button type="button" data-ap="open-tab" data-id="${escape(id)}" class="ap-result">
+      <span class="ap-result-icon">${icon('layout-dashboard', 18)}</span>
+      <span class="ap-result-text"><strong>${escape(resource.name)}</strong><small>${escape(resource.folder)}</small></span>
+      ${included ? '<span class="ap-result-status">本会话已有</span>' : ''}
+      ${icon('chevron-right', 15)}
+    </button>`;
+  }
+
+  function messageText(message) {
+    return escape(message.text).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
+
+  function messageRow(message, state) {
+    if (message.role === 'user') {
+      return `<article aria-label="我的提问" class="ap-user"><p>${messageText(message)}</p></article>`;
+    }
+    const sourceCount = message.sources?.length || 0;
+    const referenceLabel = sourceCount === 1 ? message.sources[0].name : `${sourceCount} 项数据`;
+    return `<article aria-label="助手回答" class="ap-answer">
+      <div class="ap-byline">${agentMark(state.specialistId, true)}<span>${escape(agentName(state))}</span></div>
+      <p>${messageText(message)}</p>
+      ${message.visual === 'quarter' ? comparisonChart() : ''}
+      ${message.results?.length ? `<div class="ap-results">${message.results.map((id) => resultCard(id, state)).join('')}</div>` : ''}
+      ${message.output ? outputCard(message.output) : ''}
+      ${sourceCount ? `<button class="ap-reference" type="button" data-ap="reference" data-id="${escape(message.id)}" aria-label="查看本轮引用的 ${sourceCount} 项数据">${icon('link-2', 13)}<span>引用 · ${escape(referenceLabel)}</span>${icon('chevron-right', 12)}</button>` : ''}
+    </article>`;
+  }
+
+  function emptySessionSuggestions(state) {
+    if (state.specialistId) return specialists()[state.specialistId]?.prompts || ['总结本季度数据'];
+    const focused = state.resources.find((item) => item.id === state.active);
+    const hasMarketing = focused && /营销/.test(focused.name);
+    if (hasMarketing) return ['这页哪个渠道增长最快？', searchPrompt];
+    return ['分析当前页面的数据', searchPrompt];
+  }
+
+  function emptySessionButtons(state) {
+    return `<div class="ap-suggestions ap-empty-suggestions" aria-label="推荐提问">${emptySessionSuggestions(state).map((question) => `
+      <button type="button" class="ap-suggestion" data-ap="prompt" data-prompt="${escape(question)}"${state.session.pending ? ' disabled' : ''}>${icon(question === searchPrompt ? 'search' : 'corner-down-right', 13)}<span>${escape(question)}</span></button>`
+    ).join('')}</div>`;
+  }
+
+  function transcript(state) {
+    const session = state.session;
+    if (!session.messages.length && !session.pending) {
+      const page = sourcePage(state);
+      const heading = page ? `想了解${page.short}的哪些情况？` : '想分析哪些数据？';
+      return `<div class="ap-empty">${agentMark(state.specialistId)}<h3>${escape(heading)}</h3>${emptySessionButtons(state)}</div>`;
+    }
+    return session.messages.map((message) => messageRow(message, state)).join('') + (session.pending
+      ? `<article class="ap-answer ap-thinking" role="status">${agentMark(state.specialistId, true)} 正在分析<span><i></i><i></i><i></i></span></article>`
+      : '');
+  }
+
+  function identityHeader(state) {
+    const id = state.specialistId;
+    return `<div class="ap-brand" role="heading" aria-level="2">${agentMark(id)}
+      <span class="ap-brand-text"><strong>${escape(agentName(state))}</strong><small>${id ? '仪表板专属 Agent' : '目录助手'}</small></span></div>
+      <div class="ap-header-actions">${actionButton('new', '新建会话', 'square-pen')}${actionButton('history', '历史会话', 'history')}${actionButton('close', '收起助手', 'panel-right-close')}</div>`;
+  }
+
+  function mount(panel) {
+    panel.classList.add('ap-panel');
+    panel.innerHTML = `<header class="ap-header"></header>
+    <div class="ap-scroll" role="log" aria-label="会话消息" aria-live="polite"></div>
+    <footer class="ap-footer"><button type="button" data-ap="sources" class="ap-summary" aria-expanded="false" aria-controls="bi-session-files">
+      ${icon('folder', 15)}<strong class="ap-summary-label">会话文件</strong>
+      <span class="ap-summary-counts">${Object.entries(sourceLabels).map(([type, label]) =>
+        `<span class="ap-summary-count">${label} <b data-source-type="${type}">0</b></span>`).join('')}</span>
+      ${icon('chevron-down', 13)}
+    </button><div class="ap-fixed-source" hidden>${icon('shield-check', 15)}<span>仅可读取</span><strong></strong></div>
+      <div class="ap-composer"><div class="ap-draft-files" aria-label="待发送资料" hidden></div><textarea rows="2" class="ap-input" aria-label="输入问题" placeholder="提问，或在目录中查找仪表板…"></textarea>
+      <div class="ap-compose-actions"><button class="ap-add" type="button" aria-label="添加本地文件或平台数据" title="添加数据" data-ap="add">${icon('plus', 18)}</button>
+      <button type="button" class="ap-send" aria-label="发送问题" title="发送问题" data-ap="send">${icon('arrow-up', 17)}</button></div></div>
+    </footer>`;
+    const view = { sessionID: null, signature: '', header: panel.querySelector('.ap-header'),
+      fixed: panel.querySelector('.ap-fixed-source'),
+      summary: panel.querySelector('.ap-summary'), counts: panel.querySelectorAll('.ap-summary [data-source-type]'),
+      input: panel.querySelector('.ap-input'), scroll: panel.querySelector('.ap-scroll') };
+    views.set(panel, view);
+    panel.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-ap]');
+      if (!button || button.disabled || !panel.contains(button)) return;
+      const api = view.api;
+      switch (button.dataset.ap) {
+        case 'new': api.newChat(); break;
+        case 'history': api.showHistory(button); break;
+        case 'close': api.togglePanel(); break;
+        case 'sources': api.showSessionFiles(button, 'sources'); break;
+        case 'download': api.downloadOutput(button.dataset.id); break;
+        case 'add': api.showAdd(button); break;
+        case 'unstage': api.unstage(button.dataset.id); break;
+        case 'reference': api.showReference(button.dataset.id, button); break;
+        case 'open-tab': api.openTab(button.dataset.id); break;
+        case 'prompt': api.send(button.dataset.prompt); break;
+        case 'send': if (view.input.value.trim()) api.send(view.input.value.trim()); break;
+      }
+    });
+    view.input.addEventListener('input', () => {
+      view.api.setDraft(view.input.value);
+      panel.querySelector('.ap-send').disabled = !view.input.value.trim() || !!view.state.session.pending;
+    });
+    let composing = false;
+    view.input.addEventListener('compositionstart', () => { composing = true; });
+    view.input.addEventListener('compositionend', () => { composing = false; });
+    view.input.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || event.isComposing || composing || event.keyCode === 229 || event.shiftKey) return;
+      event.preventDefault();
+      if (view.input.value.trim() && !view.state.session.pending) view.api.send(view.input.value.trim());
+    });
+    return view;
+  }
+
+  function render(state, panel = document.getElementById('assistant-panel'), api = window.BI) {
+    if (!panel) return;
+    panel.hidden = !state.panelOpen;
+    if (panel.hidden) return;
+    const view = views.get(panel) || mount(panel);
+    view.state = state;
+    view.api = api;
+    const session = state.session;
+    const isNewSession = view.sessionID !== session.id;
+    const fixed = sourcePage(state);
+    const header = identityHeader(state);
+    if (view.headerHTML !== header) {
+      view.header.innerHTML = header;
+      view.headerHTML = header;
+    }
+
+    panel.classList.toggle('ap-specialist', !!fixed);
+    panel.setAttribute('aria-label', agentName(state));
+    view.summary.hidden = !!fixed;
+    view.fixed.hidden = !fixed;
+    panel.querySelector('.ap-add').hidden = !!fixed;
+    view.input.placeholder = fixed ? `向${agentName(state)}提问…` : '提问，或在目录中查找仪表板…';
+    if (fixed) view.fixed.querySelector('strong').textContent = fixed.name;
+    else updateSummary(view, state);
+    const staged = panel.querySelector('.ap-draft-files');
+    staged.hidden = !session.staged.length;
+    staged.innerHTML = session.staged.length ? '<span>待发送</span>' + session.staged.map(item =>
+      '<button type="button" data-ap="unstage" data-id="' + escape(item.id) + '" title="移除待发送的' + escape(item.name) + '" aria-label="移除待发送的' + escape(item.name) + '">' +
+      icon(item.type === 'file' ? 'file-spreadsheet' : 'database',13) + '<span>' + escape(item.name) + '</span>' + icon('x',12) + '</button>').join('') : '';
+    if (view.input.value !== (session.draft || '')) view.input.value = session.draft || '';
+    panel.querySelector('.ap-send').disabled = !view.input.value.trim() || !!session.pending;
+    const signature = transcript(state);
+    if (signature !== view.signature || isNewSession) {
+      const nearBottom = view.scroll.scrollHeight - view.scroll.scrollTop - view.scroll.clientHeight < 56;
+      view.scroll.innerHTML = signature;
+      if (isNewSession || nearBottom) view.scroll.scrollTop = view.scroll.scrollHeight;
+      view.signature = signature;
+    }
+    view.sessionID = session.id;
+  }
+
+  window.AssistantPanel = { render };
+})();
+</script>
+<script>
+(() => {
+  const {resources, specialists, reply, makeSpecialistReply, readLocalFile, targetSample} = window.DirectoryDemo;
+  const byId = new Map(resources.map(resource => [resource.id, resource]));
+  const overlay = document.querySelector('#overlay-root');
+  const feedback = document.querySelector('#feedback');
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[character]));
+  let serial = 0;
+  const uid = () => 'bi-' + (++serial);
+  function createSession() {
+    return {id:uid(), title:'新会话', draft:'', messages:[], manual:[], staged:[], outputs:[], pending:false};
+  }
+  function conversationBook() {
+    const current = createSession();
+    return {current, history:[current]};
+  }
+  function createScenario(scheme) {
+    const directory = conversationBook();
+    const tabs = ['sentiment','civic','cockpit'];
+    const active = tabs[0];
+    const query = '本季度舆情表现如何？';
+    const answer = reply(query, {active, sources:tabs.map(id => byId.get(id))});
+    directory.current.title = '本季度舆情分析';
+    directory.current.messages.push({id:uid(),role:'user',text:query},{...answer,id:uid(),role:'assistant',scopeBefore:tabs.length});
+    return {resources, scheme, tabs, active, panelOpen:true, dedicatedId:null,
+      pageAgents:new Set(), directory, agents:new Map(), get session() { return directory.current; }};
+  }
+  const scenarios = new Map();
+  let state = createScenario('manual');
+  scenarios.set(state.scheme, state);
+  function bookFor(owner) {
+    if (!owner) return state.directory;
+    if (!state.agents.has(owner)) state.agents.set(owner, conversationBook());
+    return state.agents.get(owner);
+  }
+  let filesTab = null;
+  let filesObserver = null;
+  const filesTriggerSelector = '#assistant-panel .ap-footer [data-ap="sources"]';
+  function collectSources(owner = null) {
+    if (owner) return [{...byId.get(owner), type:'tab', active:true}];
+    const ordered = [...state.tabs].sort((left, right) => Number(right === state.active) - Number(left === state.active));
+    const pages = ordered.map(id => {
+      const resource = byId.get(id);
+      return {...resource, type:'tab', active:id === state.active, pinned:state.session.manual.some(item => item.id === id)};
+    });
+    return [...pages, ...state.session.manual.filter(item => !state.tabs.includes(item.id)).map(item => ({...item, pinned:true, active:false}))];
+  }
+  function render() {
+    window.Workspace.render(state);
+    const owner = state.dedicatedId;
+    const view = {resources, tabs:state.tabs, active:state.active, panelOpen:state.panelOpen,
+      specialistId:owner, session:bookFor(owner).current, sources:collectSources(owner)};
+    window.AssistantPanel.render(view, document.getElementById('assistant-panel'), panelActions(owner));
+    renderSessionFiles();
+  }
+  function say(message) {
+    feedback.textContent = message;
+    feedback.classList.add('visible');
+    clearTimeout(say.timer);
+    say.timer = setTimeout(() => feedback.classList.remove('visible'), 2300);
+  }
+  function closeOverlay() { overlay.replaceChildren(); }
+  function popover(anchor, title, content, width = 310) {
+    closeOverlay();
+    const card = document.createElement('section');
+    card.className = 'bi-pop';
+    card.setAttribute('role','dialog');
+    card.setAttribute('aria-label',title);
+    card.style.width = Math.min(width, innerWidth - 20) + 'px';
+    card.innerHTML = '<header class="bo-head"><strong>' + esc(title) + '</strong><button type="button" class="bo-icon" data-dismiss aria-label="关闭">' + icon('x',15) + '</button></header>' + content;
+    overlay.append(card);
+    const rect = anchor?.getBoundingClientRect() || document.querySelector('#assistant-panel').getBoundingClientRect();
+    const bounds = card.getBoundingClientRect();
+    const left = Math.max(8, Math.min(innerWidth - bounds.width - 8, rect.right - bounds.width));
+    const above = rect.bottom + 6 + bounds.height > innerHeight - 8 && rect.top > innerHeight - rect.bottom;
+    card.style.left = left + 'px';
+    card.style.top = Math.max(8, Math.min(innerHeight - bounds.height - 8, above ? rect.top - bounds.height - 6 : rect.bottom + 6)) + 'px';
+    card.querySelector('[data-dismiss]').onclick = closeOverlay;
+    return card;
+  }
+  function modal(title, content) {
+    closeOverlay();
+    overlay.innerHTML = '<div class="bo-scrim"><section class="bo-modal" role="dialog" aria-modal="true" aria-label="' + esc(title) + '"><header class="bo-head"><strong>' + esc(title) + '</strong><button class="bo-icon" data-dismiss aria-label="关闭">' + icon('x',18) + '</button></header>' + content + '</section></div>';
+    overlay.querySelector('[data-dismiss]').onclick = closeOverlay;
+    overlay.firstElementChild.onclick = event => { if (event.target === overlay.firstElementChild) closeOverlay(); };
+    return overlay.querySelector('.bo-modal');
+  }
+  document.addEventListener('pointerdown', event => {
+    if (overlay.querySelector('.bi-pop') && !overlay.contains(event.target)) closeOverlay();
+    if (filesTab && !event.target.closest('#bi-session-files, ' + filesTriggerSelector)) closeSessionFiles(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (overlay.firstElementChild) closeOverlay();
+    else if (filesTab) closeSessionFiles();
+  });
+  window.addEventListener('resize', () => {
+    if (overlay.querySelector('.bi-pop')) closeOverlay();
+    positionSessionFiles();
+  });
+
+  function dismissPopups() {
+    closeOverlay();
+    closeSessionFiles(false);
+    clearTimeout(say.timer);
+    feedback.classList.remove('visible');
+  }
+  function setScheme(scheme) {
+    if (!['manual','follow'].includes(scheme) || scheme === state.scheme) return;
+    dismissPopups();
+    if (!scenarios.has(scheme)) scenarios.set(scheme, createScenario(scheme));
+    state = scenarios.get(scheme);
+    render();
+  }
+  function activatePage(id) {
+    if (state.active === id) return;
+    state.active = id;
+    state.dedicatedId = state.scheme === 'follow' && state.pageAgents.has(id) ? id : null;
+  }
+  function openTab(id) {
+    if (id !== 'home' && !byId.has(id)) return;
+    dismissPopups();
+    if (id !== 'home' && !state.tabs.includes(id)) state.tabs.push(id);
+    activatePage(id);
+    render();
+  }
+  function closeTab(id) {
+    const index = state.tabs.indexOf(id);
+    if (index < 0) return;
+    dismissPopups();
+    state.tabs.splice(index, 1);
+    if (state.active === id) activatePage(state.tabs[Math.min(index, state.tabs.length-1)] || 'home');
+    render();
+  }
+  function showDirectory() {
+    dismissPopups();
+    if (state.scheme === 'follow') state.pageAgents.delete(state.active);
+    state.dedicatedId = null;
+    state.panelOpen = true;
+    render();
+  }
+  function enterDedicated(id) {
+    if (state.active !== id || !Object.hasOwn(specialists, id)) return;
+    dismissPopups();
+    if (state.scheme === 'follow') state.pageAgents.add(id);
+    state.dedicatedId = id;
+    state.panelOpen = true;
+    render();
+  }
+  function togglePanel() {
+    dismissPopups();
+    state.panelOpen = !state.panelOpen;
+    render();
+  }
+  function send(raw, owner = null) {
+    const scenario = state;
+    const session = bookFor(owner).current;
+    const query = String(raw ?? session.draft).trim();
+    if (!query || session.pending) return;
+    closeOverlay();
+    for (const item of session.staged) {
+      if (!session.manual.some(existing => existing.id === item.id)) session.manual.push(item);
+    }
+    session.staged = [];
+    const snapshot = {active:owner || state.active, sources:collectSources(owner)};
+    const conversation = session.messages.slice();
+    const previous = [...session.messages].reverse().find(message => message.role === 'assistant');
+    session.messages.push({id:uid(),role:'user',text:query});
+    if (session.title === '新会话') session.title = query;
+    session.pending = true;
+    session.draft = '';
+    render();
+    setTimeout(() => {
+      let answer;
+      try {
+        const asksForBrief = /(?:生成|整理|制作|导出|写|做|汇总).{0,12}(?:简报|分析报告)/.test(query);
+        if (owner) answer = makeSpecialistReply(owner, query, snapshot, conversation);
+        else answer = asksForBrief ? generateBrief(session) : reply(query,snapshot,previous);
+      }
+      catch { answer = {text:'这次没有完成分析。请重试，或点名要使用的数据。'}; }
+      session.messages.push({...answer,id:uid(),role:'assistant',scopeBefore:snapshot.sources.length});
+      session.pending = false;
+      if (state === scenario) render();
+    }, 580);
+  }
+  function showHistory(anchor, owner) {
+    const book = bookFor(owner);
+    const title = (owner ? specialists[owner].name : '数据分析小助手') + ' · 历史会话';
+    const card = popover(anchor,title,'<div class="bo-body">' + book.history.map(session =>
+      '<button class="bo-option" data-chat="' + session.id + '">' + icon('message-circle') + '<span>' + esc(session.title) + '</span>' + (session === book.current ? '<small>当前</small>' : '') + '</button>').join('') + '</div>');
+    card.querySelectorAll('[data-chat]').forEach(button => button.onclick = () => {
+      closeSessionFiles(false); book.current = book.history.find(item => item.id === button.dataset.chat); closeOverlay(); render();
+    });
+  }
+  function newChat(owner) {
+    dismissPopups();
+    const book = bookFor(owner);
+    if (book.current.messages.length || book.current.draft || book.current.staged.length) {
+      book.current = createSession();
+      book.history.unshift(book.current);
+    }
+    render();
+  }
+  function latestAnalysis(session) {
+    return session.messages.findLast(message => message.role === 'assistant' && message.sources?.length && !message.output);
+  }
+  function generateBrief(session) {
+    const analysis = latestAnalysis(session);
+    if (!analysis) return {text:'这段会话还没有可整理的分析。先提一个数据问题，我会根据分析结果生成简报。'};
+    const prompt = session.messages[session.messages.indexOf(analysis) - 1];
+    const source = analysis.sources[0];
+    const subject = (byId.get(source.id)?.short || source.name).replace(/[\\/:*?"<>|\r\n]/g,'·').slice(0,60);
+    const title = subject + '简报';
+    const sequence = session.outputs.filter(file => file.title === title).length + 1;
+    const name = title + (sequence === 1 ? '' : '-' + sequence) + '.md';
+    const sections = ['# ' + title];
+    if (prompt?.role === 'user') sections.push('## 分析问题\n\n' + prompt.text);
+    sections.push('## 分析结果\n\n' + analysis.text, '## 参考来源\n\n' + analysis.sources.map(item => '- ' + item.name).join('\n'));
+    const file = { id:uid(), name, title, content:sections.join('\n\n') + '\n', created:Date.now() };
+    session.outputs.unshift(file);
+    return {text:'已根据最近一次分析生成简报，包含原问题、分析结果及参考来源。',output:{id:file.id,name:file.name}};
+  }
+  function downloadOutput(id) {
+    const output = state.session.outputs.find(file => file.id === id);
+    if (!output) return;
+    const url = URL.createObjectURL(new Blob([output.content],{type:'text/markdown;charset=utf-8'}));
+    const link = Object.assign(document.createElement('a'),{href:url,download:output.name});
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function closeSessionFiles(restoreFocus = true) {
+    if (!filesTab) return;
+    filesTab = null;
+    filesObserver?.disconnect();
+    filesObserver = null;
+    document.getElementById('bi-session-files')?.remove();
+    const trigger = document.querySelector(filesTriggerSelector);
+    trigger?.setAttribute('aria-expanded','false');
+    trigger?.removeAttribute('aria-controls');
+    if (restoreFocus) trigger?.focus({preventScroll:true});
+  }
+  function positionSessionFiles() {
+    const card = document.getElementById('bi-session-files');
+    const trigger = document.querySelector(filesTriggerSelector);
+    if (!card || !trigger) return;
+    const anchor = trigger.getBoundingClientRect();
+    const footer = trigger.closest('.ap-footer').getBoundingClientRect();
+    const panel = trigger.closest('#assistant-panel').getBoundingClientRect();
+    card.style.width = anchor.width + 'px';
+    card.style.left = (anchor.left - footer.left) + 'px';
+    card.style.bottom = (footer.bottom - anchor.top + 5) + 'px';
+    card.style.maxHeight = Math.max(0, Math.min(320, panel.height * .45, anchor.top - Math.max(0, panel.top) - 8)) + 'px';
+  }
+  function sourceGroup(title, items) {
+      if (!items.length) return '';
+      return '<h4 class="bo-label">' + title + ' <span>' + items.length + '</span></h4>' + items.map(item => {
+        const type = item.type === 'file' ? '本地文件' : item.type === 'tab' ? '随标签页加入' : '平台数据';
+        const labels = [type, item.type === 'tab' && item.pinned ? '已保留在会话' : ''].filter(Boolean).join(' · ');
+        return '<div class="bo-source"><i class="bo-type ' + item.type + '">' + icon(item.type === 'file' ? 'file-spreadsheet' : item.kind === 'dataset' ? 'database' : 'layout-dashboard',16) + '</i><div><b>' + esc(item.name) + '</b><small>' + labels + '</small></div>' + (item.active ? '<em>当前优先</em>' : '') + (item.pinned ? '<button class="bo-icon" data-remove="' + esc(item.id) + '" aria-label="移除手动添加的资料" title="' + (item.type === 'tab' ? '取消会话保留' : '从会话移除') + '">' + icon('x',14) + '</button>' : '') + '</div>';
+      }).join('');
+  }
+  function showSessionFiles(_anchor, tab = 'sources') {
+    closeOverlay();
+    if (filesTab) { closeSessionFiles(false); return; }
+    filesTab = tab === 'outputs' ? 'outputs' : 'sources';
+    renderSessionFiles();
+  }
+  function renderSessionFiles() {
+    const trigger = document.querySelector(filesTriggerSelector);
+    if (!trigger || !state.panelOpen || state.dedicatedId) return;
+    trigger.setAttribute('aria-expanded',String(!!filesTab));
+    trigger.setAttribute('aria-haspopup','dialog');
+    if (!filesTab) { trigger.removeAttribute('aria-controls'); return; }
+    trigger.setAttribute('aria-controls','bi-session-files');
+    let drawer = document.getElementById('bi-session-files');
+    if (!drawer) {
+      drawer = document.createElement('section');
+      drawer.id = 'bi-session-files';
+      drawer.setAttribute('role','dialog');
+      drawer.setAttribute('aria-label','会话文件');
+      drawer.innerHTML = '<header class="bo-files-bar"><div class="bo-file-tabs" role="tablist" aria-label="文件分类"><button role="tab" data-files-tab="sources">数据来源 <span></span></button><button role="tab" data-files-tab="outputs">产出文件 <span></span></button></div><button class="bo-icon" aria-label="关闭会话文件" title="关闭" data-files-close>' + icon('x',15) + '</button></header><div class="bo-files-list" role="tabpanel"></div>';
+      trigger.after(drawer);
+      drawer.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        if (button.hasAttribute('data-files-close')) return closeSessionFiles();
+        if (button.dataset.filesTab) { filesTab = button.dataset.filesTab; renderSessionFiles(); return; }
+        if (button.dataset.remove) {
+          state.session.manual = state.session.manual.filter(item => item.id !== button.dataset.remove);
+          render();
+        } else if (button.dataset.output) downloadOutput(button.dataset.output);
+        else if (button.hasAttribute('data-make-brief')) send('把上一条分析生成简报');
+      });
+    }
+    filesObserver?.disconnect();
+    filesObserver = new ResizeObserver(positionSessionFiles);
+    filesObserver.observe(trigger);
+    filesObserver.observe(trigger.closest('.ap-footer'));
+    const sources = collectSources(), session = state.session;
+    drawer.querySelectorAll('[data-files-tab]').forEach(button => {
+      const onSources = button.dataset.filesTab === 'sources';
+      button.setAttribute('aria-selected',String(button.dataset.filesTab === filesTab));
+      button.querySelector('span').textContent = onSources ? sources.length : session.outputs.length;
+    });
+    const list = drawer.querySelector('.bo-files-list');
+    if (filesTab === 'sources') {
+      list.innerHTML = sourceGroup('当前打开',sources.filter(item => item.type === 'tab')) + sourceGroup('本地文件',sources.filter(item => item.type === 'file')) + sourceGroup('连接器',sources.filter(item => item.type === 'platform')) || '<p class="bo-note">打开数据页或添加资料后，会在这里显示。</p>';
+    } else if (session.outputs.length) {
+      list.innerHTML = session.outputs.map(file => '<div class="bo-source bo-output-row"><i class="bo-type platform">' + icon('file-text',18) + '</i><div><b>' + esc(file.name) + '</b><small>Markdown 文档 · ' + esc(new Date(file.created).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Shanghai'})) + '</small></div><button class="bo-icon" data-output="' + file.id + '" title="下载文件" aria-label="下载 ' + esc(file.name) + '">' + icon('download',17) + '</button></div>').join('');
+    } else {
+      list.innerHTML = '<div class="bo-files-empty"><i>' + icon('file-text',26) + '</i><strong>暂无产出文件</strong><p>对话中生成的简报会保存在这里。</p>' + (latestAnalysis(session) ? '<button class="bo-secondary" data-make-brief' + (session.pending ? ' disabled' : '') + '>' + (session.pending ? '正在生成…' : '将最近分析生成简报') + '</button>' : '') + '</div>';
+    }
+    positionSessionFiles();
+  }
+  function showReference(messageID,anchor,owner) {
+    const message = bookFor(owner).current.messages.find(item => item.id === messageID);
+    if (!message) return;
+    popover(anchor,'本轮实际参考', '<div class="bo-body">' + (message.sources || []).map(item => '<div class="bo-source"><i class="bo-type">' + icon('link-2',16) + '</i><b>' + esc(item.name) + '</b></div>').join('') + '</div>');
+  }
+  function showAdd(anchor) {
+    const card = popover(anchor,'添加到当前会话','<div class="bo-body"><button class="bo-option" data-platform>' + icon('database') + '<span>添加平台数据</span>' + icon('chevron-right',15) + '</button><button class="bo-option" data-file>' + icon('upload') + '<span>添加本地文件</span>' + icon('chevron-right',15) + '</button></div>',245);
+    card.querySelector('[data-platform]').onclick = showPlatform;
+    card.querySelector('[data-file]').onclick = showFiles;
+  }
+  function showPlatform() {
+    const card = modal('添加平台数据','<div class="bo-modal-body"><label class="bo-find">' + icon('search',17) + '<input type="search" placeholder="搜索仪表板或数据表" aria-label="搜索平台数据"></label><div class="bo-list"></div></div><footer class="bo-foot"><small></small><button class="bo-secondary" data-cancel>取消</button><button class="bo-primary" data-confirm disabled>放入草稿</button></footer>');
+    const selected = new Set();
+    const input = card.querySelector('input');
+    const commit = card.querySelector('[data-confirm]');
+    const committed = new Set(state.session.manual.map(item => item.id));
+    const existing = new Set([...committed, ...state.session.staged.map(item => item.id)]);
+    function display() {
+      const needle = input.value.trim().toLowerCase();
+      const matches = resources.filter(item => (item.name + item.folder + item.short).toLowerCase().includes(needle));
+      const list = card.querySelector('.bo-list');
+      list.innerHTML = matches.map(item => '<label class="bo-resource"><input type="checkbox" value="' + esc(item.id) + '"' + (existing.has(item.id) ? ' checked disabled' : selected.has(item.id) ? ' checked' : '') + '><i class="bo-type">' + icon(item.kind === 'dataset' ? 'database' : 'layout-dashboard',17) + '</i><span><b>' + esc(item.name) + '</b><small>' + esc(item.folder) + ' / ' + (item.kind === 'dataset' ? '数据表' : '仪表板') + '</small></span>' + (committed.has(item.id) ? '<em>已添加</em>' : existing.has(item.id) ? '<em>待发送</em>' : state.tabs.includes(item.id) ? '<em>已随页面加入</em>' : '') + '</label>').join('') || '<p class="bo-note">没有找到匹配的资源</p>';
+      list.onchange = event => { const box = event.target; if (box.checked) selected.add(box.value); else selected.delete(box.value); refreshCount(); };
+      refreshCount();
+    }
+    function refreshCount() { commit.disabled = !selected.size; card.querySelector('footer small').textContent = '已选 ' + selected.size + ' 项'; }
+    input.oninput = display;
+    card.querySelector('[data-cancel]').onclick = closeOverlay;
+    commit.onclick = () => {
+      for (const id of selected) state.session.staged.push({...byId.get(id), type:'platform'});
+      closeOverlay(); render(); say('已放入草稿，发送后加入会话');
+    };
+    display(); input.focus();
+  }
+  function showFiles() {
+    const session = state.session;
+    const card = modal('添加本地文件','<div class="bo-modal-body"><button class="bo-drop">' + icon('upload',25) + '<b>点击选择或拖入文件</b><small>支持 XLSX、CSV 和 TSV</small></button><input class="bo-hidden-file" type="file" accept=".xlsx,.csv,.tsv" multiple><div class="bo-file-status" role="status"></div><div class="bo-sample"><i class="bo-type file">' + icon('file-spreadsheet',19) + '</i><span><b>季度目标.xlsx</b><small>评审示例文件</small></span><button class="bo-secondary" data-sample>使用示例</button></div></div>');
+    const drop = card.querySelector('.bo-drop'), input = card.querySelector('input'), status = card.querySelector('.bo-file-status');
+    function addFile(name,rows) {
+      session.staged.push({id:uid(),name,short:name,type:'file',rows});
+    }
+    async function loadFiles(files) {
+      if (!files.length || drop.disabled) return;
+      drop.disabled = true; card.querySelector('[data-sample]').disabled = true;
+      const errors = []; let count = 0;
+      for (const file of files) {
+        status.textContent = '正在读取 ' + file.name;
+        try {
+          const rows = await readLocalFile(file);
+          if (!card.isConnected) return;
+          addFile(file.name,rows); count++;
+        } catch (error) { errors.push(file.name + ' · ' + (error.message || '读取失败')); }
+      }
+      if (!card.isConnected) return;
+      if (errors.length) { status.textContent = errors.join('；'); input.value = ''; drop.disabled = false; card.querySelector('[data-sample]').disabled = false; }
+      else closeOverlay();
+      render();
+      if (count) say(count + ' 份文件已放入草稿');
+    }
+    drop.onclick = () => input.click();
+    input.onchange = () => loadFiles([...input.files]);
+    drop.ondragover = event => { event.preventDefault(); drop.classList.add('hover'); };
+    drop.ondragleave = () => drop.classList.remove('hover');
+    drop.ondrop = event => { event.preventDefault(); drop.classList.remove('hover'); loadFiles([...event.dataTransfer.files]); };
+    card.querySelector('[data-sample]').onclick = () => {
+      const committed = session.manual.some(item => item.demoSample);
+      if (!committed && !session.staged.some(item => item.demoSample)) { addFile('季度目标.xlsx',targetSample); session.staged.at(-1).demoSample = true; }
+      closeOverlay(); render(); say(committed ? '该示例文件已在当前会话中' : '季度目标.xlsx 待发送');
+    };
+  }
+  const directoryFiles = {
+    showSessionFiles, downloadOutput, showAdd,
+    unstage(id) { state.session.staged = state.session.staged.filter(item => item.id !== id); render(); }
+  };
+  function panelActions(owner) {
+    return {
+      ...(owner ? {} : directoryFiles),
+      openTab, enterDedicated, showDirectory,
+      setDraft(value) { bookFor(owner).current.draft = value; },
+      send(value) { send(value, owner); },
+      showHistory(anchor) { showHistory(anchor, owner); },
+      showReference(id, anchor) { showReference(id, anchor, owner); },
+      newChat() { newChat(owner); },
+      togglePanel
+    };
+  }
+  window.BI = {...panelActions(null), closeTab, setScheme};
+  window.Workspace.mount(document.querySelector('#app'));
+  render();
+})();
+</script>
+</body>
+</html>
