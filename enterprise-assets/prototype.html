@@ -355,7 +355,112 @@ body.demo-mode .semantic-toolbar,body.demo-mode .asset-detail-tabs{outline:2px s
 @media(min-width:1600px){.app{grid-template-columns:238px 290px minmax(0,1fr)}.asset-detail-panel{width:500px}.workspace.panel-expanded:has(.asset-detail-panel){--panel-width:500px}.navbtn{font-size:16px}}
 @media(max-width:1250px){.app{grid-template-columns:185px 235px minmax(0,1fr)}.brand{font-size:18px;padding-left:3px}.navbtn{font-size:14px;padding:11px 9px}.rail{padding-left:10px;padding-right:10px}.asset-detail-panel{width:410px}.workspace.panel-expanded:has(.asset-detail-panel){--panel-width:410px}.toolbar .searchbox{width:180px}.toolbar{padding:13px 16px}.asset-preview-trigger{max-width:115px}.asset-detail-identity{padding:16px}}
 @media(max-width:1000px){.app{grid-template-columns:76px 220px minmax(0,1fr)}.brand span,.brand>svg,.navbtn span,.profile>span:last-child{display:none}.brand:after{content:'DA';font-size:18px;color:#273b5d}.navbtn{justify-content:center}.rail{padding:18px 10px}.asset-detail-panel{position:absolute;right:0;top:0;bottom:0;width:min(460px,100%);z-index:12;box-shadow:-8px 0 24px #23365712}.workspace.panel-expanded:has(.asset-detail-panel){--panel-width:0px}.toolbar .searchbox{width:170px}.asset-detail-identity{padding:16px 20px}.rail-divider{margin:12px 0}.rail-bottom{display:none}}
-</style></head>
+</style><style>.check-card{padding:16px 20px;border:1px solid #dfe6ef;border-radius:12px;background:white;margin-top:12px}.check-card header,.check-row,.check-drawer footer{display:flex;align-items:center;gap:16px}.check-card h2{margin:0;font-size:18px}.check-card p,.check-card small,.check-drawer dt{color:#667387}.check-row{border-top:1px solid #e8ecf0;padding:10px 0;font-size:13px}.check-row button,.check-card header button{margin-left:auto}.check-row em{font-style:normal;color:#76541a}.check-row i{color:#c55447}.check-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(540px,90vw);height:100vh;max-height:100vh;padding:22px;background:white;color:#192f48;border:1px solid #dce3eb}.dismiss{text-align:right}.check-drawer footer{justify-content:flex-end;margin-top:28px}.check-drawer dt{margin-top:18px}.check-drawer dd{margin:5px 0}.check-tabs{padding:14px 0;border-bottom:1px solid #dce3eb}.check-tabs strong{color:#186fe5}.check-diff{display:flex;gap:10px}.check-diff>div{flex:1;background:#f6f8fa;padding:12px;border-radius:6px}.check-diff mark{background:#fff1bd}.check-diff>div+div mark{background:#d4f3df}.overview-assistant{padding:14px 20px!important}.overview-assistant textarea{height:44px!important;min-height:38px!important}.overview-body{gap:0!important}#updated-rule{width:100%;display:block}</style></head>
+<style id="inspection-workspace">
+body:has(.home-mode) #variant-bar{top:14px;left:auto;right:22px;transform:none}
+.workspace.home-mode .work-header.compact-header{min-height:58px}
+.home-mode .work-body{background:#f7f8fb}
+.home-mode .workbench-body.ins-desk{container-type:inline-size;display:block;min-width:0;overflow:auto;padding:22px clamp(16px,2vw,36px) 42px}
+.ins-sheet{max-width:1380px;margin:auto;color:#22344f;font-size:14px}
+.ins-sheet svg,.check-drawer svg{width:16px;height:16px;flex:none}
+.ins-sheet button:focus-visible,.check-drawer button:focus-visible{outline:2px solid #376ef3;outline-offset:3px}
+.ins-sheet h2,.ins-sheet h3,.ins-sheet p{margin:0}
+.ins-sheet button{font-family:inherit}
+.ins-assist{padding:21px clamp(18px,2vw,30px) 17px;border-radius:14px;border:1px solid #d8e2f8;background:radial-gradient(ellipse at 95% -30%,#e5ebff 0,transparent 53%),linear-gradient(104deg,#f5f7ff,#f3f8ff);margin-bottom:18px}
+.ins-assist-heading{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+.ins-assist-heading h2{font-size:22px;line-height:1.3;font-weight:650;letter-spacing:-.4px}
+.ins-avatar{width:34px;height:34px;color:#fff;border-radius:11px;background:linear-gradient(145deg,#8b92ff,#4267d9);box-shadow:inset 0 1px 1px #ffffff70;display:grid;place-items:center}
+.ins-avatar svg{width:21px;height:21px}
+.ins-compose{background:white;border:1px solid #cddaf6;box-shadow:0 4px 14px #3d62a90b;border-radius:11px;padding:13px 14px 9px;display:flex;flex-direction:column}
+.ins-compose:focus-within{border-color:#648becca;box-shadow:0 0 0 3px #4a77e910}
+.ins-compose textarea{resize:none;color:#243752;background:transparent;border:0;outline:0;font:inherit;line-height:1.55;width:100%;min-height:44px}
+.ins-compose textarea::placeholder{color:#748399}
+.ins-compose-tools,.ins-quick,.ins-quick button,.ins-prompts,.ins-prompts button{display:flex;align-items:center}
+.ins-compose-tools{justify-content:space-between;gap:10px}
+.ins-quick,.ins-prompts{gap:8px;flex-wrap:wrap;font-size:12px}
+.ins-quick>span,.ins-prompts>span{color:#64738c;margin-right:3px}
+.ins-quick button{gap:5px;color:#384f73;border:1px solid #e4e9f2;background:white;border-radius:6px;padding:4px 8px;font-size:12px}
+.ins-quick button:hover{background:#f2f6ff;border-color:#c4d4ed}
+.ins-quick svg,.ins-prompts svg{width:13px;height:13px}
+.ins-submit{display:grid;place-items:center;background:#2c64e6;color:white;width:31px;height:31px;border-radius:9px;flex:none}
+.ins-submit:disabled{background:#e5ebf8;color:#8297c4;cursor:default}
+.ins-prompts{margin-top:12px;gap:6px 12px}
+.ins-prompts button{gap:4px;color:#466187;font-size:12px;padding:2px 0}
+.ins-prompts button:hover{color:#225cd1;text-decoration:underline}
+.ins-chat-reply{margin:0 0 12px;padding:12px 14px;background:#ffffffd9;border:1px solid #dfe7f8;border-radius:9px;font-size:13px;line-height:1.65}
+.ins-chat-reply b{font-weight:600}.ins-chat-reply p{margin-top:4px}.ins-chat-reply button{float:right}
+.ins-columns{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.ins-panel{min-width:0;border:1px solid #dfe5ee;border-radius:12px;background:#fff;padding:18px clamp(15px,1.3vw,23px) 13px}
+.ins-heading,.ins-title,.ins-action,.ins-link{display:flex;align-items:center;gap:7px}
+.ins-heading{justify-content:space-between;gap:8px;min-height:29px}
+.ins-title h2{font-size:17px;font-weight:650;white-space:nowrap}.ins-title>svg{color:#5a7199;width:18px;height:18px}
+.ins-period,.ins-subtitle{font-size:12px;color:#61728b}
+.ins-panel .ins-subtitle{margin:6px 0 15px;line-height:1.4}
+.ins-action,.ins-link{color:#325fae;background:transparent;padding:3px 0;font-size:12px}
+.ins-action:hover,.ins-link:hover{color:#174795;text-decoration:underline}
+.ins-action:disabled{opacity:.65}.ins-action svg,.ins-link svg{width:13px;height:13px}
+.review-count{font-variant-numeric:tabular-nums;color:#825315;background:#fff2da;padding:1px 7px;border-radius:6px;font-size:13px;font-weight:600}
+.review-row{width:100%;text-align:left;color:#26364d;display:grid;grid-template-columns:minmax(0,1fr) 15px;align-items:center;gap:10px;padding:12px 1px;border-top:1px solid #edf0f6;background:transparent}
+.review-row:hover{background:#f6f9ff}.review-body{display:grid;min-width:0;gap:4px}.review-name,.review-delta{display:flex;align-items:center;flex-wrap:wrap;gap:2px 7px;overflow-wrap:anywhere}
+.review-name{font-size:14px;font-weight:600}.review-impact{font-weight:400;font-size:11px;color:#4d658c}.review-delta{font-size:12px;line-height:1.6;color:#62728a}.review-open{color:#70849f;display:flex}.review-open svg{width:14px;height:14px}
+.review-empty{font-size:14px;color:#677791;padding:24px 0}.review-crumb{display:block;margin:12px 0 0}.review-home .ins-subtitle{margin-bottom:10px}
+.check-drawer[data-kind="records"]{width:min(730px,96vw);max-width:96vw;overflow:hidden}
+.check-drawer[data-kind="records"][open]{display:flex;flex-direction:column}
+.review-list-head,.review-pages,.review-pages>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.review-list-head h2{margin:0}.review-filters{display:flex;gap:12px;margin:20px 0 12px}.review-filters label{display:grid;gap:5px;font-size:12px;color:#627087}.review-filters label:first-child{flex:1;min-width:0}
+.review-filters input,.review-filters select{font:inherit;font-size:14px;border:1px solid #cdd6e2;border-radius:6px;padding:7px 9px;background:white;width:100%;color:#2c405d}
+.review-results{min-height:0;overflow:auto;flex:1}.review-results .review-row,.review-labels{grid-template-columns:minmax(0,1fr) 60px 65px 15px}
+.review-labels{display:grid;gap:10px;position:sticky;top:0;background:#f4f6fa;color:#617087;padding:8px 1px;font-size:12px}
+.review-domain,.review-age,.review-pages{font-size:12px;color:#5a6981}.review-pages{border-top:1px solid #dfe5ec;padding:12px 0 0}.review-pages button{color:#245abc;padding:5px}.review-pages button:disabled{color:#a0aebe}
+@media(max-width:540px){.review-results .review-row,.review-labels{grid-template-columns:minmax(0,1fr) 42px 52px 12px}}
+.ins-pill{display:inline-flex;align-items:center;border-radius:4px;padding:2px 5px;font-size:10px;line-height:1.4;white-space:nowrap}
+.ins-pill.pending{background:#fff2db;color:#885718}.ins-pill.ok{background:#edf5f1;color:#356b52}
+.ins-link{margin-left:auto;white-space:nowrap}
+.ins-critical{display:block;width:100%;text-align:left;background:#fff9f7;border:1px solid #efd9d2;border-left:3px solid #d36b57;border-radius:8px;padding:11px 12px;color:#5a3b35}
+.ins-critical:hover{background:#fff4f0}
+.ins-critical-top,.ins-dependency,.ins-finding,.ins-issue-count,.ins-impact-meta{display:flex;align-items:center}
+.ins-critical-top{justify-content:space-between;color:#974a39;font-size:11px;font-weight:600}
+.ins-critical-top svg,.ins-finding>svg{width:13px;height:13px;color:#8291a2}
+.ins-critical strong{display:block;margin:5px 0 6px;font-size:14px;font-weight:630;color:#422d2a}
+.ins-impact-meta{gap:5px;font-size:12px;color:#71544d}.ins-impact-meta svg{width:14px;height:14px}
+.ins-dependency{gap:4px;margin-top:9px;padding-top:8px;border-top:1px solid #f1e3df;font-size:11px;line-height:1.5;color:#79655f;flex-wrap:wrap}.ins-dependency svg{width:11px;height:11px}
+.ins-finding{width:100%;gap:8px;text-align:left;background:transparent;color:#34455d;border-bottom:1px solid #edf0f5;padding:12px 0;font-size:13px}.ins-finding:last-child{border-bottom:0}.ins-finding:hover{background:#f8fafc}
+.ins-level{width:25px;height:25px;display:grid;place-items:center;border-radius:6px}.ins-level svg{width:14px;height:14px}.ins-level.warn{background:#fff4df;color:#a67429}.ins-level.info{background:#eef2f8;color:#647b99}
+.ins-issue-count{white-space:nowrap;margin-left:auto;font-size:12px;color:#607189}
+.check-drawer{padding:24px;width:min(540px,95vw)}.check-drawer h2{font-size:21px;margin:10px 0 16px}.check-drawer footer{gap:10px}.check-drawer .check-diff{margin-top:12px}.check-diff b{display:block;font-size:13px}
+.ins-all-rows{max-height:62vh;overflow:auto}.ins-all-rows .ins-recent-row{padding:13px 4px}
+@container(max-width:720px){.ins-columns{grid-template-columns:1fr}.ins-panel{padding:16px 18px}.ins-assist{padding:18px}.ins-sheet{max-width:720px}}
+@container(max-width:460px){.ins-quick>span{display:none}.ins-quick{gap:4px}.ins-compose{padding:10px}.ins-assist,.ins-panel{padding:14px}.ins-prompts{align-items:flex-start}.ins-heading{flex-wrap:wrap}}
+/* Overview surface */
+.app:has(.home-mode) .domains{anchor-name:--overview-directory}
+.workspace.home-mode .work-header.compact-header{min-height:65px;padding:10px 18px;justify-content:space-between;gap:12px}.home-mode .breadcrumb{display:flex;align-items:flex-start;flex-direction:column;gap:3px}.dash-header-note{font-weight:400;font-size:12px;color:#65738a}
+.dash-tools{display:flex;align-items:center;gap:8px}.dash-tools button{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;background:white;border:1px solid #d7dee8;border-radius:6px;font-size:12px}.dash-tools button:hover{border-color:#a8bddc;background:#f7faff}.dash-tools svg{width:15px;height:15px}
+body:has(.home-mode) #variant-bar{top:auto;right:auto;bottom:12px;left:auto;right:12px;left:calc(anchor(--overview-directory left) + 8px);width:max-content;padding:3px;gap:3px;background:#f3f5f9;box-shadow:none;border:1px solid #e2e6ed}body:has(.home-mode) #variant-bar button{font-size:10px;padding:3px 5px;color:#5e6f88}body:has(.home-mode) #variant-bar .v-tab{display:none}body:has(.home-mode) #variant-bar .active{color:#245cca}
+.home-mode .workbench-body.ins-desk{padding:15px 16px 24px;background:#f7f9fb}.ins-sheet{max-width:1560px}
+.dash-assist{border:1px solid #cad9ee;border-radius:14px;padding:22px clamp(18px,2vw,32px) 20px;background:linear-gradient(112deg,#fcf6fc 0%,#f3f4ff 43%,#eaf5fc 100%);box-shadow:0 2px 6px #3b53730a}
+.dash-assist-label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}.dash-assist-label svg{width:26px;height:26px;border-radius:8px;padding:5px;color:white;background:#6575d6}
+.dash-assist h2{font-size:clamp(22px,2vw,29px);line-height:1.4;margin:10px 0 5px;font-weight:650;letter-spacing:-.4px}
+.dash-assist>p,.dash-card p{font-size:12px;color:#586981;line-height:1.55}.dash-assist>p{font-size:13px}.dash-assist>p b{color:#2c3f5a}.dash-assist .ins-chat-reply{margin:10px 0}
+.dash-composer{display:flex;align-items:flex-end;gap:10px;margin:16px 0 13px;padding:12px;background:white;border:1px solid #cbd8ed;border-radius:9px;box-shadow:0 2px 5px #284c7e06}.dash-composer:focus-within{border-color:#7195dd}.dash-composer textarea{flex:1;min-width:0;resize:vertical;min-height:56px;max-height:170px;border:0;font:inherit;font-size:14px;line-height:1.55;padding:2px 3px;outline:none;box-shadow:none!important}
+.dash-composer button{display:flex;gap:5px;align-items:center;padding:7px 12px;border-radius:6px;background:#386bdc;color:white;font-size:13px}.dash-composer button:disabled{opacity:.55}.dash-composer button svg{width:14px;height:14px}
+.dash-prompts{display:flex;align-items:baseline;gap:12px;margin-top:8px}.dash-prompts h3{flex:none;font-size:12px;font-weight:550;color:#53647d}.dash-prompts>div{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}.dash-prompts button{display:flex;align-items:center;gap:5px;border:1px solid #dce2ec;background:#ffffffed;border-radius:6px;padding:5px 9px;color:#3e516b;font-size:12px}.dash-prompts button:hover{color:#2459bf;border-color:#a7bbdd}.dash-prompts svg{width:13px;height:13px}.dash-prompts .sync-assets{color:#274fa3;border-color:#c6d5f3;background:#f9fbff}
+.dash-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.dash-card{--accent:#a9681d;--tint:#ffefd9;display:flex;flex-direction:column;min-width:0;border:1px solid #dce2ea;border-radius:9px;padding:15px 15px 10px;background:radial-gradient(ellipse at 100% -10%,var(--tint),transparent 67%),white;box-shadow:0 1px 3px #263f6007}
+.dash-violet{--accent:#6157ae;--tint:#e9e8ff}.dash-teal{--accent:#1e7c72;--tint:#ddf4ef}.dash-card h3{display:flex;align-items:center;gap:7px;font-size:14px}.dash-card h3 svg{color:var(--accent)}
+.dash-number{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:14px 0 2px;color:#1d304b}.dash-number strong{background:transparent;color:var(--accent);font-size:31px;font-weight:630;line-height:1.15;letter-spacing:-1px;padding:0;font-variant-numeric:tabular-nums}.dash-number strong small{font-size:16px;margin-left:1px}.dash-number span{font-size:13px;font-weight:550}.dash-tag{align-self:flex-start;margin:10px 0 4px;padding:3px 7px;border-radius:4px;color:var(--accent);background:var(--tint);font-size:11px}
+.dash-bar{height:6px;border-radius:9px;background:#e6e6f0;margin:10px 0 5px;overflow:hidden}.dash-bar i{height:100%;display:block;border-radius:9px;background:linear-gradient(90deg,#5379de,#b592dc)}.dash-divider{color:#b2bccc;margin:0 4px}
+.dash-card footer{margin-top:auto;padding-top:13px;display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:11px;color:#6d7890}.dash-card footer span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.dash-card footer button{display:inline-flex;align-items:center;gap:2px;color:var(--accent);font-size:12px;white-space:nowrap;padding:4px 0}.dash-card footer button:hover{text-decoration:underline}.dash-card footer svg{width:13px;height:13px}
+.dash-detail{background:white;border:1px solid #dce2ea;border-radius:9px;padding:15px 15px 6px;outline:0}.dash-detail h2{font-size:16px;font-weight:650}.dash-tabs{display:flex;gap:19px;border-bottom:1px solid #e3e8ef;margin:6px 0 9px}.dash-tabs button{padding:7px 0;border-bottom:2px solid transparent;color:#65758b;font-size:12px}.dash-tabs button[aria-selected=true]{color:#254b80;border-color:#3975d7;font-weight:600}.dash-tabs small{font-size:11px;font-variant-numeric:tabular-nums}.dash-table-scroll{overflow-x:auto}.dash-detail table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}.dash-detail thead th{background:#f5f7fa;padding:7px 8px;color:#67768b;font-size:11px;font-weight:500;white-space:nowrap}
+.dash-detail tbody td,.dash-detail tbody th{padding:8px;border-bottom:1px solid #edf0f5;font-weight:400;line-height:1.5}.dash-detail tbody th span{display:flex;align-items:center;gap:6px;font-weight:550}.dash-detail tbody th svg{width:14px;height:14px;color:#8274ba}.dash-detail td:last-child{white-space:nowrap}
+.dash-detail td button{white-space:nowrap;background:#edf3ff;color:#265ab6;font-size:11px;padding:3px 7px;border-radius:4px}.dash-detail td button:hover{background:#dce9ff}.dash-pill{display:inline-flex;border-radius:5px;padding:2px 6px;font-size:11px;white-space:nowrap}.dash-pill.amber{background:#fff2d9;color:#895b15}.dash-pill.red{background:#ffebe7;color:#a34432}.dash-pill.slate{background:#eef2f7;color:#53677c}.dash-pill.violet{background:#eeedfd;color:#6853a9}
+.dash-review-filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.dash-review-filters input,.dash-review-filters select{font-size:12px;padding:5px 8px}.dash-table-foot{min-height:34px;display:flex;align-items:center;justify-content:flex-end;gap:10px;color:#65738a}.dash-table-foot button{display:flex;align-items:center;gap:2px;padding:7px;color:#315fa7;font-size:12px}.dash-table-foot svg{width:12px}.dash-empty{text-align:center;color:#64758c}
+.dash-job-progress{display:flex;justify-content:space-between}.check-drawer progress{width:100%;accent-color:#716ac9;margin:9px 0 16px}
+[data-overview-scan-form]{padding:18px 24px}.dash-tools button:focus-visible,.dash-tabs button:focus-visible{outline:2px solid #5085dc}
+@container(max-width:730px){.dash-cards{gap:7px}.dash-card{padding:11px}.dash-card footer span{display:none}.dash-detail table{min-width:620px}.dash-prompts{gap:4px}.dash-number{gap:2px}.dash-number span{font-size:12px}}
+@container(max-width:540px){.dash-cards{grid-template-columns:1fr}.dash-card{display:grid;grid-template-columns:1fr auto;gap:5px 12px}.dash-card .dash-number{grid-row:2;margin:0}.dash-card footer{grid-column:2;grid-row:2;padding:0}.dash-card .dash-tag,.dash-card p,.dash-card .dash-bar{grid-column:1/-1;margin:0}.dash-tabs{gap:10px;flex-wrap:wrap}.dash-assist{padding:13px}}
+@media(max-width:850px){.dash-header-note{display:none}.workspace.home-mode .work-header.compact-header{padding:10px}.dash-tools button{font-size:11px}}
+@media(max-width:650px){.app:has(.home-mode) .workspace{grid-column:2/-1}.app:has(.home-mode) .domains{display:none}.dash-header-note{display:none}body:has(.home-mode) #variant-bar{position:static;width:max-content;margin:3px 50px}.home-mode .workbench-body.ins-desk{padding:10px}}
+</style>
 <body>
 <div id="variant-assets" class="variant active"><div class="app" id="app"></div></div>
 <dialog id="dialog" class="dialog" aria-labelledby="dialog-title"></dialog>
@@ -425,7 +530,7 @@ function filterChips(){const active=filterDefinitions.filter(definition=>state.f
 function openFilters(button){closeMenu();filterDraft=clone(state.filters);renderFilterOptions();const popover=document.getElementById('filter-popover');popover.hidden=false;button.setAttribute('aria-expanded','true');const rect=button.getBoundingClientRect();popover.style.left=Math.max(12,Math.min(rect.right-390,innerWidth-410))+'px';popover.style.top=Math.min(rect.bottom+7,innerHeight-popover.offsetHeight-12)+'px'}
 function closeFilters(){const popover=document.getElementById('filter-popover');if(popover)popover.hidden=true;document.querySelector('[data-action="open-filters"]')?.setAttribute('aria-expanded','false')}
 function renderFilterOptions(){document.getElementById('filter-popover').innerHTML=`<header><h3 id="filter-title">筛选资产</h3><button class="iconbtn" data-action="close-filters" aria-label="关闭筛选">${svg('close')}</button></header><div class="filter-options">${filterDefinitions.map(definition=>`<fieldset><legend>${definition.label}</legend><div class="filter-choices"><label><input type="checkbox" class="check" data-filter-all="${definition.key}" ${filterDraft[definition.key].length?'':'checked'}>全部</label>${definition.options.map(([value,label])=>`<label><input type="checkbox" class="check" data-filter-key="${definition.key}" value="${value}" ${filterDraft[definition.key].includes(value)?'checked':''}>${label}</label>`).join('')}</div></fieldset>`).join('')}</div><footer><button class="textbtn" data-action="reset-filter-draft">重置</button><span>同类条件满足其一，不同条件同时满足</span><button class="primary" data-action="apply-filters">应用</button></footer>`}
-function breadcrumbMarkup(){if(state.page==='home')return '<span aria-current="page" role="heading" aria-level="1">资产总览</span>';if(!getDomain(state.domain))return '<span aria-current="page" role="heading" aria-level="1">企业资产</span>';const path=[];let group=db.groups.find(item=>item.id===state.group);while(group){path.unshift(group);group=db.groups.find(item=>item.id===group.parent)}const items=[{name:domainName(state.domain),action:'directory-domain',id:state.domain},...path.map(item=>({name:item.name,action:'directory-group',id:item.id}))];return items.map((item,index)=>index===items.length-1?`<span aria-current="page" role="heading" aria-level="1">${esc(item.name)}</span>`:`<button data-action="${item.action}" data-id="${item.id}">${esc(item.name)}</button>`).join(svg('chevron'))}
+function breadcrumbMarkup(){if(state.page==='home')return '<span aria-current="page" role="heading" aria-level="1">资产总览</span><small class="dash-header-note">全局语义资产巡检与更新管理</small>';if(!getDomain(state.domain))return '<span aria-current="page" role="heading" aria-level="1">企业资产</span>';const path=[];let group=db.groups.find(item=>item.id===state.group);while(group){path.unshift(group);group=db.groups.find(item=>item.id===group.parent)}const items=[{name:domainName(state.domain),action:'directory-domain',id:state.domain},...path.map(item=>({name:item.name,action:'directory-group',id:item.id}))];return items.map((item,index)=>index===items.length-1?`<span aria-current="page" role="heading" aria-level="1">${esc(item.name)}</span>`:`<button data-action="${item.action}" data-id="${item.id}">${esc(item.name)}</button>`).join(svg('chevron'))}
 function assetIcon(asset){return `<span class="type-icon ${asset.type}">${svg(typeIcons[asset.type])}</span>`}
 function domainIcon(domain){return `<span class="domain-icon" style="--domain-bg:${domain?.bg||'#eef3fb'};--domain-color:${domain?.color||'#738ab1'}">${svg(domain?'layers':'grid')}</span>`}
 function toast(text){clearTimeout(toastTimer);const target=document.getElementById('toast');target.innerHTML=svg('check')+`<span>${esc(text)}</span>`;target.classList.add('visible');toastTimer=setTimeout(()=>target.classList.remove('visible'),3400)}
@@ -439,11 +544,12 @@ function render(){
  if(!state.filters)state.filters=emptyFilters();
  for(const asset of db.assets){if(!asset.certification)asset.certification=asset.id==='budget'?'待更新':['net-sales','accounting','valid-order'].includes(asset.id)?'已认证':'未认证';if(!asset.semanticBuild)asset.semanticBuild=asset.id==='orders'?'生成中':'已完成'}
  const domain=getDomain(state.domain);const list=visibleAssets();const importDraft=isImportDraft(state.draft);const draft=importDraft?null:state.draft;
+ const railScroll=document.querySelector('.rail')?.scrollTop||0;
  const directoryScroll=document.querySelector('.domain-list')?.scrollTop||0;
  app.className='app';
- app.innerHTML=`<aside class="rail"><div class="brand">${svg('back')}<span>Data Agent</span></div><button class="navbtn" data-action="nav-info" data-id="Agent">${svg('agent')}<span>Agent</span></button><div class="rail-divider"></div><button class="navbtn active" aria-current="page">${svg('layers')}<span>资产</span></button><button class="navbtn" data-action="nav-info" data-id="技能">${svg('link')}<span>技能</span></button><button class="navbtn" data-action="nav-info" data-id="模型">${svg('cube')}<span>模型</span></button><div class="rail-divider"></div><button class="navbtn" data-action="nav-info" data-id="Agent监管">${svg('metric')}<span>Agent监管</span></button><button class="navbtn" data-action="nav-info" data-id="开放集成">${svg('integration')}<span>开放集成</span></button><button class="navbtn" data-action="nav-info" data-id="连接器">${svg('link')}<span>连接器</span></button><div class="rail-divider"></div><button class="navbtn" data-action="nav-info" data-id="用户管理">${svg('users')}<span>用户管理</span></button><button class="navbtn" data-action="nav-info" data-id="用量监管">${svg('file')}<span>用量监管</span></button><button class="navbtn" data-action="nav-info" data-id="权限管理">${svg('shield')}<span>权限管理</span></button><button class="navbtn" data-action="nav-info" data-id="系统设置">${svg('settings')}<span>系统设置</span></button><div class="rail-bottom"><button class="navbtn demo-control" data-action="help">${svg('help')}<span>原型体验指南</span></button><button class="navbtn demo-control" data-action="reset">${svg('reset')}<span>重置演示</span></button><div class="profile"><span class="avatar">李</span><span>李晓（管理员）</span></div></div></aside>
+ app.innerHTML=`<aside class="rail"><div class="brand">${svg('back')}<span>Data Agent</span></div><button class="navbtn" data-action="nav-info" data-id="Agent" title="Agent">${svg('agent')}<span>Agent</span></button><div class="rail-divider"></div><button class="navbtn active" title="资产" aria-current="page">${svg('layers')}<span>资产</span></button><button class="navbtn" data-action="nav-info" data-id="技能" title="技能">${svg('link')}<span>技能</span></button><button class="navbtn" data-action="nav-info" data-id="模型" title="模型">${svg('cube')}<span>模型</span></button><div class="rail-divider"></div><button class="navbtn" data-action="nav-info" data-id="Agent监管" title="Agent监管">${svg('metric')}<span>Agent监管</span></button><button class="navbtn" data-action="nav-info" data-id="开放集成" title="开放集成">${svg('integration')}<span>开放集成</span></button><button class="navbtn" data-action="nav-info" data-id="连接器" title="连接器">${svg('link')}<span>连接器</span></button><div class="rail-divider"></div><button class="navbtn" data-action="nav-info" data-id="用户管理" title="用户管理">${svg('users')}<span>用户管理</span></button><button class="navbtn" data-action="nav-info" data-id="用量监管" title="用量监管">${svg('file')}<span>用量监管</span></button><button class="navbtn" data-action="nav-info" data-id="权限管理" title="权限管理">${svg('shield')}<span>权限管理</span></button><button class="navbtn" data-action="nav-info" data-id="系统设置" title="系统设置">${svg('settings')}<span>系统设置</span></button><div class="rail-bottom"><button class="navbtn demo-control" data-action="help">${svg('help')}<span>原型体验指南</span></button><button class="navbtn demo-control" data-action="reset">${svg('reset')}<span>重置演示</span></button><div class="profile"><span class="avatar">李</span><span>李晓（管理员）</span></div></div></aside>
  <aside class="domains"><div class="asset-directory-header"><h2>公共资产${svg('down')}</h2><div><button class="iconbtn" data-action="open-chat" aria-label="资产小助手">${svg('spark')}</button><button class="iconbtn" data-action="new-domain" aria-label="新建业务域" title="新建业务域">${svg('plus')}</button></div></div><div class="searchbox">${svg('search')}<input id="domain-search" value="${esc(directoryQuery)}" placeholder="搜索业务域或分组" aria-label="搜索业务域或分组"></div><button class="workbench-link ${state.page==='home'&&!draft?'active':''}" data-action="workbench-home">${svg('grid')}<span>资产总览</span>${svg('chevron')}</button><div class="domain-list">${directoryMarkup()}</div></aside>
- <main class="workspace ${draft?'preview-mode':''} ${state.page==='home'&&!draft?'home-mode':''} ${draft?.global?'global-preview-mode':''} ${state.detail||state.chat?'panel-expanded':''}"><header class="work-header compact-header"><nav class="breadcrumb" aria-label="当前位置">${breadcrumbMarkup()}</nav>${state.page!=='home'?`<button class="soft" data-action="open-chat">${svg('spark')}资产小助手</button>`:''}</header>
+ <main class="workspace ${draft?'preview-mode':''} ${state.page==='home'&&!draft?'home-mode':''} ${draft?.global?'global-preview-mode':''} ${state.detail||state.chat?'panel-expanded':''}"><header class="work-header compact-header"><nav class="breadcrumb" aria-label="当前位置">${breadcrumbMarkup()}</nav>${state.page==='home'&&!draft&&typeof renderOverviewActions==='function'?renderOverviewActions():''}${state.page!=='home'?`<button class="soft" data-action="open-chat">${svg('spark')}资产小助手</button>`:''}</header>
  ${domain&&state.page!=='home'?`<div class="toolbar"><button class="primary" data-action="add-menu">${svg('plus')}添加资产${svg('down')}</button><div class="searchbox">${svg('search')}<input id="asset-search" value="${esc(state.query)}" placeholder="搜索当前范围的资产" aria-label="搜索资产或业务含义"></div><button class="secondary filter-trigger ${activeFilterCount()?'has-filters':''}" data-action="open-filters" aria-expanded="false" aria-controls="filter-popover">${svg('settings')}筛选${activeFilterCount()?`<span class="filter-number">${activeFilterCount()}</span>`:''}</button><button class="secondary batch-trigger ${state.batchMode?'is-active':''}" data-action="toggle-batch" ${!list.length&&!state.batchMode?'disabled':''}>${state.batchMode?'退出批量':'批量选择'}</button><div class="segmented" role="group" aria-label="资产展示方式"><button data-action="view" data-id="map" class="${state.view==='map'?'active':''}" aria-pressed="${state.view==='map'}">${svg('map')}思维导图</button><button data-action="view" data-id="tree" class="${state.view==='tree'?'active':''}" aria-pressed="${state.view==='tree'}">${svg('tree')}文件树</button></div></div>`:''}
  ${state.page!=='home'?filterChips():''}
  ${!draft&&state.batchMode?`<div class="batchbar"><label class="inline"><input class="check" type="checkbox" data-select-all aria-label="全选当前结果" ${list.length&&list.every(asset=>state.selected.has(asset.id))?'checked':''}>全选当前结果</label><span>已选 ${state.selected.size} 项</span><button class="textbtn" data-action="memberships-batch" ${state.selected.size?'':'disabled'}>调整目录</button><button class="textbtn" data-action="remove-assets" ${state.selected.size?'':'disabled'}>移除 / 删除</button><button class="textbtn" data-action="ask-selected" ${state.selected.size?'':'disabled'}>${svg('spark')} 交给小助手</button><button class="textbtn clear" data-action="clear-selection" ${state.selected.size?'':'disabled'}>清空选择</button></div>`:''}
@@ -451,6 +557,7 @@ function render(){
  ${!state.chat?`<div class="assistant-dock"><div class="dock-task-shortcuts"><button data-action="global-sync">${svg('sync')}引入 BI 资产</button><button data-action="smart-organize">${svg('folder')}整理分组</button><button data-action="assistant-enrich">${svg('edit')}完善语义</button></div><button class="assistant-orb" data-action="open-chat" aria-label="打开资产小助手">${svg('spark')}</button><div class="dock-content"><div class="dock-scope">${svg('locate')}${esc(draft?'正在预览：'+(draft.global?'跨业务域同步':domainName(draft.domain)):'当前范围：'+scopeText())}</div><input id="dock-input" placeholder="让资产小助手帮你整理、补充语义…" aria-label="向资产小助手提问"></div><button class="send" data-action="send-dock" aria-label="发送给资产小助手">${svg('arrow')}</button><button class="iconbtn" data-action="open-chat" aria-label="展开小助手对话">${svg('expand')}</button></div>`:''}
  ${draft?(draft.global?globalPreviewFooter():previewFooter()):''}</main>`;
  if(state.chat){const log=document.getElementById('chat-log');if(log)log.scrollTop=log.scrollHeight}
+ document.querySelector('.rail').scrollTop=railScroll;
  document.querySelector('.domain-list').scrollTop=directoryScroll;
  if(state.page==='home')for(const node of document.querySelectorAll('.directory-row.active,.directory-row.ancestor'))node.classList.remove('active','ancestor');
  if(importDraft)renderImportReview();
@@ -1381,14 +1488,18 @@ function semanticCandidates(key,asset){
   const keywords=[];function visit(object){keywords.push(...semanticItems(object.keywords));for(const child of object.children||[])visit(child)}for(const rootAsset of db.assets)visit(rootAsset);
   return [...new Set(keywords)].filter(item=>!semanticItems(asset.keywords).includes(item));
  }
- return {scenarios:['日常经营监控','区域经营复盘','财务月结','预算编制'],scopeObjects:['正式销售订单','客户','商品']}[key]||[];
+ return {scopeObjects:['正式销售订单','客户','商品']}[key]||[];
 }
 function semanticControl(key,value,asset){
- const tokenKeys=['keywords','synonyms','scenarios','scopeObjects','primaryKeys','analysisDimensions','recommendedMetrics','recommendedDimensions','relatedAssets'];
+ const tokenKeys=['keywords','synonyms','scenarios','audience','scopeObjects','primaryKeys','analysisDimensions','recommendedMetrics','recommendedDimensions','relatedAssets'];
  const id='semantic-edit-'+key;
  if(tokenKeys.includes(key)){
   const items=semanticItems(value),reference=['primaryKeys','analysisDimensions','recommendedMetrics','recommendedDimensions','relatedAssets'].includes(key),candidates=semanticCandidates(key,asset).filter(item=>!items.includes(item));
-  return '<div class="semantic-token-box" id="'+id+'">'+items.map(item=>'<span class="semantic-token">'+esc(item)+'<button aria-label="移除'+esc(item)+'" data-action="semantic-token-remove" data-key="'+key+'" data-value="'+esc(item)+'">×</button></span>').join('')+(reference?'<select aria-label="添加'+esc(key==='primaryKeys'?'主键':key==='relatedAssets'?'关联资产':'推荐对象')+'" data-semantic-reference="'+key+'"><option value="">选择'+(key==='primaryKeys'?'字段':key==='relatedAssets'?'资产':'对象')+'…</option>'+candidates.map(item=>'<option>'+esc(item)+'</option>').join('')+'</select>':'<div class="semantic-token-entry"><input id="semantic-token-'+key+'" data-semantic-token-input="'+key+'" placeholder="'+(key==='synonyms'?'输入业务中常用的其他叫法':'输入并按 Enter 添加')+'"><button data-action="semantic-token-add" data-key="'+key+'">添加</button></div>')+'</div>'+(!reference?'<div class="semantic-suggestions">'+candidates.slice(0,5).map(item=>'<button data-action="semantic-token-pick" data-key="'+key+'" data-value="'+esc(item)+'">＋ '+esc(item)+'</button>').join('')+'</div>':'')+'<p class="semantic-control-help">'+(reference?'从当前可用对象中选择，可逐项移除。':key==='keywords'?'推荐词来自现有资产，可复用或输入新词。':key==='synonyms'?'填写用户可能使用的其他叫法，帮助 AI 匹配相同业务概念。':'每项单独维护，输入后按 Enter 添加；多个条目可用逗号分隔。')+'</p>';
+  const help=reference?'从当前可用对象中选择，可逐项移除。':({
+   synonyms:'填写用户可能使用的其他叫法，帮助 AI 匹配相同业务概念。',
+   scopeObjects:'每项单独维护，输入后按 Enter 添加；多个条目可用逗号分隔。'
+  })[key];
+  return '<div class="semantic-token-box" id="'+id+'">'+items.map(item=>'<span class="semantic-token">'+esc(item)+'<button aria-label="移除'+esc(item)+'" data-action="semantic-token-remove" data-key="'+key+'" data-value="'+esc(item)+'">×</button></span>').join('')+(reference?'<select aria-label="添加'+esc(key==='primaryKeys'?'主键':key==='relatedAssets'?'关联资产':'推荐对象')+'" data-semantic-reference="'+key+'"><option value="">选择'+(key==='primaryKeys'?'字段':key==='relatedAssets'?'资产':'对象')+'…</option>'+candidates.map(item=>'<option>'+esc(item)+'</option>').join('')+'</select>':'<div class="semantic-token-entry"><input id="semantic-token-'+key+'" data-semantic-token-input="'+key+'" aria-labelledby="semantic-label-'+key+'" placeholder="'+(key==='synonyms'?'输入业务中常用的其他叫法':'输入并按 Enter 添加')+'"><button data-action="semantic-token-add" data-key="'+key+'">添加</button></div>')+'</div>'+(!reference&&candidates.length?'<div class="semantic-suggestions">'+candidates.slice(0,5).map(item=>'<button data-action="semantic-token-pick" data-key="'+key+'" data-value="'+esc(item)+'">＋ '+esc(item)+'</button>').join('')+'</div>':'')+(help?'<p class="semantic-control-help">'+help+'</p>':'');
  }
  if(key==='timeGrains')return '<div class="semantic-choices">'+['日','周','月','季度','年'].map(item=>'<label><input type="checkbox" data-semantic-multi="'+key+'" value="'+item+'" '+(semanticItems(value).includes(item)?'checked':'')+'>'+item+'</label>').join('')+'</div>';
  const enums={aggregation:['求和','计数','去重计数','平均值','最大值','最小值','先汇总再计算比率'],timeBasis:['按订单日期统计','按支付日期统计','按发货日期统计','按收入确认日期统计'],unit:['元','万元','亿元','%','个','单','人'],nullHandling:['保留空值','空值按 0 处理','忽略空值'],zeroHandling:['返回空值','返回 0','提示无法计算']};
@@ -1396,18 +1507,18 @@ function semanticControl(key,value,asset){
  if(key==='precision')return '<input id="'+id+'" type="number" min="0" max="10" step="1" data-semantic-edit="'+key+'" value="'+esc(value)+'"><p class="semantic-control-help">保留的小数位数，填写 0–10 的整数。</p>';
  if(['effectiveAt','expiresAt'].includes(key))return '<input id="'+id+'" type="date" data-semantic-edit="'+key+'" value="'+(/^\d{4}-\d{2}-\d{2}$/.test(value)?esc(value):'')+'"><p class="semantic-control-help">'+(key==='expiresAt'?'留空表示长期有效。':'留空表示未限定生效日期。')+'</p>';
  if(['name','ruleVersion'].includes(key))return '<input id="'+id+'" data-semantic-edit="'+key+'" value="'+esc(value)+'" maxlength="80">';
- const placeholders={audience:'例如：负责月度收入核算的财务人员。此信息描述适合谁使用，不授予访问权限。',description:'用业务语言说明它是什么、解决什么问题，以及需要注意的口径。',body:'写清规则适用于什么情况、应如何判断，以及例外情况。可分段或使用编号。',basis:'例如：制度名称、条款编号或会议结论；有链接可一并填写。',conditions:'例如：仅统计已支付且未全额退款的正式订单。',grain:'例如：每行代表一笔订单中的一件商品。'};
+ const placeholders={description:'用业务语言说明它是什么、解决什么问题，以及需要注意的口径。',body:'写清规则适用于什么情况、应如何判断，以及例外情况。可分段或使用编号。',basis:'例如：制度名称、条款编号或会议结论；有链接可一并填写。',conditions:'例如：仅统计已支付且未全额退款的正式订单。',grain:'例如：每行代表一笔订单中的一件商品。'};
  return '<textarea id="'+id+'" data-semantic-edit="'+key+'" rows="'+(key==='body'?9:3)+'" class="'+(key==='body'?'semantic-document-editor':'')+'" placeholder="'+esc(placeholders[key]||'描述该项业务含义')+'">'+esc(value)+'</textarea>';
 }
 function renderSemanticField(key,label,asset){
  const edit=semanticEdit,ai=edit.mode==='optimize';
- return '<div class="field"><label for="semantic-edit-'+key+'">'+label+(['name','description','body'].includes(key)?'<span class="required-mark"> *</span>':'')+'</label>'+(ai&&['description','synonyms'].includes(key)?'<div class="semantic-before"><span>当前内容</span>'+esc(edit.original[key]||'未填写')+'</div>':'')+(key==='synonyms'?'<p class="semantic-alias-target">对应对象：'+esc(typeNames[asset.type])+'「'+esc(asset.name)+'」</p>':'')+semanticControl(key,edit.values[key]||'',asset)+'</div>';
+ return '<div class="field"><label id="semantic-label-'+key+'" for="semantic-edit-'+key+'">'+label+(['name','description','body'].includes(key)?'<span class="required-mark"> *</span>':'')+'</label>'+(ai&&['description','synonyms'].includes(key)?'<div class="semantic-before"><span>当前内容</span>'+esc(edit.original[key]||'未填写')+'</div>':'')+(key==='synonyms'?'<p class="semantic-alias-target">对应对象：'+esc(typeNames[asset.type])+'「'+esc(asset.name)+'」</p>':'')+semanticControl(key,edit.values[key]||'',asset)+'</div>';
 }
 function renderSemanticEditor(){
  const edit=semanticEdit,asset=findDetailObject(edit.id);if(!asset)return;edit.confirming=false;
  const ai=edit.mode==='optimize',fields=[['name',asset.type==='rule'?'规则标题':'业务名称',1],['description',asset.type==='rule'?'规则摘要':'业务描述',4],...(asset.type==='rule'?[['body','规则正文',9]]:[]),['keywords','关键词',1],...(semanticCanAlias(asset)?[['synonyms','业务别名（同义词）',1]]:[]),['scenarios','适用场景',2],['audience','主要适用人群',2],...(asset.semanticFields||[])];
  const optionalKeys=['ruleVersion','effectiveAt','expiresAt'];
- const body='<div class="dialog-body semantic-editor-body"><div class="semantic-editor-context">'+assetIcon(asset)+'<div><strong>'+esc(asset.name)+'</strong><span>语义版本 v'+semanticVersion(asset)+' · '+semanticStatus(asset)+'</span></div></div>'+(ai?'<div class="semantic-ai-notice">'+svg('spark')+'AI 建议草稿 · 请核对业务口径后保存</div>':'')+'<div class="semantic-editor-fields">'+fields.filter(([key])=>!optionalKeys.includes(key)).map(([key,label])=>renderSemanticField(key,label,asset)).join('')+(!semanticCanAlias(asset)?'<details class="semantic-optional-alias"><summary>业务别名（选填）</summary>'+renderSemanticField('synonyms','业务别名（同义词）',asset)+'</details>':'')+renderValueAliasEditor(asset)+(asset.type==='rule'?'<details class="semantic-optional" '+(edit.optionalOpen?'open':'')+'><summary>版本与有效期（可选）</summary>'+fields.filter(([key])=>optionalKeys.includes(key)).map(([key,label])=>renderSemanticField(key,label,asset)).join('')+'</details>':'')+'</div><p class="semantic-save-note">'+(semanticCertified(asset)?'保存变更后，当前认证将变为“待重新认证”。取消编辑会保留已认证版本。':'保存后为未认证语义，可回到详情核对并认证。')+'</p>'+(asset.source==='BI 同步'?'<p class="semantic-control-help">这里维护供 AI 理解的语义，来源平台的计算定义保持不变。</p>':'')+'<div id="semantic-edit-error" class="form-error" role="alert"></div></div>';
+ const body='<div class="dialog-body semantic-editor-body">'+(ai?'<div class="semantic-ai-notice">'+svg('spark')+'AI 建议草稿 · 请核对业务口径后保存</div>':'')+'<div class="semantic-editor-fields">'+fields.filter(([key])=>!optionalKeys.includes(key)).map(([key,label])=>renderSemanticField(key,label,asset)).join('')+(!semanticCanAlias(asset)?'<details class="semantic-optional-alias"><summary>业务别名（选填）</summary>'+renderSemanticField('synonyms','业务别名（同义词）',asset)+'</details>':'')+renderValueAliasEditor(asset)+(asset.type==='rule'?'<details class="semantic-optional" '+(edit.optionalOpen?'open':'')+'><summary>版本与有效期（可选）</summary>'+fields.filter(([key])=>optionalKeys.includes(key)).map(([key,label])=>renderSemanticField(key,label,asset)).join('')+'</details>':'')+'</div><div id="semantic-edit-error" class="form-error" role="alert"></div></div>';
  modal(ai?'智能优化语义':'编辑语义',body,'<button class="secondary" data-action="semantic-editor-cancel">取消</button><button class="primary" data-action="semantic-editor-save">'+(ai?'采纳并保存':'保存语义')+'</button>',true);dialog.classList.add('semantic-editor-dialog');
 }
 function captureSemanticEditor(){
@@ -1679,4 +1790,325 @@ document.addEventListener('pointerover',event=>{
  publishedTooltip.showPopover();
 });
 </script>
-</body></html>
+<script>
+let restored=false, scanning=false, scanTime='09:30';
+let assistantResponse='', assistantDraft='', lastInspectionQuestion='';
+const recentUpdates=[
+ ['净销售额','销售指标集','退款扣除时间由申请日改为完成日','今天 09:10','metric','pending'],
+ ['销售订单明细','销售','新增字段「订单渠道」','昨天 16:20','table','ok'],
+ ['有效订单判定口径','业务口径','补充已取消订单的排除条件','昨天 14:35','rule','pending'],
+ ['月度预算执行率','财务','调整预算执行率的汇总粒度','周二 15:10','metric','pending'],
+ ['客户分层结果','销售','更新客户分层的生效日期','周二 11:20','table','ok'],
+ ['收入确认口径','财务','新增跨月收入确认条件','周一 15:30','rule','pending'],
+ ['采购交付明细','供应链','新增约定到货日期','周一 10:08','table','ok'],
+ ['订单渠道','销售','新增渠道枚举值「合作伙伴」','周一 09:30','cube','ok'],
+ ['门店销售日报','销售','新增门店维度筛选','周日 17:45','file','ok'],
+ ['区域目标达成率','销售','更新指标计量单位','周日 13:40','metric','ok'],
+ ['费用科目映射','财务','增加差旅费用的分类说明','周六 12:05','rule','ok'],
+ ['应收账款明细','财务','调整账龄区间的名称','周五 16:55','table','ok']
+];
+// Each entry represents the latest unreviewed version of a single asset.
+const largeSample=new URLSearchParams(location.search).get('pending')==='large';
+const reviewItems=[
+ {id:'net-sales', name:'净销售额',domain:'销售',parent:'销售指标集',field:'退款扣除时间',before:'申请日',after:'完成日',prefix:'按退款',suffix:'扣除退款金额。',agents:['销售问数助手','财务经营分析助手'],age:0},
+ {id:'valid-order',name:'有效订单判定口径',domain:'销售',parent:'业务口径',field:'订单排除条件',before:'测试订单',after:'测试订单、已取消订单',prefix:'有效订单排除',suffix:'。',age:1},
+ {id:'monthly-budget',name:'月度预算执行率',domain:'财务',parent:'预算分析',field:'汇总粒度',before:'按部门',after:'按部门和预算科目',prefix:'预算执行率',suffix:'汇总。',age:2},
+ {id:'revenue-recognition',name:'收入确认口径',domain:'财务',parent:'业务口径',field:'跨月确认依据',before:'开票日期',after:'验收日期',prefix:'跨月收入依据',suffix:'归属会计期间。',age:3}
+];
+if(largeSample){
+ const units=['华东','华南','华北','西南','华中','东北','西北','总部'];
+ const specs=[
+ ['销售','经销商活跃率','活跃周期','30 天','60 天'],
+ ['财务','回款达成率','确认依据','收款登记日','银行到账日'],
+ ['供应链','采购准时率','交付依据','发货日','签收日'],
+ ['销售','复购客户数','统计周期','自然月','滚动 30 天'],
+ ['财务','应收周转天数','取值口径','期末余额','期间平均余额'],
+ ['供应链','可售库存','扣除范围','锁定量','锁定量及质检冻结量'],
+ ['销售','有效商机数','纳入阶段','意向以上','方案以上'],
+ ['财务','渠道费用率','收入分母','含税收入','不含税收入'],
+ ['供应链','供应商合格率','检验批次','送检批次','已完成检验批次'],
+ ['销售','客户留存率','活跃依据','登录','成交']];
+ for(const [i,unit] of units.entries())for(const [j,[domain,name,field,before,after]] of specs.entries()){
+  reviewItems.push({id:'sample-'+i+'-'+j,name:unit+name,domain,parent:unit,field,before,after,prefix:field+'采用「',suffix:'」。',age:8+i+j});
+ }
+}
+const reviewById=new Map(reviewItems.map(r=>[r.id,r]));
+const reviewState=new Map();
+const detailPageSize=20;
+const reviewView={query:'',domain:'',fromList:false};
+const pendingItems=()=>reviewItems.filter(r=>!reviewState.get(r.id)?.certified)
+ .sort((a,b)=>(b.agents?.length||0)-(a.agents?.length||0)||b.age-a.age||a.id.localeCompare(b.id));
+const pendingCount=()=>pendingItems().length;
+function filteredReviews(){
+ const q=reviewView.query.trim().toLowerCase();
+ return pendingItems().filter(r=>(!reviewView.domain||reviewView.domain===r.domain)&&(!q||r.name.toLowerCase().includes(q)));
+}
+function definitionOf(r){return reviewState.get(r.id)?.definition??r.prefix+r.after+r.suffix}
+function daysAgo(age){return age===0?'今天':age===1?'昨天':age+' 天前'}
+const drawer=document.createElement('dialog');drawer.className='check-drawer';drawer.setAttribute('aria-label','资产巡检详情');document.body.append(drawer);
+function inspectButton(id,label){return '<button class="textbtn" data-check="'+id+'">'+label+'</button>'}
+function reviewFilters(){
+ const domains=[...new Set(reviewItems.map(r=>r.domain))];
+ return `<div class="dash-review-filters"><input type="search" id="pending-asset-search" aria-label="搜索资产名称" placeholder="搜索资产名称" value="${esc(reviewView.query)}"><select id="pending-domain-filter" aria-label="筛选业务域"><option value="">全部业务域</option>${domains.map(d=>`<option ${reviewView.domain===d?'selected':''}>${esc(d)}</option>`).join('')}</select></div>`;
+}
+function reviewDetails(r){
+ const certified=reviewState.get(r.id)?.certified, override=reviewState.get(r.id)?.definition;
+ return `${reviewView.fromList?inspectButton('back-list','‹ 返回筛选结果'):''}<small class="review-crumb">${esc(r.domain)} › ${esc(r.parent)} › ${esc(r.name)}</small>
+ <h2>${esc(r.name)}</h2><div class="check-tabs"><strong>语义</strong></div>
+ <h3>${esc(r.field)}</h3><div class="check-diff"><div><b>上次认证口径</b><p>${esc(r.prefix)}<mark>${esc(r.before)}</mark>${esc(r.suffix)}</p></div><div><b>本次待核对口径</b><p>${override?esc(override):esc(r.prefix)+'<mark>'+esc(r.after)+'</mark>'+esc(r.suffix)}</p></div></div>
+ ${r.agents?`<dl><dt>已使用该资产的 Agent</dt><dd>${r.agents.map(esc).join('、')}</dd></dl>`:''}<footer>${inspectButton('edit','编辑语义')}${certified?'<span class="ins-pill ok">已认证</span>':inspectButton('certify','更新认证')}</footer>`;
+}
+function openCase(kind){
+ if(kind==='changes')kind='asset-net-sales';
+ let body='';
+ if(kind.startsWith('asset-')){
+  const r=reviewById.get(kind.slice(6));if(!r)return;body=reviewDetails(r);
+ }else{
+ const content={
+ impact:'<small>语义质量巡检 › 引用失效</small><h2>净销售额依赖的退款金额字段已删除</h2><dl><dt>失效字段</dt><dd>退款明细 › 退款金额</dd><dt>受影响指标</dt><dd>销售指标集 › 净销售额</dd><dt>受影响的已发布 Agent</dt><dd>销售问数助手</dd><dd>财务经营分析助手</dd></dl><footer>'+inspectButton('changes','查看资产')+inspectButton('scan',scanning?'复检中…':'重新检测')+'</footer>',
+ aliases:'<small>语义质量巡检</small><h2>取值同义词冲突</h2><p>以下 3 项资产中，同一个别名指向多个标准值。</p><dl><dt>客户分层 · 核心</dt><dd>A 级客户 / 战略客户</dd><dt>销售渠道 · 直营</dt><dd>自营 / 直营门店</dd><dt>订单状态 · 完成</dt><dd>支付完成 / 交付完成</dd></dl>',
+ missing:'<small>语义质量巡检</small><h2>业务说明缺失</h2><p>客户分层、区域订单量、经销商清单、产品主题模型、采购周报这 5 项资产尚未填写业务说明。</p>'
+ };body=content[kind];
+ }
+ if(!body)return;drawer.dataset.kind=kind;drawer.innerHTML='<div class="dismiss">'+inspectButton('close','关闭 ×')+'</div>'+body;if(!drawer.open)drawer.showModal();
+}
+let overviewTab='review', detailPage=1;
+const inspectedTotal=120;
+const issues=[
+ {id:'impact',name:'净销售额',domain:'销售',label:'依赖字段已删除',severity:'严重',reason:'退款明细的「退款金额」字段已删除，影响 2 个已发布 Agent。'},
+ ...[['客户分层','销售','核心','A级客户、战略客户'],['销售渠道','销售','直营','自营、直营门店'],['订单状态','供应链','完成','支付完成、交付完成']].map(([name,domain,alias,values],i)=>({id:'alias'+i,name,domain,label:'取值同义词冲突',severity:'警告',reason:'「'+alias+'」同时指向「'+values.replace('、','」和「')+'」。'})),
+ ...[['客户分层','销售'],['区域订单量','销售'],['经销商清单','销售'],['产品主题模型','供应链'],['采购周报','供应链']].map(([name,domain],i)=>({id:'desc'+i,name,domain,label:'缺少业务说明',severity:'建议',reason:'当前语义版本的业务说明为空，尚未说明该资产的业务含义。'}))
+];
+const currentIssues=()=>issues.filter(i=>!restored||i.id!=='impact');
+const generationJobs=[];
+for(const [scopeIndex,scope] of ['总部','华东','华南','华北','华中','西南'].entries()){
+ for(const [typeIndex,[name,domain]] of [['客户价值分析','销售'],['渠道经营仪表板','销售'],['供应链协同周报','供应链'],['预算执行分析','财务'],['采购到货明细','供应链'],['月度回款报表','财务'],['门店经营指标集','销售']].entries()){
+  const index=scopeIndex*7+typeIndex;
+  generationJobs.push({id:'gen'+index,name:(scopeIndex?scope+' · ':'')+name,domain,scope,progress:index<32?(index===0?45:index===1?82:10+index*7%81):null});
+ }
+}
+const activeJobs=()=>generationJobs.filter(j=>j.progress!==100);
+const shows={review:'待更新认证资产',quality:'语义质量异常',build:'语义生成队列'};
+function renderOverviewActions(){
+ return `<div class="dash-tools"><button data-check="scan" ${scanning?'disabled':''}>${svg('sync')}${scanning?'扫描中…':'立即扫描质量'}</button><button data-overview-settings>${svg('settings')}定期扫描设置</button></div>`;
+}
+function renderInspectionAssistant(){
+ const issueCount=new Set(currentIssues().map(i=>i.name)).size;
+ return `<section class="dash-assist" aria-label="资产小助手"><div class="dash-assist-label">${svg('agent')}资产小助手</div><h2>你好，今天想了解哪些资产？</h2>
+ <p>最近已扫描 <b>${inspectedTotal}</b> 项资产，当前有 <b>${pendingCount()}</b> 项需要更新认证，<b>${issueCount}</b> 项存在语义质量问题。</p>
+ ${assistantResponse?`<div class="ins-chat-reply" role="status">${inspectButton('hide-answer','收起')}<b>${esc(lastInspectionQuestion)}</b><p>${esc(assistantResponse)}</p></div>`:''}
+ <form class="dash-composer" id="inspection-question"><textarea id="inspection-input" rows="2" aria-label="向资产小助手提问" placeholder="问问资产有哪些变化，或告诉我你想怎样整理资产…">${esc(assistantDraft)}</textarea><button type="submit" ${assistantDraft.trim()?'':'disabled'}>${svg('send')}发送</button></form>
+ <div class="dash-prompts"><h3>推荐问题</h3><div>${['最近哪些资产的口径变了？','哪些巡检问题会影响 Agent？','哪些资产正在生成语义？'].map(q=>`<button type="button" data-inspection-prompt="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>
+ <div class="dash-prompts"><h3>推荐动作</h3><div><button type="button" class="sync-assets" data-action="global-sync">${svg('sync')}帮我从BI同步资产</button></div></div></section>`;
+}
+function renderStatusCards(){
+ const pending=pendingItems();
+ const open=activeJobs(),running=open.filter(j=>j.progress!==null);
+ const findings=currentIssues(),affected=new Set(findings.map(i=>i.name)).size;
+ const passed=inspectedTotal-affected;
+ return `<div class="dash-cards">
+ <section class="dash-card dash-amber"><h3>${svg('shield')}待更新认证</h3><div class="dash-number"><strong class="review-count">${pending.length}</strong><span>项资产待重新认证</span></div>
+ <p>BI 源资产有更新，语义已重新生成。</p>
+ <footer><button data-tabgo="review">查看待认证资产 ${svg('chevron')}</button></footer></section>
+ <section class="dash-card dash-violet"><h3>${svg('spark')}语义生成进度</h3><div class="dash-number"><strong>${open.length}</strong><span>项资产待完成</span></div>
+ <div class="dash-bar" aria-hidden="true"><i style="width:${open.length?100*running.length/open.length:0}%"></i></div><p>${running.length} 项生成中 <span class="dash-divider">/</span> ${open.length-running.length} 项排队中</p>
+ <footer><button data-tabgo="build">查看进度 ${svg('chevron')}</button></footer></section>
+ <section class="dash-card dash-teal"><h3>${svg('locate')}语义质量诊断</h3><div class="dash-number"><strong>${(passed/inspectedTotal*100).toFixed(1)}<small>%</small></strong><span>资产通过巡检</span></div>
+ <p>${passed} / ${inspectedTotal} 项通过 · 最近检测 ${esc(scanTime)}</p>
+ <footer><button data-tabgo="quality">查看质量详情 ${svg('chevron')}</button></footer></section></div>`;
+}
+function pill(text,tone){return `<span class="dash-pill ${tone}">${esc(text)}</span>`}
+function resultTable(){
+ const pending=pendingItems(),quality=currentIssues(),jobs=activeJobs();
+ const counts={review:pending.length,quality:quality.length,build:jobs.length};
+ const isReview=overviewTab==='review',isQuality=overviewTab==='quality';
+ const rows=isReview?filteredReviews():isQuality?quality:jobs;
+ const pages=Math.max(1,Math.ceil(rows.length/detailPageSize));
+ detailPage=Math.max(1,Math.min(detailPage,pages));
+ const offset=(detailPage-1)*detailPageSize;
+ const sample=rows.slice(offset,offset+detailPageSize);
+ const heads=['资产名称','业务域',isReview?'口径变化':isQuality?'检测依据':'当前阶段',isReview?'更新时间':isQuality?'检测时间':'完成进度','状态','操作'];
+ const tableRows=sample.map(r=>{
+  let action,detail,time,status,button;
+  if(isReview){action='data-check="asset-'+r.id+'"';detail=r.field+'：'+r.before+' → '+r.after;time=daysAgo(r.age);status=pill('待更新认证','amber');button='查看变化并认证'}
+  else if(isQuality){action='data-finding="'+r.id+'"';detail=r.label;time=scanTime;status=pill(r.severity,r.severity==='严重'?'red':r.severity==='警告'?'amber':'slate');button='查看依据'}
+  else{action='data-job="'+r.id+'"';detail=jobStage(r);time=r.progress===null?'—':r.progress+'%';status=pill(r.progress===null?'排队中':'生成中',r.progress===null?'slate':'violet');button='查看进度'}
+  const icon=isQuality?'shield':isReview?'metric':'layers';
+  return `<tr><th scope="row"><span>${svg(icon)}${esc(r.name)}</span></th><td>${esc(r.domain)}</td><td>${esc(detail)}</td><td>${esc(time)}</td><td>${status}</td><td><button ${action}>${button}</button></td></tr>`;
+ }).join('');
+ const footer=`<nav class="dash-table-foot" aria-label="明细分页"><span>共 ${rows.length} 条 · 每页 ${detailPageSize} 条</span>${pages>1?`<button data-detail-page="-1" ${detailPage===1?'disabled':''}>上一页</button><span aria-live="polite">${detailPage} / ${pages}</span><button data-detail-page="1" ${detailPage===pages?'disabled':''}>下一页</button>`:''}</nav>`;
+ const empty=isReview&&(reviewView.query||reviewView.domain)?'没有符合筛选条件的资产。':'当前没有此类资产。';
+ return `<section class="dash-detail" id="overview-details" tabindex="-1"><h2>资产状态明细</h2><div class="dash-tabs" role="tablist" aria-label="资产状态">${Object.entries(shows).map(([key,name])=>`<button role="tab" id="ot-${key}" aria-controls="overview-table-panel" aria-selected="${key===overviewTab}" tabindex="${key===overviewTab?0:-1}" data-overview-tab="${key}">${name} <small>${counts[key]}</small></button>`).join('')}</div><div id="overview-table-panel" role="tabpanel" aria-labelledby="ot-${overviewTab}">${isReview?reviewFilters():''}<div class="dash-table-scroll"><table><thead><tr>${heads.map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead><tbody>${tableRows||'<tr><td colspan="6" class="dash-empty">'+empty+'</td></tr>'}</tbody></table></div></div>${footer}</section>`;
+}
+function jobStage(j){return j.progress===null?'等待解析资源':j.progress===100?'生成完成':j.progress<35?'解析资产结构':j.progress<75?'生成业务语义':'校验语义内容'}
+function showJob(id){
+ const job=generationJobs.find(j=>j.id===id);if(!job)return;
+ const stage=jobStage(job);
+ drawer.dataset.kind='job-'+id;
+ drawer.innerHTML=`<div class="dismiss">${inspectButton('close','关闭 ×')}</div><small>语义生成队列 › ${esc(job.domain)}</small><h2>${esc(job.name)}</h2>
+ <div class="dash-job-progress"><b>${stage}</b><span>${job.progress===null?'排队中':job.progress+'%'}</span></div><progress max="100" value="${job.progress??0}"></progress>
+ <dl><dt>资产范围</dt><dd>${esc(job.scope)} · ${esc(job.domain)}</dd><dt>生成步骤</dt><dd>解析资产结构 → 生成业务语义 → 校验语义内容</dd></dl>`;
+ if(!drawer.open)drawer.showModal();
+}
+function showFinding(id){
+ const f=currentIssues().find(i=>i.id===id);if(!f)return;
+ if(id==='impact'){reviewView.fromList=false;openCase('impact');return}
+ drawer.dataset.kind='finding-'+id;
+ drawer.innerHTML=`<div class="dismiss">${inspectButton('close','关闭 ×')}</div><small>语义质量诊断 › ${esc(f.domain)}</small><h2>${esc(f.name)}</h2>${pill(f.severity,f.severity==='警告'?'amber':'slate')}<dl><dt>检测规则</dt><dd>${esc(f.label)}</dd><dt>检测依据</dt><dd>${esc(f.reason)}</dd><dt>最近检测</dt><dd>${esc(scanTime)}</dd></dl>`;
+ if(!drawer.open)drawer.showModal();
+}
+function updateDetailSection(focusTab=false){
+ const section=document.getElementById('overview-details');if(!section)return;
+ section.outerHTML=resultTable();
+ if(focusTab)document.getElementById('ot-'+overviewTab).focus({preventScroll:true});
+}
+function chooseOverviewTab(key,scroll=false){
+ if(!shows[key])return;
+ overviewTab=key;detailPage=1;updateDetailSection(true);
+ if(scroll)document.getElementById('overview-details').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+document.addEventListener('click',e=>{
+ const control=e.target.closest('button');if(!control)return;
+ if(control.dataset.inspectionPrompt)submitInspectionQuestion(control.dataset.inspectionPrompt);
+ if(control.dataset.tabgo)chooseOverviewTab(control.dataset.tabgo,true);
+ if(control.dataset.overviewTab)chooseOverviewTab(control.dataset.overviewTab);
+ if(control.dataset.detailPage){detailPage+=Number(control.dataset.detailPage);updateDetailSection();document.querySelector('#overview-details h2').scrollIntoView({block:'nearest'});document.getElementById('overview-details').focus({preventScroll:true})}
+ if(control.dataset.job)showJob(control.dataset.job);
+ if(control.dataset.finding)showFinding(control.dataset.finding);
+});
+document.addEventListener('keydown',e=>{
+ if(!e.target.matches('[data-overview-tab]'))return;
+ const keys=Object.keys(shows),idx=keys.indexOf(overviewTab);
+ const target={ArrowRight:keys[(idx+1)%3],ArrowLeft:keys[(idx+2)%3],Home:keys[0],End:keys[2]}[e.key];
+ if(target){e.preventDefault();chooseOverviewTab(target)}
+});
+renderWorkbench=function(){
+ return `<div class="workbench-body ins-desk"><div class="ins-sheet">${renderInspectionAssistant()}${renderStatusCards()}${resultTable()}</div></div>`;
+};
+function submitInspectionQuestion(value){
+ const question=value.trim();if(!question)return;
+ assistantDraft='';lastInspectionQuestion=question;
+ if(/引入|导入|同步资产/.test(question)){startGlobalSync();return}
+ if(/待.*认证|认证/.test(question))assistantResponse='当前有 '+pendingCount()+' 项更新需要重新认证。可在「待更新认证」查看每项口径的前后差异。';
+ else if(/进度|生成|排队/.test(question)){const jobs=activeJobs();assistantResponse='当前有 '+jobs.length+' 项资产待完成语义生成，其中 '+jobs.filter(j=>j.progress!==null).length+' 项正在解析。可以在「语义生成队列」逐项查看。';overviewTab='build';detailPage=1}
+ else if(/变化|口径变|更新/.test(question))assistantResponse='近 7 天有 '+recentUpdates.length+' 项 BI 资产更新。净销售额按退款完成日扣除退款，有效订单判定口径补充了取消订单的排除条件。需重新认证的资产会出现在下方列表。';
+ else if(/巡检|异常|影响|质量|问题/.test(question))assistantResponse=restored?'最近一次检测已确认退款金额依赖恢复。目前有 3 项同义词冲突和 5 项业务说明缺失。':'净销售额引用的退款金额字段已删除，影响销售问数助手与财务经营分析助手。另有 3 项同义词冲突和 5 项业务说明缺失。';
+ else{message('user',question);message('assistant','可以继续查看资产、补充业务说明或整理分组。');openChat();return}
+ render();
+}
+document.addEventListener('input',e=>{
+ if(e.target.id!=='inspection-input')return;
+ assistantDraft=e.target.value;
+ e.target.form.querySelector('[type="submit"]').disabled=!assistantDraft.trim();
+});
+document.addEventListener('keydown',e=>{
+ if(e.target.id==='inspection-input'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();e.target.form.requestSubmit()}
+});
+document.addEventListener('submit',e=>{if(e.target.id!=='inspection-question')return;e.preventDefault();submitInspectionQuestion(document.getElementById('inspection-input').value)});
+document.addEventListener('click',e=>{
+ const action=e.target.closest('[data-check]')?.dataset.check;if(!action)return;
+ if(action==='back-list')drawer.close();
+ if(action.startsWith('asset-')||['changes','impact','aliases','missing'].includes(action)){
+  reviewView.fromList=Boolean(e.target.closest('#overview-table-panel'))&&overviewTab==='review';openCase(action);
+ }
+ if(action==='close')drawer.close();
+ const asset=reviewById.get(drawer.dataset.kind?.slice(6));
+ if(action==='edit'&&asset)modal('编辑语义','<div class="dialog-body"><label>'+esc(asset.field)+'<textarea id="updated-rule" rows="3">'+esc(definitionOf(asset))+'</textarea></label></div>',inspectButton('cancel','取消')+inspectButton('save','保存'));
+ if(action==='certify'&&asset){
+  const more=reviewView.fromList&&filteredReviews().some(r=>r!==asset);
+  modal('更新认证','<div class="dialog-body"><p>确认「'+esc(asset.name)+'」的最新口径可供业务使用？</p><p>'+esc(definitionOf(asset))+'</p></div>',inspectButton('cancel','取消')+inspectButton('confirm','确认认证')+(more?inspectButton('confirm-next','认证并查看下一项'):''));
+ }
+ if(action==='cancel')closeDialog();
+ if(action==='save'&&asset){
+  const value=document.getElementById('updated-rule').value.trim();if(!value)return;
+  if(value!==definitionOf(asset))reviewState.set(asset.id,{definition:value,certified:false});
+  closeDialog();render();openCase(drawer.dataset.kind);
+ }
+ if((action==='confirm'||action==='confirm-next')&&asset){
+  const list=filteredReviews(),index=list.indexOf(asset);
+  const next=list[index+1]||list[index-1];
+  reviewState.set(asset.id,{definition:definitionOf(asset),certified:true});
+  if(action==='confirm-next'&&next)detailPage=Math.floor(filteredReviews().indexOf(next)/detailPageSize)+1;
+  closeDialog();render();
+  if(action==='confirm-next'&&next)openCase('asset-'+next.id);else drawer.close();
+  toast('「'+asset.name+'」已认证');
+ }
+ if(action==='ask')submitInspectionQuestion('最近哪些资产的口径变了？');
+ if(action==='ask-impact')submitInspectionQuestion('哪些巡检问题会影响 Agent？');
+ if(action==='hide-answer'){assistantResponse='';render()}
+ if(action==='scan'&&!scanning){scanning=true;render();if(drawer.open&&drawer.dataset.kind==='impact')openCase('impact');setTimeout(()=>{scanning=false;restored=true;scanTime=new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});if(drawer.open&&drawer.dataset.kind==='impact')drawer.close();render();toast('模拟复检通过，失效引用已恢复')},850)}
+});
+function refreshFilteredTable(){
+ detailPage=1;
+ const template=document.createElement('template');
+ template.innerHTML=resultTable();
+ for(const selector of ['.dash-table-scroll','.dash-table-foot']){
+  document.querySelector('#overview-details '+selector).replaceWith(template.content.querySelector(selector));
+ }
+}
+document.addEventListener('input',e=>{if(e.target.id==='pending-asset-search'){reviewView.query=e.target.value;refreshFilteredTable()}});
+document.addEventListener('change',e=>{if(e.target.id==='pending-domain-filter'){reviewView.domain=e.target.value;refreshFilteredTable()}});
+const scenarioButton=document.createElement('button');
+scenarioButton.textContent=largeSample?'返回常规示例':'大量资产示例';
+scenarioButton.type='button';
+scenarioButton.onclick=()=>{const url=new URL(location.href);if(largeSample)url.searchParams.delete('pending');else url.searchParams.set('pending','large');location.assign(url.href)};
+document.getElementById('variant-bar').append(scenarioButton);
+(() => {
+  const storageKey = 'dora-overview-scan-settings';
+  const defaults = { enabled: false, frequency: 'daily', weekday: '1', time: '09:00' };
+
+  const readSettings = () => {
+    try {
+      return { ...defaults, ...JSON.parse(localStorage.getItem(storageKey) || '{}') };
+    } catch (error) {
+      return { ...defaults };
+    }
+  };
+
+  const body = (settings) => `
+    <form data-overview-scan-form>
+      <div style="margin-bottom:16px;color:#667085;font-size:13px;">演示设置保存在当前浏览器。</div>
+      <label style="display:flex;align-items:center;gap:8px;margin-bottom:18px;"><input type="checkbox" data-overview-scan-enabled ${settings.enabled ? 'checked' : ''}><span>开启定期扫描</span></label>
+      <label style="display:block;margin-bottom:14px;"><span style="display:block;margin-bottom:6px;">扫描频率</span><select data-overview-scan-frequency style="width:100%;"><option value="daily" ${settings.frequency === 'daily' ? 'selected' : ''}>每天</option><option value="weekly" ${settings.frequency === 'weekly' ? 'selected' : ''}>每周</option></select></label>
+      <label data-overview-scan-weekday-wrap style="display:${settings.frequency === 'weekly' ? 'block' : 'none'};margin-bottom:14px;"><span style="display:block;margin-bottom:6px;">扫描日</span><select data-overview-scan-weekday style="width:100%;"><option value="1" ${settings.weekday === '1' ? 'selected' : ''}>周一</option><option value="2" ${settings.weekday === '2' ? 'selected' : ''}>周二</option><option value="3" ${settings.weekday === '3' ? 'selected' : ''}>周三</option><option value="4" ${settings.weekday === '4' ? 'selected' : ''}>周四</option><option value="5" ${settings.weekday === '5' ? 'selected' : ''}>周五</option><option value="6" ${settings.weekday === '6' ? 'selected' : ''}>周六</option><option value="0" ${settings.weekday === '0' ? 'selected' : ''}>周日</option></select></label>
+      <label style="display:block;"><span style="display:block;margin-bottom:6px;">时间</span><input type="time" data-overview-scan-time value="${esc(settings.time)}" style="width:100%;"></label>
+    </form>`;
+
+  const openSettings = () => {modal('定期扫描设置', body(readSettings()), '<button type="button" class="secondary" data-overview-scan-close>取消</button><button type="button" class="primary" data-overview-scan-save>保存设置</button>'); toggleControls();};
+
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('[data-overview-settings]')) { event.preventDefault(); openSettings(); return; }
+    if (event.target.closest('[data-overview-scan-close]')) { closeDialog(); return; }
+    if (event.target.closest('[data-overview-scan-save]')) {
+      const form = document.querySelector('[data-overview-scan-form]');
+      if (!form) return;
+      localStorage.setItem(storageKey, JSON.stringify({
+        enabled: form.querySelector('[data-overview-scan-enabled]').checked,
+        frequency: form.querySelector('[data-overview-scan-frequency]').value,
+        weekday: form.querySelector('[data-overview-scan-weekday]').value,
+        time: form.querySelector('[data-overview-scan-time]').value || defaults.time
+      }));
+      closeDialog();
+      toast('定期扫描设置已保存（仅本地演示）');
+    }
+  });
+
+  function toggleControls(){
+    const form=document.querySelector('[data-overview-scan-form]');
+    if(!form)return;
+    const enabled=form.querySelector('[data-overview-scan-enabled]').checked;
+    for(const field of form.querySelectorAll('select,input[type=time]'))field.disabled=!enabled;
+  }
+  document.addEventListener('change', (event) => {
+    if(event.target.matches('[data-overview-scan-enabled]'))toggleControls();
+    if (event.target.matches('[data-overview-scan-frequency]')) {
+      const wrap = document.querySelector('[data-overview-scan-weekday-wrap]');
+      if (wrap) wrap.style.display = event.target.value === 'weekly' ? 'block' : 'none';
+    }
+  });
+
+
+})();
+
+state.page='home';state.detail=null;render();
+</script></body></html>
