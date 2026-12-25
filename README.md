@@ -10,6 +10,7 @@
 
 | 原型 | 描述 | 文件 |
 |------|------|------|
+| Dora · 资产语义编辑 | 查看各层级的语义、属性与血缘，体验逐项编辑和智能优化 | [在线打开](https://zui-luo.github.io/dorauxdemo/asset-semantics/prototype.html) · [交互说明](asset-semantics/interaction-spec.md) |
 | FineReport · 制作小助手 | 会话与文件、FVS 组件、行内引用、文件切换、数据库查询与任务动效 | [在线打开](https://zui-luo.github.io/dorauxdemo/finereport-assistant/prototype.html) · [交互说明](finereport-assistant/interaction-spec.md) |
 | BI 目录 · 数据分析小助手 | 目录助手与当前仪表板的专属助手共用侧栏，对比「A 手动进入」「B 随页恢复」「C 侧栏内进入」 | [打开原型](bi-directory-assistant/prototype.html) · [交互说明](bi-directory-assistant/interaction-spec.md) |
 | Dora 企业资产 | 资产总览对话、资产问题检测、业务域目录、BI 同步与 AI 分组方案审核 | [在线打开](https://zui-luo.github.io/dorauxdemo/enterprise-assets/) · `enterprise-assets/prototype.html` |
